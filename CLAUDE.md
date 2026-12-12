@@ -1,0 +1,24 @@
+# Qualifly: instructions for Claude
+
+Qualifly tells job seekers which application question will reject them before they apply, and explains rejections afterwards. Start with `README.md` and `docs/MVP_PLAN.md`.
+
+## Workflow: spec first, no code before an approved spec
+
+1. Every module gets a spec file in `docs/specs/` before any code is written for it.
+2. Each spec is settled in a **grill-me session** with Osama (`/grill-me`, project skill in `.claude/skills/`). Ask in rounds, give a recommended answer for every question, and look facts up yourself instead of asking for them.
+3. Write the spec only after Osama confirms the session reached a shared understanding. Commit it, and mark it **Approved** in `docs/specs/README.md`.
+4. **No implementation code until every module spec is Approved.** Repo setup, docs, skills and prototypes that already exist are fine.
+5. Implementation is done by sub-agents working in parallel, one per spec. Each spec must give a sub-agent everything it needs on its own: scope, interfaces it owns, interfaces it consumes, data it reads and writes, acceptance criteria and tests.
+
+## Rules that apply to every module
+
+- Never help a user change a truthful answer. Never auto-apply.
+- Every inference is labeled "likely" and shows its evidence. "Unknown" beats a wrong verdict.
+- Official public APIs only (see `docs/DATA_SOURCES.md`). No scraping of sites whose terms forbid it.
+- The LLM structures text; deterministic code makes decisions.
+- Never commit secrets. `.env` files are ignored; add new variables to `.env.example`.
+- Record any decision that changes the plan as a new row in `docs/DECISIONS.md`.
+
+## Commits
+
+End commit messages with the attribution lines the session provides.
