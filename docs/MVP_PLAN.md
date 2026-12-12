@@ -4,7 +4,7 @@ Release 1 delivers the whole promise in its simplest form: **know which question
 
 - **Audience:** job seekers applying to remote IT roles. Free.
 - **Target:** private alpha from 18 Jan 2027, public beta in early February 2027.
-- **Hosting:** Cloudflare free tier, `*.pages.dev` address (see [ARCHITECTURE.md](ARCHITECTURE.md#hosting)).
+- **Hosting:** Cloudflare free tier, `*.workers.dev` address (see [ARCHITECTURE.md](ARCHITECTURE.md#hosting)).
 
 ## Contents
 
@@ -202,7 +202,7 @@ Part-time build. Each week ends with something running.
 
 | Week | Dates | Deliverable |
 |---|---|---|
-| 0 | 14–20 Dec | **Validation.** 10 interviews with target users, a data post from 200 Greenhouse postings, waitlist page on `pages.dev` |
+| 0 | 14–20 Dec | **Validation.** 10 interviews with target users, a data post from 200 Greenhouse postings, waitlist page on `workers.dev` |
 | 1 | 21–27 Dec | Repo scaffold and CI. Source connectors (Greenhouse, Lever, Ashby, Workable), daily snapshot job, IT-only filter, database schema |
 | 2 | 28 Dec–3 Jan | Knockout taxonomy, LLM normalization with a strict JSON schema and question-hash cache, rule engine, first 150 labeled questions |
 | 3 | 4–10 Jan | Public job board: server-rendered list and job pages, filters, Radar facts, guest Answer Profile in the browser |

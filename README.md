@@ -81,6 +81,8 @@ Later releases (company pages, pooled insights, browser extension, recruiter pro
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Components, data flow, proposed stack, hosting, AI approach and evaluation |
 | [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md) | Which job sources are used and why, terms verdicts, IT-only filter |
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | Decision log: every major choice with its reason and evidence |
+| [`docs/specs/`](docs/specs/) | One spec per module, each settled in a grill-me session before any code |
+| [`docs/SETUP.md`](docs/SETUP.md) | One-time account and secret setup |
 | [`prototypes/`](prototypes/) | Early working code: the IT-only role filter and the first company seed list |
 
 ## Repository layout
@@ -90,11 +92,15 @@ The code doesn't exist yet. The planned layout is:
 ```
 qualifly/
 ├── apps/
-│   ├── web/          # Public job board, Answer Profile, checks (deployed to Cloudflare Pages)
-│   └── api/          # API, crawler scheduler, inbound email webhook
+│   ├── web/          # Public job board, Answer Profile, checks (deployed to Cloudflare Workers)
+│   └── jobs/         # Scheduled jobs run by GitHub Actions (crawl, normalize, Radar)
 ├── packages/
+│   ├── core/         # Shared types and contracts (Zod)
+│   ├── db/           # Database schema and migrations
+│   ├── platform/     # Adapters: logging, settings, encryption, storage, LLM
 │   ├── sources/      # One connector per job board (Greenhouse, Lever, Ashby, Workable)
-│   ├── knockouts/    # Knockout types, LLM normalization, rule engine
+│   ├── knockouts/    # LLM normalization of questions
+│   ├── rules/        # Answer Profile and rule engine
 │   └── evals/        # Labeled question set + accuracy checks run in CI
 ├── prototypes/       # Early experiments (current)
 └── docs/
@@ -102,7 +108,7 @@ qualifly/
 
 ## Hosting
 
-The MVP runs on Cloudflare's free tier at a `*.pages.dev` address. A custom domain comes later, when email forwarding and branded Google sign-in need one. See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md#hosting).
+The MVP runs on Cloudflare's free tier at a `*.workers.dev` address, with scheduled jobs on GitHub Actions and the database on Neon Postgres. A custom domain comes later, when email forwarding and branded Google sign-in need one. See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md#hosting).
 
 ## License
 
