@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+build/
+.next/
+.svelte-kit/
+.output/
+.wrangler/
+
+# Environment and secrets (never commit)
+.env
+.env.*
+!.env.example
+.dev.vars
+
+# Local data
+*.db
+*.sqlite
+data/raw/
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/

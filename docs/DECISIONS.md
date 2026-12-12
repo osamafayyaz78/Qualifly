@@ -1,0 +1,27 @@
+# Decision log
+
+Each row records a decision, the reason and the evidence. Add a row whenever a decision changes, and keep the old one with a note.
+
+| # | Decision | Why | Evidence |
+|---|---|---|---|
+| D1 | Build for job seekers first, recruiters later | No cold start: one user gets value alone, and the pain is widespread | 46% got a rejection within 10 minutes ([TechRadar](https://techradar.com/pro/job-applicants-know-ai-is-reading-their-cv-and-are-rewriting-the-files-to-get-past-the-first-hurdle)) |
+| D2 | Focus on the application form and rejection timing, not résumé content | Knockout questions are the usual cause of instant rejection; content-based auto-rejection appears rare | [ATS Verification](https://atsverification.com/blog/rejected-minutes-after-applying/); 2 of 25 systems used content-based rejection ([Enhancv](https://enhancv.com/blog/does-ats-reject-resumes/)) |
+| D3 | Greenhouse is the first and primary data source | Its official public API returns application questions | [Greenhouse developer docs](https://developers.greenhouse.io/job-board) |
+| D4 | Lever, Ashby and Workable use posting-text extraction, labeled as such | Their public APIs serve postings; application questions are not confirmed | [Lever guide](https://dev.to/zsevic/integration-with-lever-public-jobs-api-2mnn), [Ashby docs](https://developers.ashbyhq.com/docs/public-job-posting-api) |
+| D5 | No LinkedIn or Indeed scraping; official public APIs only | Legal safety and a durable data pipeline | Their terms of service |
+| D6 | Black Box uses email forwarding in Release 1, not the Gmail API | The Gmail read scope is restricted and server-side use needs a security assessment that can take weeks | [Gmail scopes](https://developers.google.com/workspace/gmail/api/auth/scopes), [restricted-scope verification](https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification) |
+| D7 | Never help change a truthful answer | Ethics, user safety and trust, when employers already worry about candidate fraud | [HR Dive](https://www.hrdive.com/news/fake-job-candidates-ai/757126/) |
+| D8 | The LLM structures text; deterministic code decides verdicts | Explainable, testable verdicts and low cost | [Heavybit](https://heavybit.com/library/article/so-you-want-to-be-an-ai-engineer) |
+| D9 | Pooled insights and public company pages wait for Release 2 | They need data volume, a minimum group size for privacy, and a wording review | Internal reasoning |
+| D10 | Radar states facts, never "ghost job" labels | Ghost jobs exist, but one posting can't be proven fake from outside | 18–22% of postings are ghost jobs in Greenhouse data ([Axios](https://www.axios.com/2026/08/21/job-seekers-ai-hiring-ghost-jobs-trust)) |
+| D11 | Core features stay free; Pro around $8–12 a month with regional pricing | Many users are unemployed; the best-known paid tool costs more | Teal+ costs $29 a month ([Fast Company](https://www.fastcompany.com/91514957/ai-job-search-tools)) |
+| D12 | Recruiter product leads with the Eligibility Widget | Showing eligibility up front measurably reduces underqualified applications | LinkedIn's qualification display cut them by 10% ([eWeek](https://www.eweek.com/de/news/ai-job-applications-linkedin/)) |
+| D13 | No auto-apply, ever | It deepens the volume problem the product exists to reduce | [eMarketer](https://www.emarketer.com/content/ai-hiring-arms-race-pitting-bots-against-recruiters) |
+| D14 | Web app first, browser extension in Release 2 | Faster to ship and learn; extensions need store review and careful permissions | Internal reasoning |
+| D15 | First segment: people applying to remote IT roles | Strong location and work-authorization knockouts; remote roles draw the most applicant fraud, which raises scrutiny of applicants abroad | [NBC News](https://www.nbcnews.com/tech/security/fake-job-seekers-are-flooding-us-companies-are-hiring-remote-positions-rcna200199) |
+| D16 | ~~Product name: Preflight~~ → **Qualifly** (12 Dec 2026) | "Preflight" domains were expensive and the word doesn't point to hiring; "Qualifly" says "qualify" and fits the promise. Tagline avoids "check before you apply", which a competitor uses | Domain and name search |
+| D17 | Public job board without sign-in; onboarding offered first but always skippable | Useful with zero signups, solves cold start, brings search traffic, shows value before asking for an account | Job data comes from public APIs (D3, D4) |
+| D18 | Host the MVP on Cloudflare's free tier at a `pages.dev` address; buy a domain later | Free and allows commercial use; Vercel Hobby is non-commercial and GitHub Pages doesn't allow SaaS | Provider terms |
+| D19 | Index IT roles only, decided by job title | Keeps the board focused on the target users; descriptions of non-IT jobs mention technical words too often to filter by text | Test on 456 real titles ([DATA_SOURCES.md](DATA_SOURCES.md#it-only-scope)) |
+| D20 | Don't use We Work Remotely or Himalayas, and don't ask them for permission | WWR's API terms bar competing products and storing data; Himalayas reportedly forbids redistribution to aggregators | [WWR API terms](https://weworkremotely.com/api-terms-and-guidelines) |
+| D21 | Company job boards (ATS APIs) are the core source; remote job boards are optional extras with attribution | First-hand, current data straight from employers; most remote boards repost the same jobs or restrict reuse | [DATA_SOURCES.md](DATA_SOURCES.md) |
