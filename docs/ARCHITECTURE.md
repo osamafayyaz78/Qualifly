@@ -55,7 +55,10 @@ flowchart TB
 | **Black Box Lite** | Parses forwarded emails and classifies the likely rejection mechanism from timing and posting status |
 | **Web app** | Public job board, Answer Profile, Knockout Check, search, privacy center |
 
-## Data model (first draft)
+## Data model
+
+The authoritative schema is in [Spec 00, section 6](specs/00-foundation.md#6-data). The table below is the original sketch.
+
 
 | Table | Key fields |
 |---|---|
@@ -95,27 +98,30 @@ The LLM turns messy text into a fixed structure; plain code makes every decision
 
 ## Hosting
 
-The MVP runs on **Cloudflare's free tier** at a `*.pages.dev` address.
+The MVP runs on **Cloudflare's free tier** at a `*.workers.dev` address. Full detail: [Spec 00](specs/00-foundation.md).
 
 | Need | Plan |
 |---|---|
-| Web app and public job pages | Cloudflare Pages, server-rendered so search engines can index job pages |
-| API and crawler | Cloudflare Workers, with Cron Triggers for the daily crawl, split into batches |
-| Database | To decide: Cloudflare D1 (SQLite, same platform) or a free managed Postgres |
-| Raw snapshots | Cloudflare R2 object storage |
+| Web app, API and public job pages | Cloudflare Workers with static assets, server-rendered so search engines can index job pages |
+| Crawler, LLM normalization, Radar and retention jobs | Scheduled GitHub Actions (free for the public repo, no CPU limit) |
+| Database | Neon Postgres (free plan), AWS US East |
+| Raw snapshots | Cloudflare R2, deleted after 30 days |
 | Inbound email for Black Box | Needs a domain we own; paste-the-text fallback until then |
 | Custom domain | Later, once email forwarding and branded Google sign-in need one |
 
-Vercel's free Hobby plan is non-commercial and GitHub Pages doesn't allow SaaS, which is why Cloudflare was chosen.
+Cloudflare Pages was considered and dropped: Astro's Cloudflare adapter (v13) and Next.js tooling now target Workers. Vercel's free Hobby plan is non-commercial and GitHub Pages doesn't allow SaaS.
 
 ## Stack
 
-Proposed, to confirm in week 1:
+Decided in [Spec 00](specs/00-foundation.md):
 
-- **Language:** TypeScript across web, API and workers, so code and types are shared.
-- **Web framework:** a framework with server rendering that deploys to Cloudflare Pages.
-- **Database:** see Hosting.
-- **Testing:** unit tests, contract tests per source against recorded API responses, the LLM evaluation set in CI, and end-to-end tests for the check flow.
+- **Language:** strict TypeScript across web, API and jobs; Node 24 LTS for jobs.
+- **Web:** Astro with React islands; Hono for `/api/*` with Zod validation.
+- **Database access:** Drizzle ORM with drizzle-kit migrations; Neon serverless driver on Workers, `postgres.js` in jobs.
+- **Shared contracts:** Zod schemas in `packages/core`.
+- **LLM:** Anthropic behind an `LlmClient` adapter with a hard monthly budget guard.
+- **Monorepo:** pnpm workspaces. **Lint/format:** Biome.
+- **Testing:** Vitest (unit tests, contract tests on recorded API responses, the LLM evaluation set), Playwright (end to end).
 
 ## Non-functional requirements
 
