@@ -1,0 +1,33 @@
+{
+  "name": "@qualifly/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "wrangler dev --port 4321",
+    "deploy": "wrangler deploy",
+    "typecheck": "astro sync && tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "15.0.0",
+    "@astrojs/react": "7.1.10",
+    "@qualifly/core": "workspace:*",
+    "@qualifly/db": "workspace:*",
+    "@qualifly/platform": "workspace:*",
+    "astro": "7.5.2",
+    "hono": "5.0.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "cf": "1.1.0"
+  }
+}

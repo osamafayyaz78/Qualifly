@@ -1,0 +1,69 @@
+import { type Db, inArray, settings as settingsTable } from "@qualifly/db";
+
+/** Runtime switches stored in the `settings` table (Spec 00 §6.2). */
+export interface SettingValues {
+  "sources.greenhouse.enabled": boolean;
+  "sources.lever.enabled": boolean;
+  "sources.ashby.enabled": boolean;
+  "sources.workable.enabled": boolean;
+  "llm.paused": boolean;
+  "llm.monthly_cap_usd": number;
+  "llm.confidence_threshold": number;
+}
+export type SettingKey = keyof SettingValues;
+
+/** Used when a row is missing, so a fresh database still behaves sensibly. */
+export const SETTING_DEFAULTS: SettingValues = {
+  "sources.greenhouse.enabled": true,
+  "sources.lever.enabled": true,
+  "sources.ashby.enabled": true,
+  "sources.workable.enabled": true,
+  "llm.paused": false,
+  "llm.monthly_cap_usd": 10,
+  "llm.confidence_threshold": 0.7,
+};
+
+export interface Settings {
+  get<K extends SettingKey>(key: K): Promise<SettingValues[K]>;
+}
+
+/**
+ * Reads all settings in one query and caches them. Workers: ttlMs 60_000 (Spec 00 §5.6).
+ * Jobs: ttlMs Infinity (read once at start).
+ */
+export function createDbSettings(db: Db, opts: { ttlMs?: number; now?: () => number } = {}): Settings {
+  const ttl = opts.ttlMs ?? 60_000;
+  const now = opts.now ?? Date.now;
+  let cache: { at: number; values: SettingValues } | null = null;
+
+  const load = async (): Promise<SettingValues> => {
+    const keys = Object.keys(SETTING_DEFAULTS) as SettingKey[];
+    const rows = await db.select().from(settingsTable).where(inArray(settingsTable.key, keys));
+    const values = { ...SETTING_DEFAULTS } as Record<string, unknown>;
+    for (const r of rows) {
+      const fallback = values[r.key];
+      if (typeof r.value === typeof fallback) values[r.key] = r.value;
+    }
+    return values as unknown as SettingValues;
+  };
+
+  return {
+    async get(key) {
+      if (!cache || now() - cache.at >= ttl) cache = { at: now(), values: await load() };
+      return cache.values[key];
+    },
+  };
+}
+
+/** In-memory settings for tests. */
+export function createFakeSettings(overrides: Partial<SettingValues> = {}): Settings & {
+  set<K extends SettingKey>(key: K, value: SettingValues[K]): void;
+} {
+  const values: SettingValues = { ...SETTING_DEFAULTS, ...overrides };
+  return {
+    get: async (key) => values[key],
+    set: (key, value) => {
+      values[key] = value;
+    },
+  };
+}

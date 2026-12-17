@@ -54,21 +54,15 @@ This is `PROFILE_ENCRYPTION_KEY`. Its version, `PROFILE_ENCRYPTION_KEY_VERSION`,
 | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | From step 2.5 and 2.4 |
 | `CRAWLER_CONTACT` | A contact URL or email for the crawler's User-Agent |
 
-**Cloudflare Worker secrets** (on the `app` Worker): Cloudflare dashboard → Workers & Pages → `app` → Settings → Variables and Secrets → Add, type **Secret**:
-
-| Secret | Value |
-|---|---|
-| `DATABASE_URL` | Neon `production` branch connection string |
-| `PROFILE_ENCRYPTION_KEY` | From step 5 |
-| `PROFILE_ENCRYPTION_KEY_VERSION` | `1` |
+**Cloudflare Worker secrets:** nothing to enter by hand. The deploy workflow passes `DATABASE_URL` from GitHub secrets to the `app` Worker on every deploy. When Spec 03 needs the encryption key, add `PROFILE_ENCRYPTION_KEY` and `PROFILE_ENCRYPTION_KEY_VERSION` to GitHub secrets the same way.
 
 ## 7. Your computer (only for running Qualifly locally)
 
 1. Install **Git** and **Node.js 24 LTS** (on Windows, the installer from nodejs.org).
 2. Turn on pnpm: `corepack enable` in a terminal.
 3. Clone the repo, then run `pnpm install`.
-4. Copy `.env.example` to `.env` (jobs) and `apps/web/.dev.vars` (website), and fill in the Neon **`dev`** branch connection string. Both files are git-ignored.
-5. Wrangler (Cloudflare's CLI) is installed with the project, so there's nothing extra to install.
+4. Copy `.env.example` to `.env` (jobs) and create `apps/web/.dev.vars` with `DATABASE_URL=` set to the Neon **`dev`** branch connection string. Both files are git-ignored.
+5. Cloudflare's `cf` CLI is installed with the project, so there's nothing extra to install.
 
 ## 8. If scheduled jobs stop running
 

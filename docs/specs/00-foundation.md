@@ -307,7 +307,7 @@ Both return the same Drizzle `Db` type, so query code is shared.
 - A request-ID middleware, an error middleware (`AppError` → `ApiErrorBody`), and a logger middleware.
 - `GET /api/health` → `200 { status: "ok" | "degraded", db: "ok" | "error", storage: "ok" | "error", version: <git sha>, lastCrawlAt: <timestamp | null> }`. `lastCrawlAt` is the latest finished `crawl` row in `job_runs`; it is `null` until Spec 01 exists.
 - `src/pages/index.astro`: a placeholder home page with the product name and tagline.
-- `wrangler.jsonc`: Worker name `app` (account subdomain `qualifly`, so the site is `app.qualifly.workers.dev`), static assets directory, R2 binding `RAW_SNAPSHOTS`, `nodejs_compat` flag.
+- `cloudflare.config.ts` (Cloudflare `cf` CLI; Astro's adapter v15 no longer uses Wrangler): Worker name `app` (account subdomain `qualifly`, so the site is `app.qualifly.workers.dev`), R2 binding `RAW_SNAPSHOTS`, secret `DATABASE_URL`, text `APP_VERSION`, `nodejs_compat` flag. Astro's Cloudflare Images and KV sessions are turned off so no extra resources are provisioned.
 
 ### 5.9 Jobs skeleton (`apps/jobs`)
 
@@ -326,7 +326,7 @@ Both return the same Drizzle `Db` type, so query code is shared.
 - `created_at` and `updated_at` on every mutable table.
 - Foreign keys always indexed.
 
-### 6.2 Initial schema (one migration, `0000_initial`)
+### 6.2 Initial schema (migrations `<timestamp>_initial` and `<timestamp>_seed_settings`)
 
 | Table | Columns | Keys and indexes |
 |---|---|---|
@@ -346,7 +346,7 @@ Both return the same Drizzle `Db` type, so query code is shared.
 
 `inbound_emails` and `rejections` are placeholders shaped for Spec 08, which may amend them through its own migration.
 
-**Seed rows for `settings`** (inserted by the initial migration):
+**Seed rows for `settings`** (inserted by the `seed_settings` migration; existing values are kept):
 
 | Key | Default |
 |---|---|
@@ -432,7 +432,7 @@ No fixed coverage percentage. Each later spec lists the tests it must add.
 
 | Variable | Used by | Notes |
 |---|---|---|
-| `DATABASE_URL` | web, jobs | Neon connection string (`dev` branch locally, `main` in production) |
+| `DATABASE_URL` | web, jobs | Neon connection string (`dev` branch locally, `production` in GitHub secrets; the deploy passes it to the Worker) |
 | `ANTHROPIC_API_KEY` | jobs (and web if Spec 06 needs on-demand classification) | |
 | `LLM_MODEL_SMALL`, `LLM_MODEL_LARGE` | jobs, web | Concrete Anthropic model ids |
 | `PROFILE_ENCRYPTION_KEY`, `PROFILE_ENCRYPTION_KEY_VERSION` | web | 32 random bytes, base64; version starts at 1 |
@@ -440,6 +440,9 @@ No fixed coverage percentage. Each later spec lists the tests it must add.
 | `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | jobs | S3-compatible access; the Worker uses the `RAW_SNAPSHOTS` binding instead |
 | `CRAWLER_CONTACT` | jobs | Contact URL or email sent in the crawler's User-Agent |
 | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | deploy workflow | GitHub secrets only |
+| `APP_VERSION` | web | Set by the deploy (short git SHA); reported by `/api/health` |
+| `LOG_LEVEL` | jobs | `debug` / `info` / `warn` / `error`, default `info` |
+| `TEST_DATABASE_URL` | tests | Throwaway Postgres; database tests are skipped without it |
 
 ## 13. Decisions made in the grilling session
 
@@ -493,6 +496,20 @@ These follow from the decisions above but weren't asked as separate questions. C
 5. A `job_runs` table was added, so job summaries, health and staleness have one source.
 6. Workers cache `settings` for 60 seconds.
 
+## 15. Implementation notes (17 Dec 2026)
+
+Choices made while building, for review. None changes a decision in §13.
+
+1. **Versions** at build time: Node 24 in CI (local 22.23), pnpm 10.28, TypeScript 7.0, Astro 7.5 with `@astrojs/cloudflare` 15, React 19, Hono 5, Zod 4, Drizzle ORM 0.45, Vitest 5, Biome 2.6, Playwright 1.66. All pinned exactly.
+2. **Deploy tool:** `cf deploy --prebuilt --secrets-file` replaces Wrangler (D30). `DATABASE_URL` reaches the Worker from GitHub secrets at every deploy.
+3. **Licence check as implemented:** every dependency listed directly in a `package.json` must be MIT, Apache-2.0, BSD-2/3-Clause or ISC, or a public-domain-style licence (Unlicense, CC0-1.0, 0BSD, BlueOak-1.0.0; `postgres` is Unlicense). Indirect dependencies may not be GPL or AGPL. Build tools pull in LGPL (image library) and MPL-2.0 (CSS minifier) indirectly; these are allowed because they are not shipped or modified.
+4. **Tests against real Postgres** use `TEST_DATABASE_URL` (Postgres 18 container in CI) and are skipped without it.
+5. **End-to-end smoke** in CI accepts a "degraded" health response, because the Neon HTTP driver has no Neon to reach there. The deploy workflow checks for a real 200 against production, then runs the jobs `healthcheck` against Neon and R2.
+6. **One required check:** the `ci` job aggregates lint, types, tests, migrations, licences, end-to-end and secret scan, so the `main` ruleset requires just `ci`.
+7. **LLM defaults:** small `claude-haiku-5-5`, large `claude-sonnet-5-5`, priced from Anthropic's list prices. A model with no configured price is refused at startup, so the budget can always be enforced.
+8. **Drizzle helpers** (`eq`, `sql`, …) are re-exported from `@qualifly/db` to keep a single Drizzle instance across packages.
+9. **Web environment for Spec 00** is only `DATABASE_URL` and `APP_VERSION`; the encryption key is added when Spec 03 first uses it.
+
 ## Changelog
 
 | Date | Change |
@@ -500,3 +517,4 @@ These follow from the decisions above but weren't asked as separate questions. C
 | 12 Dec 2026 | Approved |
 | 17 Dec 2026 | Worker renamed `app` and account subdomain set to `qualifly`, so the site is `app.qualifly.workers.dev` (keeps the founder's username out of the public URL) |
 | 17 Dec 2026 | Neon branches named `production` (Neon's default name) and `dev`; Postgres 18 |
+| 17 Dec 2026 | Built. Implementation notes in §15; deploy via `cf` CLI; migrations split into `initial` and `seed_settings` |
