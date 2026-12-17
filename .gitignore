@@ -9,6 +9,7 @@ build/
 .svelte-kit/
 .output/
 .wrangler/
+.astro/
 
 # Environment and secrets (never commit)
 .env
@@ -29,3 +30,9 @@ Thumbs.db
 # Editors
 .vscode/
 .idea/
+
+# Cloudflare build output and local state, Playwright results
+.cloudflare/
+test-results/
+playwright-report/
+.secrets

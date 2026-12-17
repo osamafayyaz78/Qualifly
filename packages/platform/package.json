@@ -1,0 +1,21 @@
+{
+  "name": "@qualifly/platform",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.22.0",
+    "@qualifly/core": "workspace:*",
+    "@qualifly/db": "workspace:*",
+    "aws4fetch": "1.0.20",
+    "zod": "4.6.7"
+  }
+}

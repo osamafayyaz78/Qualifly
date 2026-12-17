@@ -1,0 +1,81 @@
+name: Deploy
+
+# Runs after CI succeeds on a push to main: migrate first, then deploy, then check production (Spec 00 §10).
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    # Manual runs only from main: production must never get unreviewed code (main is protected).
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: production
+    env:
+      DEPLOY_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.DEPLOY_SHA }}
+      - name: Version (short commit SHA, Spec 00 §12)
+        run: echo "APP_VERSION=${DEPLOY_SHA::7}" >> "$GITHUB_ENV"
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: 1. Apply database migrations (Neon production)
+        run: pnpm db:migrate
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+
+      - name: 2. Build the site
+        run: pnpm --filter @qualifly/web build
+        env:
+          APP_VERSION: ${{ env.APP_VERSION }}
+
+      - name: 3. Deploy the Worker with its secrets
+        working-directory: apps/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          trap 'rm -f .secrets' EXIT
+          node -e 'require("fs").writeFileSync(".secrets", JSON.stringify({ DATABASE_URL: process.env.DATABASE_URL }), { mode: 0o600 })'
+          pnpm exec cf deploy --prebuilt --force --message "Deploy ${APP_VERSION}" --secrets-file .secrets
+
+      - name: 4. Check production health (and that the new version is live)
+        run: |
+          for i in $(seq 1 24); do
+            code=$(curl -s -o health.json -w '%{http_code}' https://app.qualifly.workers.dev/api/health || true)
+            live=$(node -e 'try { console.log(JSON.parse(require("fs").readFileSync("health.json","utf8")).version) } catch { console.log("") }')
+            if [ "$code" = "200" ] && [ "$live" = "$APP_VERSION" ]; then cat health.json; echo; exit 0; fi
+            echo "Attempt $i: HTTP $code, live version '$live', want '$APP_VERSION'"; cat health.json 2>/dev/null; echo; sleep 10
+          done
+          echo "Production did not report healthy on version $APP_VERSION"; exit 1
+
+      - name: 5. Jobs healthcheck (database + R2 from GitHub Actions)
+        run: pnpm --filter @qualifly/jobs start healthcheck
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          CRAWLER_CONTACT: ${{ secrets.CRAWLER_CONTACT }}
