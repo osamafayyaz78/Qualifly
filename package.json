@@ -12,7 +12,7 @@
     "test": "pnpm -r test",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
-    "licenses": "node scripts/check-licenses.mjs",
+    "check:licenses": "node scripts/check-licenses.mjs",
     "db:generate": "pnpm --filter @qualifly/db generate",
     "db:migrate": "pnpm --filter @qualifly/db migrate"
   },

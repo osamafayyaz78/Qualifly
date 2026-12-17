@@ -47,7 +47,7 @@ jobs:
       - name: Unit, contract and database tests
         run: pnpm test
       - name: Licence check
-        run: pnpm licenses
+        run: pnpm run check:licenses
 
   e2e:
     name: End-to-end smoke test
