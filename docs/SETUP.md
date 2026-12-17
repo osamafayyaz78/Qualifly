@@ -21,8 +21,8 @@ The accounts and secrets only Osama can create. Do this once, before Wave 0 (Spe
 ## 3. Neon (free plan)
 
 1. Create an account at [neon.com](https://neon.com/).
-2. Create a project named `qualifly` in region **AWS US East 1 (N. Virginia)**.
-3. The default branch is `main` (production). Create a second branch named `dev` from it (local development).
+2. ✅ Project `qualifly` (`gentle-lake-99555488`) in **AWS US East 1 (N. Virginia)**, Postgres 18.
+3. ✅ Branches: `production` (default) and `dev` (created from it, for local development).
 4. Copy the connection string for each branch (Dashboard → Connect). These are `DATABASE_URL` values.
 
 ## 4. Anthropic (needed from Wave 1)
@@ -47,7 +47,7 @@ This is `PROFILE_ENCRYPTION_KEY`. Its version, `PROFILE_ENCRYPTION_KEY_VERSION`,
 
 | Secret | Value |
 |---|---|
-| `DATABASE_URL` | Neon `main` branch connection string |
+| `DATABASE_URL` | Neon `production` branch connection string |
 | `ANTHROPIC_API_KEY` | From step 4 (add when you reach Wave 1) |
 | `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` | From step 2.4 |
 | `R2_BUCKET` | `qualifly-raw` |
@@ -58,7 +58,7 @@ This is `PROFILE_ENCRYPTION_KEY`. Its version, `PROFILE_ENCRYPTION_KEY_VERSION`,
 
 | Secret | Value |
 |---|---|
-| `DATABASE_URL` | Neon `main` branch connection string |
+| `DATABASE_URL` | Neon `production` branch connection string |
 | `PROFILE_ENCRYPTION_KEY` | From step 5 |
 | `PROFILE_ENCRYPTION_KEY_VERSION` | `1` |
 

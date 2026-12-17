@@ -30,7 +30,7 @@ Nothing. External services, set up by Osama using `docs/SETUP.md`:
 | Service | Used for |
 |---|---|
 | Cloudflare (free plan) | Workers hosting at `app.qualifly.workers.dev`, R2 bucket |
-| Neon (free plan), AWS US East (N. Virginia) | Postgres: branches `main` (production) and `dev` (local development) |
+| Neon (free plan), AWS US East (N. Virginia) | Postgres 18, project `qualifly`: branches `production` (default) and `dev` (local development) |
 | Anthropic API | `LlmClient` provider |
 | GitHub Actions | CI, deploys, scheduled jobs |
 
@@ -404,7 +404,7 @@ Both return the same Drizzle `Db` type, so query code is shared.
 
 - [ ] `pnpm install` and `pnpm -r build` succeed from a clean clone on Node 24.
 - [ ] CI runs on every push and pull request: Biome check, type-check, unit tests, migrations applied to a throwaway Postgres container, licence check, secret scan.
-- [ ] The initial migration creates every table in 6.2 and seeds `settings`, on the CI container and on Neon `dev` and `main`.
+- [ ] The initial migration creates every table in 6.2 and seeds `settings`, on the CI container and on Neon `dev` and `production`.
 - [ ] `packages/core` exports every schema in section 5 and `summarizePosting`, with tests.
 - [ ] `packages/platform` provides the logger, settings reader, env loader, crypto, blob store and `LlmClient` (real and fake), with tests, including the budget guard.
 - [ ] `packages/db` exposes `createWorkerDb`, `createNodeDb` and the schema.
@@ -499,3 +499,4 @@ These follow from the decisions above but weren't asked as separate questions. C
 |---|---|
 | 12 Dec 2026 | Approved |
 | 17 Dec 2026 | Worker renamed `app` and account subdomain set to `qualifly`, so the site is `app.qualifly.workers.dev` (keeps the founder's username out of the public URL) |
+| 17 Dec 2026 | Neon branches named `production` (Neon's default name) and `dev`; Postgres 18 |
