@@ -13,7 +13,7 @@ The accounts and secrets only Osama can create. Do this once, before Wave 0 (Spe
 
 1. Create an account at [dash.cloudflare.com](https://dash.cloudflare.com/) if you don't have one.
    - **Add a payment card** (Manage Account → Billing). R2 won't turn on without one, even though Qualifly stays inside the free tier (10 GB storage, 1M writes and 10M reads a month). You're only charged above those limits.
-2. **Workers subdomain:** Workers & Pages → choose your `*.workers.dev` subdomain. The site will live at `qualifly.<subdomain>.workers.dev`.
+2. ✅ **Workers subdomain** is `qualifly`, and the Worker is named `app`, so the site lives at `app.qualifly.workers.dev`.
 3. **R2 bucket:** R2 → Create bucket → name `qualifly-raw`. Then Settings → Object lifecycle rules → add a rule that deletes objects **30 days** after upload.
 4. **R2 access key for the jobs:** R2 → Manage R2 API tokens → Create token with "Object Read & Write" on `qualifly-raw`. Copy the **Access Key ID**, **Secret Access Key** and your **Account ID**.
 5. **Deploy token for GitHub Actions:** My Profile → API Tokens → Create Token → "Edit Cloudflare Workers" template. Restrict it to your account. Copy the token.
@@ -54,7 +54,7 @@ This is `PROFILE_ENCRYPTION_KEY`. Its version, `PROFILE_ENCRYPTION_KEY_VERSION`,
 | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | From step 2.5 and 2.4 |
 | `CRAWLER_CONTACT` | A contact URL or email for the crawler's User-Agent |
 
-**Cloudflare Worker secrets** (after the first deploy creates the `qualifly` Worker): Cloudflare dashboard → Workers & Pages → `qualifly` → Settings → Variables and Secrets → Add, type **Secret**:
+**Cloudflare Worker secrets** (on the `app` Worker): Cloudflare dashboard → Workers & Pages → `app` → Settings → Variables and Secrets → Add, type **Secret**:
 
 | Secret | Value |
 |---|---|
