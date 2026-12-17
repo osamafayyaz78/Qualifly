@@ -20,12 +20,18 @@ const ALLOWED = new Set([
   "CC0-1.0",
   "BlueOak-1.0.0",
 ]);
+// "A OR B": any allowed part is enough. "A AND B": every part must be allowed.
 const isAllowed = (lic) =>
   lic
-    .split(/\s+OR\s+|\s+AND\s+|[()]/)
-    .map((s) => s.trim())
-    .filter(Boolean)
-    .some((l) => ALLOWED.has(l));
+    .replace(/[()]/g, " ")
+    .split(/\s+OR\s+/)
+    .some((alt) =>
+      alt
+        .split(/\s+AND\s+/)
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .every((l) => ALLOWED.has(l)),
+    );
 const isStrongCopyleft = (lic) => /(^|[^L])\bGPL\b|AGPL/.test(lic) && !/\bOR\b/.test(lic);
 
 const tree = JSON.parse(

@@ -1,10 +1,12 @@
-import { AppError } from "@qualifly/core";
-import { describe, expect, it } from "vitest";
+import { AppError, isAppError } from "@qualifly/core";
+import { createNodeDb, llmUsage } from "@qualifly/db";
+import { afterAll, describe, expect, it } from "vitest";
 import { z } from "zod";
 import {
   costUsd,
   createCrypto,
   createDbSettings,
+  createDbUsageStore,
   createFakeBlobStore,
   createFakeSettings,
   createFakeTransport,
@@ -12,8 +14,10 @@ import {
   createGuardedLlmClient,
   createLogger,
   createR2BindingBlobStore,
+  createS3BlobStore,
   DEFAULT_PRICES,
   EnvParts,
+  gunzip,
   loadEnv,
   type R2BucketLike,
 } from "./index";
@@ -49,6 +53,15 @@ describe("crypto", () => {
     await expect(c.decrypt("v9.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA")).rejects.toMatchObject({
       code: "CONFIG_INVALID",
     });
+  });
+
+  it("rejects bad keys and duplicate versions at construction, synchronously", () => {
+    expect(() => createCrypto({ current, previous: [{ version: 2, keyBase64: key(1) }] })).toThrow(
+      /share version/,
+    );
+    expect(() => createCrypto({ current: { version: 1, keyBase64: btoa("short") } })).toThrow(/32 bytes/);
+    expect(() => createCrypto({ current: { version: 1, keyBase64: "not base64!!" } })).toThrow(/base64/);
+    expect(() => createCrypto({ current: { version: 0, keyBase64: key(1) } })).toThrow(/positive integer/);
   });
 
   it("still decrypts values written with a previous key after rotation", async () => {
@@ -108,13 +121,27 @@ describe("settings", () => {
     expect(queries).toBe(2);
   });
 
-  it("falls back to defaults for missing rows and wrong types", async () => {
+  it("falls back to defaults for missing rows and wrong types, and logs the wrong type", async () => {
     const fakeDb = {
-      select: () => ({ from: () => ({ where: async () => [{ key: "llm.paused", value: "yes" }] }) }),
+      select: () => ({
+        from: () => ({ where: async () => [{ key: "llm.monthly_cap_usd", value: "25" }] }),
+      }),
     } as never;
-    const s = createDbSettings(fakeDb);
+    const lines: string[] = [];
+    const s = createDbSettings(fakeDb, { log: createLogger({ write: (l) => lines.push(l) }) });
+    expect(await s.get("llm.monthly_cap_usd")).toBe(10);
     expect(await s.get("llm.paused")).toBe(false);
     expect(await s.get("llm.confidence_threshold")).toBe(0.7);
+    expect(lines.join("")).toContain("llm.monthly_cap_usd");
+  });
+
+  it("treats a mistyped llm.paused as paused (fail safe)", async () => {
+    for (const value of ["true", "false", 1, null]) {
+      const fakeDb = {
+        select: () => ({ from: () => ({ where: async () => [{ key: "llm.paused", value }] }) }),
+      } as never;
+      expect(await createDbSettings(fakeDb).get("llm.paused")).toBe(true);
+    }
   });
 });
 
@@ -254,5 +281,119 @@ describe("logger", () => {
     const parsed = JSON.parse(lines[0] as string);
     expect(parsed).toMatchObject({ level: "info", msg: "board fetched", job: "crawl", company: "kong" });
     expect(parsed.err.message).toBe("boom");
+  });
+});
+
+describe("blob store failures become UPSTREAM_FAILED (Spec 00 §8)", () => {
+  const expectUpstream = async (p: Promise<unknown>) => {
+    const err = await p.then(
+      () => null,
+      (e: unknown) => e,
+    );
+    expect(isAppError(err) && err.code === "UPSTREAM_FAILED" && err.httpStatus === 502).toBe(true);
+  };
+
+  it("R2 binding errors", async () => {
+    const failing = {
+      put: async () => Promise.reject(new Error("binding down")),
+      get: async () => Promise.reject(new Error("binding down")),
+      delete: async () => Promise.reject(new Error("binding down")),
+      head: async () => null,
+    } satisfies R2BucketLike;
+    const store = createR2BindingBlobStore(failing);
+    await expectUpstream(store.put("k", "v"));
+    await expectUpstream(store.get("k"));
+    await expectUpstream(store.delete("k"));
+  });
+});
+
+describe("S3 blob store (used by the jobs)", () => {
+  const opts = { accountId: "acct", accessKeyId: "AKID", secretAccessKey: "SECRET", bucket: "qualifly-raw" };
+
+  it("signs requests to the R2 endpoint and stores gzip with content-encoding", async () => {
+    const seen: Request[] = [];
+    const objects = new Map<string, Uint8Array>();
+    const fetchImpl = (async (input: Request) => {
+      seen.push(input.clone());
+      const path = new URL(input.url).pathname;
+      if (input.method === "PUT") {
+        objects.set(path, new Uint8Array(await input.arrayBuffer()));
+        return new Response(null, { status: 200 });
+      }
+      const body = objects.get(path);
+      return body ? new Response(body as BodyInit) : new Response("missing", { status: 404 });
+    }) as typeof fetch;
+    const store = createS3BlobStore({ ...opts, fetchImpl });
+
+    await store.put("raw/greenhouse/acme/2026-12-17/jobs.json.gz", '{"jobs":[]}', { gzip: true });
+    const put = seen[0] as Request;
+    expect(put.url).toBe(
+      "https://acct.r2.cloudflarestorage.com/qualifly-raw/raw/greenhouse/acme/2026-12-17/jobs.json.gz",
+    );
+    expect(put.headers.get("authorization")).toMatch(/^AWS4-HMAC-SHA256 Credential=AKID\//);
+    expect(put.headers.get("content-encoding")).toBe("gzip");
+    const stored = objects.values().next().value as Uint8Array;
+    expect(new TextDecoder().decode(await gunzip(stored))).toBe('{"jobs":[]}');
+
+    const back = await store.get("raw/greenhouse/acme/2026-12-17/jobs.json.gz");
+    expect(new TextDecoder().decode(back as Uint8Array)).toBe('{"jobs":[]}');
+    expect(await store.get("nope")).toBeNull();
+  });
+
+  it("maps HTTP and network failures to UPSTREAM_FAILED", async () => {
+    const status500 = createS3BlobStore({
+      ...opts,
+      fetchImpl: (async () => new Response("x", { status: 500 })) as typeof fetch,
+    });
+    const offline = createS3BlobStore({
+      ...opts,
+      fetchImpl: (async () => Promise.reject(new TypeError("fetch failed"))) as typeof fetch,
+    });
+    for (const p of [
+      status500.put("k", "v"),
+      status500.get("k"),
+      offline.put("k", "v"),
+      offline.get("k"),
+      offline.delete("k"),
+    ]) {
+      const err = await p.then(
+        () => null,
+        (e: unknown) => e,
+      );
+      expect(isAppError(err) && err.code === "UPSTREAM_FAILED").toBe(true);
+    }
+  });
+});
+
+const dbUrl = process.env.TEST_DATABASE_URL;
+describe.skipIf(!dbUrl)("usage store against Postgres (TEST_DATABASE_URL, migrated)", () => {
+  const conn = dbUrl ? createNodeDb(dbUrl) : undefined;
+  afterAll(async () => conn?.close());
+
+  it("sums only this UTC month's spend, from numeric to number", async () => {
+    const db = (conn as NonNullable<typeof conn>).db;
+    const store = createDbUsageStore(db);
+    const now = new Date();
+    const before = await store.monthToDateCostUsd(now);
+
+    // Last month (one second before the UTC month started): must not count.
+    const monthStart = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1);
+    await db.insert(llmUsage).values({
+      id: crypto.randomUUID(),
+      at: new Date(monthStart - 1000),
+      purpose: "test",
+      model: "claude-haiku-5-5",
+      inputTokens: 1,
+      outputTokens: 1,
+      costUsd: "5.000000",
+      ok: true,
+    });
+    const base = { purpose: "test", model: "claude-haiku-5-5", inputTokens: 10, outputTokens: 5 };
+    await store.record({ ...base, costUsd: 0.123456, ok: true });
+    await store.record({ ...base, costUsd: 0.000001, ok: false });
+
+    const after = await store.monthToDateCostUsd(now);
+    expect(typeof after).toBe("number");
+    expect(after - before).toBeCloseTo(0.123457, 6);
   });
 });

@@ -509,6 +509,15 @@ Choices made while building, for review. None changes a decision in §13.
 7. **LLM defaults:** small `claude-haiku-5-5`, large `claude-sonnet-5-5`, priced from Anthropic's list prices. A model with no configured price is refused at startup, so the budget can always be enforced.
 8. **Drizzle helpers** (`eq`, `sql`, …) are re-exported from `@qualifly/db` to keep a single Drizzle instance across packages.
 9. **Web environment for Spec 00** is only `DATABASE_URL` and `APP_VERSION`; the encryption key is added when Spec 03 first uses it.
+10. **Migration order (D31).** Drizzle applies only migrations newer than the newest one in the database, so a parallel branch's older migration would be skipped silently. Two guards: CI runs `pnpm check:migrations`, which fails a branch whose new migration is not newer than every migration on `main`, or that edits a merged one; and `pnpm db:migrate` refuses to run if any local migration would be skipped. The `main` ruleset should require branches to be up to date before merging, so two green branches can't both merge against an old `main`.
+11. **`lastCrawlAt`** is the latest crawl with status `succeeded`; running, crashed and failed runs are ignored.
+12. **Errors with status 500 or above** return a generic message (the code is kept) and the real message is logged, because they can carry provider errors, configuration or spend. 4xx messages are returned as written.
+13. **Posting links** (`applyUrl`, `jobUrl`) accept only `http` and `https`, so a `javascript:` link from an ATS can't become stored XSS.
+14. **Storage errors**, including network failures, surface as `UPSTREAM_FAILED` (502) from both blob stores.
+15. **Settings with the wrong type** fall back to the default and are logged; `llm.paused` falls back to paused (true), never to unpaused.
+16. **LLM cap under concurrency:** the guard checks spend before a call and records it after, so parallel calls can each pass and overshoot the cap by at most one call's cost per concurrent call. Spec 02 limits LLM concurrency to keep this small.
+17. **`createNodeDb`** returns `{ db, close }` rather than a bare `Db`, so jobs can close the connection pool on exit.
+18. **Manual deploys** (`workflow_dispatch`) run only from `main`; the deploy waits until `/api/health` reports the new short-SHA version.
 
 ## Changelog
 
@@ -518,3 +527,4 @@ Choices made while building, for review. None changes a decision in §13.
 | 17 Dec 2026 | Worker renamed `app` and account subdomain set to `qualifly`, so the site is `app.qualifly.workers.dev` (keeps the founder's username out of the public URL) |
 | 17 Dec 2026 | Neon branches named `production` (Neon's default name) and `dev`; Postgres 18 |
 | 17 Dec 2026 | Built. Implementation notes in §15; deploy via `cf` CLI; migrations split into `initial` and `seed_settings` |
+| 17 Dec 2026 | Independent review fixes: migration-order guards (D31), health `lastCrawlAt`, generic 5xx messages, http(s)-only links, storage errors, settings fail-safe, deploy hardening (§15 items 10–18) |

@@ -6,7 +6,7 @@ import { newId, newShortId } from "@qualifly/core";
 import postgres from "postgres";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { companies, createNodeDb, type NodeDb, postings, settings, users } from "./index";
-import { runMigrations } from "./migrate";
+import { findSkippedMigrations, runMigrations } from "./migrate";
 
 const url = process.env.TEST_DATABASE_URL;
 
@@ -93,5 +93,28 @@ describe.skipIf(!url)("database (TEST_DATABASE_URL)", () => {
     const email = `Osama.${newShortId()}@Example.com`;
     await conn.db.insert(users).values({ id: newId(), email });
     await expect(conn.db.insert(users).values({ id: newId(), email: email.toLowerCase() })).rejects.toThrow();
+  });
+});
+
+describe("findSkippedMigrations (the migration-order guard)", () => {
+  const m = (when: number, hash: string) => ({ folderMillis: when, hash });
+  const a = (when: number, hash: string) => ({ createdAt: when, hash });
+
+  it("finds nothing on a fresh database", () => {
+    expect(findSkippedMigrations([m(1, "a"), m(2, "b")], [])).toEqual([]);
+  });
+
+  it("finds nothing when only newer migrations are pending", () => {
+    expect(findSkippedMigrations([m(1, "a"), m(2, "b"), m(3, "c")], [a(1, "a"), a(2, "b")])).toEqual([]);
+  });
+
+  it("flags an older migration that merged after a newer one was applied", () => {
+    // Spec 02's T3 deployed first; Spec 01's T2 arrives later and drizzle would skip it.
+    const skipped = findSkippedMigrations([m(1, "a"), m(2, "late"), m(3, "c")], [a(1, "a"), a(3, "c")]);
+    expect(skipped).toEqual([m(2, "late")]);
+  });
+
+  it("flags an applied migration whose file was edited", () => {
+    expect(findSkippedMigrations([m(1, "edited")], [a(1, "original")])).toEqual([m(1, "edited")]);
   });
 });

@@ -27,7 +27,7 @@ async function main(): Promise<number> {
         log,
         env,
         // Jobs read settings once at start.
-        settings: createDbSettings(db, { ttlMs: Number.POSITIVE_INFINITY }),
+        settings: createDbSettings(db, { ttlMs: Number.POSITIVE_INFINITY, log }),
         blobs: createS3BlobStore({
           accountId: env.R2_ACCOUNT_ID,
           accessKeyId: env.R2_ACCESS_KEY_ID,

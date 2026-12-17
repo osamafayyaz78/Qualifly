@@ -6,8 +6,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "wrangler dev --port 4321",
-    "deploy": "wrangler deploy",
+    "preview": "astro preview --port 4321",
+    "deploy": "cf deploy --prebuilt",
     "typecheck": "astro sync && tsc -p tsconfig.json",
     "test": "vitest run",
     "test:e2e": "playwright test"

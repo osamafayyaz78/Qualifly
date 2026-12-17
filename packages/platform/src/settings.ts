@@ -1,4 +1,5 @@
 import { type Db, inArray, settings as settingsTable } from "@qualifly/db";
+import type { Logger } from "./logger";
 
 /** Runtime switches stored in the `settings` table (Spec 00 §6.2). */
 export interface SettingValues {
@@ -31,7 +32,10 @@ export interface Settings {
  * Reads all settings in one query and caches them. Workers: ttlMs 60_000 (Spec 00 §5.6).
  * Jobs: ttlMs Infinity (read once at start).
  */
-export function createDbSettings(db: Db, opts: { ttlMs?: number; now?: () => number } = {}): Settings {
+export function createDbSettings(
+  db: Db,
+  opts: { ttlMs?: number; now?: () => number; log?: Logger } = {},
+): Settings {
   const ttl = opts.ttlMs ?? 60_000;
   const now = opts.now ?? Date.now;
   let cache: { at: number; values: SettingValues } | null = null;
@@ -42,7 +46,13 @@ export function createDbSettings(db: Db, opts: { ttlMs?: number; now?: () => num
     const values = { ...SETTING_DEFAULTS } as Record<string, unknown>;
     for (const r of rows) {
       const fallback = values[r.key];
-      if (typeof r.value === typeof fallback) values[r.key] = r.value;
+      if (typeof r.value === typeof fallback) {
+        values[r.key] = r.value;
+        continue;
+      }
+      opts.log?.warn("settings: stored value has the wrong type; using a safe value", { key: r.key });
+      // Fail safe: anything stored for llm.paused other than the boolean false means paused.
+      if (r.key === "llm.paused") values[r.key] = true;
     }
     return values as unknown as SettingValues;
   };

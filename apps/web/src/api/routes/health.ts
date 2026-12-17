@@ -1,4 +1,4 @@
-import { desc, eq, jobRuns, sql } from "@qualifly/db";
+import { and, desc, eq, isNotNull, jobRuns, sql } from "@qualifly/db";
 import { Hono } from "hono";
 import type { AppEnv } from "../app";
 
@@ -7,7 +7,7 @@ export interface HealthBody {
   db: "ok" | "error";
   storage: "ok" | "error";
   version: string;
-  /** Latest finished crawl; null until Spec 01 runs. Spec 05 warns when it is over 48 hours old. */
+  /** Latest successfully finished crawl (running or crashed runs are ignored); null until Spec 01 runs. Spec 05 warns when it is over 48 hours old. */
   lastCrawlAt: string | null;
 }
 
@@ -22,7 +22,7 @@ export const healthRoutes = new Hono<AppEnv>().get("/", async (c) => {
     const [row] = await db
       .select({ finishedAt: jobRuns.finishedAt })
       .from(jobRuns)
-      .where(eq(jobRuns.kind, "crawl"))
+      .where(and(eq(jobRuns.kind, "crawl"), eq(jobRuns.status, "succeeded"), isNotNull(jobRuns.finishedAt)))
       .orderBy(desc(jobRuns.finishedAt))
       .limit(1);
     lastCrawlAt = row?.finishedAt ? row.finishedAt.toISOString() : null;

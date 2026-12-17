@@ -37,6 +37,17 @@ async function pipe(data: Uint8Array, stream: CompressionStream | DecompressionS
   return new Uint8Array(await out.arrayBuffer());
 }
 
+/** Spec 00 §8: storage failures surface as UPSTREAM_FAILED (502), whatever the underlying error was. */
+async function upstream<T>(what: string, fn: () => Promise<T>): Promise<T> {
+  try {
+    return await fn();
+  } catch (err) {
+    if (err instanceof AppError) throw err;
+    const reason = err instanceof Error ? err.message : String(err);
+    throw new AppError("UPSTREAM_FAILED", `R2 ${what} failed: ${reason}`, 502);
+  }
+}
+
 const isGzip = (b: Uint8Array) => b.length > 2 && b[0] === 0x1f && b[1] === 0x8b;
 const toBytes = (body: Uint8Array | string) =>
   typeof body === "string" ? new TextEncoder().encode(body) : body;
@@ -46,21 +57,25 @@ export function createR2BindingBlobStore(bucket: R2BucketLike): BlobStore {
   return {
     async put(key, body, opts = {}) {
       const bytes = opts.gzip ? await gzip(toBytes(body)) : toBytes(body);
-      await bucket.put(key, bytes, {
-        httpMetadata: {
-          contentType: opts.contentType ?? "application/json",
-          ...(opts.gzip ? { contentEncoding: "gzip" } : {}),
-        },
-      });
+      await upstream("put", () =>
+        bucket.put(key, bytes, {
+          httpMetadata: {
+            contentType: opts.contentType ?? "application/json",
+            ...(opts.gzip ? { contentEncoding: "gzip" } : {}),
+          },
+        }),
+      );
     },
     async get(key) {
-      const obj = await bucket.get(key);
-      if (!obj) return null;
-      const bytes = new Uint8Array(await obj.arrayBuffer());
+      const bytes = await upstream("get", async () => {
+        const obj = await bucket.get(key);
+        return obj ? new Uint8Array(await obj.arrayBuffer()) : null;
+      });
+      if (!bytes) return null;
       return isGzip(bytes) ? gunzip(bytes) : bytes;
     },
     async delete(key) {
-      await bucket.delete(key);
+      await upstream("delete", () => bucket.delete(key));
     },
   };
 }
@@ -83,28 +98,27 @@ export function createS3BlobStore(opts: {
   const url = (key: string) => `${base}/${key.split("/").map(encodeURIComponent).join("/")}`;
   const doFetch = opts.fetchImpl ?? fetch;
 
-  const send = async (key: string, init: RequestInit): Promise<Response> => {
-    const signed = await client.sign(url(key), init);
-    return doFetch(signed);
-  };
+  // Network errors (fetch throws) become UPSTREAM_FAILED too; status errors are checked by each operation.
+  const send = (what: string, key: string, init: RequestInit): Promise<Response> =>
+    upstream(what, async () => doFetch(await client.sign(url(key), init)));
 
   return {
     async put(key, body, o = {}) {
       const bytes = o.gzip ? await gzip(toBytes(body)) : toBytes(body);
       const headers: Record<string, string> = { "content-type": o.contentType ?? "application/json" };
       if (o.gzip) headers["content-encoding"] = "gzip";
-      const res = await send(key, { method: "PUT", body: bytes as BodyInit, headers });
+      const res = await send("put", key, { method: "PUT", body: bytes as BodyInit, headers });
       if (!res.ok) throw new AppError("UPSTREAM_FAILED", `R2 put failed (${res.status})`, 502);
     },
     async get(key) {
-      const res = await send(key, { method: "GET" });
+      const res = await send("get", key, { method: "GET" });
       if (res.status === 404) return null;
       if (!res.ok) throw new AppError("UPSTREAM_FAILED", `R2 get failed (${res.status})`, 502);
-      const bytes = new Uint8Array(await res.arrayBuffer());
+      const bytes = await upstream("get", async () => new Uint8Array(await res.arrayBuffer()));
       return isGzip(bytes) ? gunzip(bytes) : bytes;
     },
     async delete(key) {
-      const res = await send(key, { method: "DELETE" });
+      const res = await send("delete", key, { method: "DELETE" });
       if (!res.ok && res.status !== 404)
         throw new AppError("UPSTREAM_FAILED", `R2 delete failed (${res.status})`, 502);
     },

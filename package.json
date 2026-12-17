@@ -13,6 +13,7 @@
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "check:licenses": "node scripts/check-licenses.mjs",
+    "check:migrations": "node scripts/check-migration-order.mjs",
     "db:generate": "pnpm --filter @qualifly/db generate",
     "db:migrate": "pnpm --filter @qualifly/db migrate"
   },

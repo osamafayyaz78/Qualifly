@@ -4,6 +4,7 @@ import {
   AppError,
   CORE_IT_TRACKS,
   Condition,
+  HttpUrl,
   ItTrack,
   KnockoutType,
   newId,
@@ -161,5 +162,23 @@ describe("errors", () => {
     expect(ApiErrorBody.safeParse({ error: { code: "NOPE", message: "x", requestId: "r1" } }).success).toBe(
       false,
     );
+  });
+});
+
+describe("HttpUrl (posting links)", () => {
+  it("accepts http and https", () => {
+    expect(HttpUrl.safeParse("https://boards.greenhouse.io/acme/jobs/1").success).toBe(true);
+    expect(HttpUrl.safeParse("http://example.com/apply?x=1").success).toBe(true);
+  });
+
+  it("rejects script and data URLs that would become stored XSS", () => {
+    for (const bad of [
+      "javascript:alert(1)",
+      "JavaScript:alert(1)",
+      "data:text/html,<b>x</b>",
+      "ftp://a.com/x",
+    ]) {
+      expect(HttpUrl.safeParse(bad).success).toBe(false);
+    }
   });
 });

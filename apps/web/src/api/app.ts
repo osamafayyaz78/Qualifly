@@ -28,7 +28,11 @@ export function createApi(getDeps: () => ApiDeps, opts: { log?: Logger } = {}) {
   app.onError((err, c) => {
     const requestId = c.get("requestId") ?? "unknown";
     if (isAppError(err)) {
-      const body: ApiErrorBody = { error: { code: err.code, message: err.message, requestId } };
+      // 5xx messages can carry internal details (provider errors, config, spend): log them, don't send them.
+      const internal = err.httpStatus >= 500;
+      if (internal) c.get("log")?.error("server error", { code: err.code, err });
+      const message = internal ? "Something went wrong" : err.message;
+      const body: ApiErrorBody = { error: { code: err.code, message, requestId } };
       return c.json(body, err.httpStatus as 400);
     }
     c.get("log")?.error("unhandled error", { err });

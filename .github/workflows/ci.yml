@@ -40,6 +40,10 @@ jobs:
         run: pnpm exec biome ci .
       - name: Type-check
         run: pnpm typecheck
+      - name: Migration order (new migrations must be newer than main's)
+        run: |
+          git fetch --no-tags --depth=1 origin main
+          pnpm run check:migrations
       - name: Apply migrations to a fresh Postgres 18
         run: pnpm db:migrate
         env:

@@ -1,6 +1,9 @@
 import { z } from "zod";
 import { ATS, ItTrack } from "./enums";
 
+/** An absolute http or https URL. */
+export const HttpUrl = z.url({ protocol: /^https?$/ });
+
 /** Shared read model of a posting (Spec 00 §5.4). */
 export const Posting = z.object({
   id: z.uuid(),
@@ -14,8 +17,9 @@ export const Posting = z.object({
   /** As written by the employer. */
   location: z.string().nullable(),
   remote: z.boolean().nullable(),
-  applyUrl: z.url(),
-  jobUrl: z.url(),
+  /** http(s) only: these are rendered as links, so javascript: and data: URLs must never pass. */
+  applyUrl: HttpUrl,
+  jobUrl: HttpUrl,
   /** 8 characters, used in public URLs. */
   shortId: z.string().length(8),
   /** "{company-slug}/{title-slug}-{shortId}" */

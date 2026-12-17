@@ -20,8 +20,15 @@ const IV_BYTES = 12;
 
 export function createCrypto(opts: { current: KeySpec; previous?: KeySpec[] }): Crypto {
   const specs = [opts.current, ...(opts.previous ?? [])];
+  // Validate everything synchronously, so a bad key fails at startup and never as a stray rejected promise.
   const keys = new Map<number, Promise<CryptoKey>>();
-  for (const s of specs) keys.set(s.version, importKey(s.keyBase64));
+  for (const s of specs) {
+    if (!Number.isInteger(s.version) || s.version < 1)
+      throw new AppError("CONFIG_INVALID", `Encryption key version must be a positive integer`, 500);
+    if (keys.has(s.version))
+      throw new AppError("CONFIG_INVALID", `Two encryption keys share version ${s.version}`, 500);
+    keys.set(s.version, importKey(decodeKey(s.keyBase64)));
+  }
 
   const keyFor = (version: number): Promise<CryptoKey> => {
     const k = keys.get(version);
@@ -61,9 +68,18 @@ export function createCrypto(opts: { current: KeySpec; previous?: KeySpec[] }): 
   };
 }
 
-async function importKey(keyBase64: string): Promise<CryptoKey> {
-  const raw = Uint8Array.from(atob(keyBase64), (c) => c.charCodeAt(0));
+function decodeKey(keyBase64: string): Uint8Array<ArrayBuffer> {
+  let raw: Uint8Array<ArrayBuffer>;
+  try {
+    raw = Uint8Array.from(atob(keyBase64), (c) => c.charCodeAt(0));
+  } catch {
+    throw new AppError("CONFIG_INVALID", "Encryption key is not valid base64", 500);
+  }
   if (raw.length !== 32) throw new AppError("CONFIG_INVALID", "Encryption key must be 32 bytes", 500);
+  return raw;
+}
+
+function importKey(raw: Uint8Array<ArrayBuffer>): Promise<CryptoKey> {
   return globalThis.crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["encrypt", "decrypt"]);
 }
 
