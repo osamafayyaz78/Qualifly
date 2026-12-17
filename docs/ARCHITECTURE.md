@@ -98,7 +98,7 @@ The LLM turns messy text into a fixed structure; plain code makes every decision
 
 ## Hosting
 
-The MVP runs on **Cloudflare's free tier** at a `*.workers.dev` address. Full detail: [Spec 00](specs/00-foundation.md).
+The MVP runs on **Cloudflare's free tier** at `app.qualifly.workers.dev`. Full detail: [Spec 00](specs/00-foundation.md).
 
 | Need | Plan |
 |---|---|

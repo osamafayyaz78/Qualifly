@@ -108,7 +108,7 @@ qualifly/
 
 ## Hosting
 
-The MVP runs on Cloudflare's free tier at a `*.workers.dev` address, with scheduled jobs on GitHub Actions and the database on Neon Postgres. A custom domain comes later, when email forwarding and branded Google sign-in need one. See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md#hosting).
+The MVP runs on Cloudflare's free tier at `app.qualifly.workers.dev`, with scheduled jobs on GitHub Actions and the database on Neon Postgres. A custom domain comes later, when email forwarding and branded Google sign-in need one. See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md#hosting).
 
 ## License
 

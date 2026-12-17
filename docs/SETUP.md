@@ -1,6 +1,8 @@
 # One-time setup
 
-The accounts and secrets only Osama can create. Do this once, before Wave 0 (Spec 00) is built. It takes about 20–30 minutes. Never paste a secret into a chat, an issue or a commit.
+The accounts and secrets only Osama can create. Do this once, before Wave 0 (Spec 00) is built. It takes about 30–45 minutes. Never paste a secret into a chat, an issue or a commit.
+
+**What you need now vs later:** sections 1–3 and 5–6 are needed for Wave 0 (Spec 00). Section 4 (Anthropic) is only needed from Wave 1, when Spec 02 starts calling the LLM. Section 7 (your computer) is only needed if you want to run Qualifly locally.
 
 ## 1. GitHub
 
@@ -10,7 +12,8 @@ The accounts and secrets only Osama can create. Do this once, before Wave 0 (Spe
 ## 2. Cloudflare (free plan)
 
 1. Create an account at [dash.cloudflare.com](https://dash.cloudflare.com/) if you don't have one.
-2. **Workers subdomain:** Workers & Pages → choose your `*.workers.dev` subdomain. The site will live at `qualifly.<subdomain>.workers.dev`.
+   - **Add a payment card** (Manage Account → Billing). R2 won't turn on without one, even though Qualifly stays inside the free tier (10 GB storage, 1M writes and 10M reads a month). You're only charged above those limits.
+2. ✅ **Workers subdomain** is `qualifly`, and the Worker is named `app`, so the site lives at `app.qualifly.workers.dev`.
 3. **R2 bucket:** R2 → Create bucket → name `qualifly-raw`. Then Settings → Object lifecycle rules → add a rule that deletes objects **30 days** after upload.
 4. **R2 access key for the jobs:** R2 → Manage R2 API tokens → Create token with "Object Read & Write" on `qualifly-raw`. Copy the **Access Key ID**, **Secret Access Key** and your **Account ID**.
 5. **Deploy token for GitHub Actions:** My Profile → API Tokens → Create Token → "Edit Cloudflare Workers" template. Restrict it to your account. Copy the token.
@@ -22,10 +25,11 @@ The accounts and secrets only Osama can create. Do this once, before Wave 0 (Spe
 3. The default branch is `main` (production). Create a second branch named `dev` from it (local development).
 4. Copy the connection string for each branch (Dashboard → Connect). These are `DATABASE_URL` values.
 
-## 4. Anthropic
+## 4. Anthropic (needed from Wave 1)
 
-1. Create an API key at [console.anthropic.com](https://console.anthropic.com/).
-2. **Set a monthly spending limit** (Settings → Limits) of about $10. This backs up Qualifly's own cap.
+1. Create an account at [platform.claude.com](https://platform.claude.com/) and an API key (Settings → API keys).
+2. **Buy a small amount of prepaid credits** (Settings → Billing → Buy credits), e.g. $5–10. The API is prepaid: with no credits, calls fail.
+3. **Leave auto-reload off.** Then your credit balance is a hard ceiling on top of Qualifly's own $10/month cap. Credits expire one year after purchase and aren't refundable, so buy small.
 
 ## 5. Encryption key
 
@@ -44,22 +48,28 @@ This is `PROFILE_ENCRYPTION_KEY`. Its version, `PROFILE_ENCRYPTION_KEY_VERSION`,
 | Secret | Value |
 |---|---|
 | `DATABASE_URL` | Neon `main` branch connection string |
-| `ANTHROPIC_API_KEY` | From step 4 |
+| `ANTHROPIC_API_KEY` | From step 4 (add when you reach Wave 1) |
 | `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` | From step 2.4 |
 | `R2_BUCKET` | `qualifly-raw` |
 | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | From step 2.5 and 2.4 |
 | `CRAWLER_CONTACT` | A contact URL or email for the crawler's User-Agent |
 
-**Cloudflare Worker secrets** (set once the Worker exists after the first deploy; run from `apps/web`):
+**Cloudflare Worker secrets** (on the `app` Worker): Cloudflare dashboard → Workers & Pages → `app` → Settings → Variables and Secrets → Add, type **Secret**:
 
-```bash
-npx wrangler secret put DATABASE_URL
-npx wrangler secret put PROFILE_ENCRYPTION_KEY
-npx wrangler secret put PROFILE_ENCRYPTION_KEY_VERSION
-```
+| Secret | Value |
+|---|---|
+| `DATABASE_URL` | Neon `main` branch connection string |
+| `PROFILE_ENCRYPTION_KEY` | From step 5 |
+| `PROFILE_ENCRYPTION_KEY_VERSION` | `1` |
 
-**Local development:** copy `.env.example` to `.env` (jobs) and `apps/web/.dev.vars` (website), and fill in the Neon **`dev`** branch connection string. Both files are git-ignored.
+## 7. Your computer (only for running Qualifly locally)
 
-## 7. If scheduled jobs stop running
+1. Install **Git** and **Node.js 24 LTS** (on Windows, the installer from nodejs.org).
+2. Turn on pnpm: `corepack enable` in a terminal.
+3. Clone the repo, then run `pnpm install`.
+4. Copy `.env.example` to `.env` (jobs) and `apps/web/.dev.vars` (website), and fill in the Neon **`dev`** branch connection string. Both files are git-ignored.
+5. Wrangler (Cloudflare's CLI) is installed with the project, so there's nothing extra to install.
+
+## 8. If scheduled jobs stop running
 
 GitHub disables scheduled workflows in a public repo after 60 days without repository activity. If the site shows "data may be stale", go to the repo's **Actions** tab, open each disabled workflow, and click **Enable workflow**.

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Approved (12 Dec 2026, grill-me session with Osama) |
+| **Status** | Approved (amended 17 Dec 2026) |
 | **Wave** | 0, built alone before any other spec |
 | **Owner packages** | `packages/core`, `packages/db`, `packages/platform`, repo root config, CI/CD, skeletons of `apps/web` and `apps/jobs` |
 | **Depends on** | Nothing |
@@ -29,7 +29,7 @@ Nothing. External services, set up by Osama using `docs/SETUP.md`:
 
 | Service | Used for |
 |---|---|
-| Cloudflare (free plan) | Workers hosting at `*.workers.dev`, R2 bucket |
+| Cloudflare (free plan) | Workers hosting at `app.qualifly.workers.dev`, R2 bucket |
 | Neon (free plan), AWS US East (N. Virginia) | Postgres: branches `main` (production) and `dev` (local development) |
 | Anthropic API | `LlmClient` provider |
 | GitHub Actions | CI, deploys, scheduled jobs |
@@ -307,7 +307,7 @@ Both return the same Drizzle `Db` type, so query code is shared.
 - A request-ID middleware, an error middleware (`AppError` → `ApiErrorBody`), and a logger middleware.
 - `GET /api/health` → `200 { status: "ok" | "degraded", db: "ok" | "error", storage: "ok" | "error", version: <git sha>, lastCrawlAt: <timestamp | null> }`. `lastCrawlAt` is the latest finished `crawl` row in `job_runs`; it is `null` until Spec 01 exists.
 - `src/pages/index.astro`: a placeholder home page with the product name and tagline.
-- `wrangler.jsonc`: Worker name `qualifly`, static assets directory, R2 binding `RAW_SNAPSHOTS`, `nodejs_compat` flag.
+- `wrangler.jsonc`: Worker name `app` (account subdomain `qualifly`, so the site is `app.qualifly.workers.dev`), static assets directory, R2 binding `RAW_SNAPSHOTS`, `nodejs_compat` flag.
 
 ### 5.9 Jobs skeleton (`apps/jobs`)
 
@@ -408,7 +408,7 @@ Both return the same Drizzle `Db` type, so query code is shared.
 - [ ] `packages/core` exports every schema in section 5 and `summarizePosting`, with tests.
 - [ ] `packages/platform` provides the logger, settings reader, env loader, crypto, blob store and `LlmClient` (real and fake), with tests, including the budget guard.
 - [ ] `packages/db` exposes `createWorkerDb`, `createNodeDb` and the schema.
-- [ ] The Worker is deployed at `qualifly.<account>.workers.dev`, serving the placeholder home page and `GET /api/health`.
+- [ ] The Worker is deployed at `app.qualifly.workers.dev`, serving the placeholder home page and `GET /api/health`.
 - [ ] `pnpm --filter @qualifly/jobs start healthcheck` passes in a GitHub Actions run against production.
 - [ ] Merging to `main` applies migrations, then deploys the Worker, automatically.
 - [ ] Dependabot is configured for weekly grouped updates.
@@ -492,3 +492,10 @@ These follow from the decisions above but weren't asked as separate questions. C
 4. The guard against the 60-day auto-disable is a staleness signal (`lastCrawlAt` in `/api/health`, notice after 48 hours), because the protected `main` branch rules out an automatic keep-alive commit.
 5. A `job_runs` table was added, so job summaries, health and staleness have one source.
 6. Workers cache `settings` for 60 seconds.
+
+## Changelog
+
+| Date | Change |
+|---|---|
+| 12 Dec 2026 | Approved |
+| 17 Dec 2026 | Worker renamed `app` and account subdomain set to `qualifly`, so the site is `app.qualifly.workers.dev` (keeps the founder's username out of the public URL) |
