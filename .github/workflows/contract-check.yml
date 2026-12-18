@@ -1,0 +1,32 @@
+name: Contract check
+
+# Weekly live check that the four ATS APIs still match the connectors' schemas (Spec 01 §11.3, Q18).
+# One known board per ATS; no database, no R2. Fails (and GitHub emails) when a response shape changed.
+on:
+  schedule:
+    - cron: "41 3 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: contract-check
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  contract-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Check the Greenhouse, Lever, Ashby and Workable APIs
+        run: pnpm --filter @qualifly/sources contract-check
+        env:
+          CRAWLER_CONTACT: ${{ secrets.CRAWLER_CONTACT }}
