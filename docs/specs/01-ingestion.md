@@ -259,7 +259,7 @@ export const SeedEntry = z.object({
 });
 ```
 
-The first version has **578 boards** (Greenhouse 238, Ashby 221, Workable 61, Lever 57; 32 staffing), built from:
+The first version has **578 boards** (Greenhouse 239, Ashby 221, Workable 61, Lever 57; 32 staffing), built from:
 
 1. Osama's November 2026 research (`board_index.json`): 554 boards on the four ATS that answered with jobs, staffing flags included. One board was dropped because its Greenhouse company name belongs to another company (`xai` → "SpaceXSI").
 2. The 35 confirmed boards in `prototypes/seed-companies.js` and its 10 Workable watch boards (25 of these were new).
