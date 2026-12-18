@@ -1,5 +1,6 @@
 /**
- * Initial schema (Spec 00 §6.2).
+ * Initial schema (Spec 00 §6.2), amended by Spec 01 §6.1 (posting department and employment type,
+ * question field type and options).
  * Conventions: UUIDv7 ids generated in code, timestamptz in UTC, enumerated values stored as text
  * and validated by the Zod enums in @qualifly/core (no Postgres enum types), foreign keys indexed.
  */
@@ -7,9 +8,11 @@ import type {
   ATS,
   Condition,
   ConditionSource,
+  EmploymentType,
   ItTrack,
   KnockoutType,
   PostingSummary,
+  QuestionFieldType,
   QuestionVerdict,
 } from "@qualifly/core";
 import { sql } from "drizzle-orm";
@@ -39,6 +42,9 @@ export type QuestionStatus = "pending" | "classified" | "needs_review";
 export type InboundEmailKind = "confirmation" | "rejection" | "other";
 export type RejectionMechanism =
   "likely_automated" | "likely_batch_close" | "likely_human" | "posting_closed" | "unknown";
+export interface QuestionOption {
+  label: string;
+}
 export type JobRunStatus = "running" | "succeeded" | "failed";
 
 export const companies = pgTable(
@@ -74,6 +80,9 @@ export const postings = pgTable(
     itTrack: text("it_track").$type<ItTrack>().notNull(),
     location: text("location"),
     remote: boolean("remote"),
+    /** Spec 01 (Q9). */
+    department: text("department"),
+    employmentType: text("employment_type").$type<EmploymentType>(),
     applyUrl: text("apply_url").notNull(),
     jobUrl: text("job_url").notNull(),
     /** Cleared 90 days after closed_at. */
@@ -125,6 +134,10 @@ export const questions = pgTable(
     textHash: text("text_hash").notNull(),
     text: text("text").notNull(),
     source: text("source").$type<ConditionSource>().notNull(),
+    /** Spec 01: form questions only; null for description-sourced questions (Spec 02). */
+    fieldType: text("field_type").$type<QuestionFieldType>(),
+    /** Spec 01: answer options in form order; null for free text. */
+    options: jsonb("options").$type<QuestionOption[]>(),
     /** null = not a knockout type. */
     knockoutType: text("knockout_type").$type<KnockoutType>(),
     condition: jsonb("condition").$type<Condition>(),
