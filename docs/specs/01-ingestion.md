@@ -144,7 +144,7 @@ export class BoardFetchError extends Error {
 
 - Default host policy: 4 concurrent requests and at least 250 ms between request starts per host.
 - `apply.workable.com`: **1 concurrent, at least 1,000 ms apart.** Osama's November crawl hit Workable 429s with looser limits (`wk_429_unverified.json` in his local research); this tightens Q8 for that one host.
-- Retries: on 429, 5xx, network errors and timeouts, up to 3 retries with backoff 1 s, 2 s, 4 s (±20 % jitter). A `Retry-After` header is honoured, capped at 60 s. 404 and other 4xx are not retried.
+- Retries: on 429, 5xx, network errors and timeouts, up to 3 retries with backoff 1 s, 2 s, 4 s (±20 % jitter). A `Retry-After` header is honoured, capped at 60 s. A 429 pauses the whole host for that delay, so other boards on the same host wait too. 404 and other 4xx are not retried.
 - User-Agent: `QualiflyBot/1.0 (+https://app.qualifly.workers.dev; <CRAWLER_CONTACT>)`; the contact part is left out when `CRAWLER_CONTACT` is unset.
 - `Accept: application/json`. No cookies, no auth headers.
 
@@ -264,7 +264,7 @@ The first version has **578 boards** (Greenhouse 239, Ashby 221, Workable 61, Le
 1. Osama's November 2026 research (`board_index.json`): 554 boards on the four ATS that answered with jobs, staffing flags included. One board was dropped because its Greenhouse company name belongs to another company (`xai` → "SpaceXSI").
 2. The 35 confirmed boards in `prototypes/seed-companies.js` and its 10 Workable watch boards (25 of these were new).
 
-`companies.board_slug` stores the slug lower-cased; uniqueness is `(ats, board_slug)` from Spec 00.
+`companies.board_slug` stores the slug as the ATS spells it (five Ashby boards use mixed case, e.g. `AgentMail`, and board names may be case-sensitive); the seed and `--board` match it case-insensitively. Uniqueness is `(ats, board_slug)` from Spec 00.
 
 ## 7. Behaviour and rules
 
@@ -348,7 +348,7 @@ A 200 response with zero jobs is a success (its postings close after the second 
 
 ### 7.8 Seed (Q1)
 
-`seedCompanies` validates every entry with `SeedEntry`, then for each `(ats, lower(slug))`: insert if new (`enabled = true`), otherwise update `name` and `is_staffing` when they differ. It never deletes a company and never changes `enabled`. A duplicate `(ats, slug)` inside the file fails the command before any write.
+`seedCompanies` validates every entry with `SeedEntry`, then for each `(ats, lower(slug))`: insert if new (`enabled = true`), otherwise update `name`, `is_staffing` and the slug's spelling when they differ. It never deletes a company and never changes `enabled`. A duplicate `(ats, slug)` inside the file fails the command before any write.
 
 ### 7.9 Retention
 
@@ -478,6 +478,17 @@ Choices made while building, for review. None changes a decision in §12.
 14. **IT filter parity** is exact on all 3,000 titles, including the prototype's gaps: Alterion's "Forward Deployment Engineer" matches no track (the prototype only knows "forward deployed"), so it is not stored. Changing that is a filter change for a later spec, with the parity set updated.
 15. **Greenhouse details.** The remote flag falls back to text when a "Location Type" metadata value says neither remote, hybrid nor on-site; the text check also reads each office's `location` field. A custom question with an empty label is skipped, and a question that appears twice on one form is linked once.
 16. **Not verified live.** The shell that built this cannot reach the job-board APIs; all behaviour is tested against the recorded fixtures. The weekly contract check (§11.3) is the first live run, and the first daily crawl the first full one.
+
+### Independent review fixes (18 Dec 2026)
+
+- A posting reopened after retention gets its fields back (including the description) and is re-queued for normalization; its `reopened` event lists changed fields only when the content really changed.
+- `last_success_at` never moves backwards (`greatest(...)`), so an older, slower crawl of the same board can't delay closes (relevant once Spec 06 crawls on demand).
+- Merged Workable rows have their locations de-duplicated and sorted, so the API's row order can't change `location` or the content hash.
+- A 429 pauses the host for all boards (5.3).
+- Board slugs are stored as the ATS spells them and matched case-insensitively (6.3).
+- The contract check fails when more than half of a board's jobs are invalid or no description parses, so a renamed field is caught.
+- Database errors are recorded with their cause, not Drizzle's "Failed query" prefix.
+- `crawl.yml` gives secrets only to the seed, crawl and retention steps.
 
 ## Changelog
 

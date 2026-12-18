@@ -47,9 +47,11 @@ describe.skipIf(!testDbUrl)("seedCompanies and runRetention (TEST_DATABASE_URL)"
     expect(await seedCompanies(db)).toEqual({ inserted: 0, updated: 0, total: 578 });
     const rows = await db.select().from(companies);
     expect(rows).toHaveLength(578);
-    expect(rows.every((r) => r.boardSlug === r.boardSlug.toLowerCase() && r.enabled)).toBe(true);
+    expect(rows.every((r) => r.enabled)).toBe(true);
+    // Slugs are stored as the ATS spells them (five Ashby boards use mixed case).
+    expect(rows.filter((r) => r.boardSlug !== r.boardSlug.toLowerCase())).toHaveLength(5);
     expect(rows.filter((r) => r.isStaffing)).toHaveLength(32);
-    expect(rows.find((r) => r.boardSlug === "agentmail")?.ats).toBe("ashby");
+    expect(rows.find((r) => r.boardSlug === "AgentMail")?.ats).toBe("ashby");
   });
 
   it("updates name and staffing, never changes enabled, never deletes", async () => {
@@ -68,6 +70,28 @@ describe.skipIf(!testDbUrl)("seedCompanies and runRetention (TEST_DATABASE_URL)"
       .where(eq(companies.id, target?.id as string));
     expect(after).toMatchObject({ name: "1Password Inc.", isStaffing: true, enabled: false });
     expect(await db.select().from(companies)).toHaveLength(578);
+  });
+
+  it("stores slugs as the ATS spells them and matches them case-insensitively", async () => {
+    const [mixed] = await db.select().from(companies).where(eq(companies.boardSlug, "AgentMail"));
+    expect(mixed?.ats).toBe("ashby");
+    const entries = (SEED_COMPANIES as SeedEntry[]).map((e) =>
+      e.slug === "AgentMail" ? { ...e, slug: "agentmail" } : e,
+    );
+    const res = await seedCompanies(db, entries);
+    expect(res.inserted).toBe(0);
+    const [after] = await db
+      .select()
+      .from(companies)
+      .where(eq(companies.id, mixed?.id as string));
+    expect(after?.boardSlug).toBe("agentmail");
+    // Put the original spelling back for the other tests.
+    await seedCompanies(db);
+    const [restored] = await db
+      .select()
+      .from(companies)
+      .where(eq(companies.id, mixed?.id as string));
+    expect(restored?.boardSlug).toBe("AgentMail");
   });
 
   it("writes nothing when the file has a duplicate", async () => {

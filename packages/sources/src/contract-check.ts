@@ -31,10 +31,18 @@ export async function runContractCheck(http: HttpClient): Promise<ContractResult
     const connector = CONNECTORS[ats];
     try {
       const board = await connector.fetchBoard(slug, http);
+      const total = board.jobs.length + board.invalidJobs;
+      // Loose schemas mean a renamed field shows up as "every job invalid", not as a schema error.
+      // Same rule as a board failure (§7.6): more than half invalid fails the check.
+      const mostlyInvalid = total > 0 && board.invalidJobs * 2 > total;
+      const noDescriptions = board.jobs.length > 0 && board.jobs.every((j) => j.descriptionText === null);
       results.push({
         check: `${ats}:${slug}`,
-        ok: true,
-        detail: `${board.jobs.length} jobs, ${board.invalidJobs} invalid`,
+        ok: !mostlyInvalid && !noDescriptions,
+        detail:
+          `${board.jobs.length} jobs, ${board.invalidJobs} invalid` +
+          (mostlyInvalid ? " (more than half invalid: format change?)" : "") +
+          (noDescriptions ? " (no descriptions parsed: format change?)" : ""),
       });
       const first = board.jobs[0];
       if (connector.fetchQuestions && first) {

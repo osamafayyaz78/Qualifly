@@ -81,23 +81,59 @@ describe("createHttpClient", () => {
     expect(sleeps).toEqual([1200, 2400, 4800]);
   });
 
-  it("honours Retry-After on 429, capped at 60 s", async () => {
-    const sleeps: number[] = [];
-    const f = scripted([
+  it("honours Retry-After on 429, capped at 60 s (fake clock)", async () => {
+    const clock = new FakeClock();
+    const at: number[] = [];
+    const responses = [
       () => new Response("", { status: 429, headers: { "Retry-After": "2" } }),
       () => new Response("", { status: 429, headers: { "Retry-After": "120" } }),
       () => new Response("done"),
-    ]);
+    ];
+    const impl = (async () => {
+      at.push(clock.now());
+      return (responses.shift() as () => Response)();
+    }) as unknown as typeof fetch;
     const http = createHttpClient({
       userAgent: "t",
-      fetchImpl: f.impl,
-      hostPolicies: noSleep.hostPolicies,
-      sleep: async (ms) => {
-        sleeps.push(ms);
-      },
+      fetchImpl: impl,
+      sleep: clock.sleep,
+      now: clock.now,
+      hostPolicies: { "*": { concurrency: 1, minGapMs: 0 } },
     });
-    expect(await http.getText("https://apply.workable.com/api/v1/widget/accounts/x")).toBe("done");
-    expect(sleeps).toEqual([2000, 60_000]);
+    expect(await clock.run(http.getText("https://apply.workable.com/api/v1/widget/accounts/x"))).toBe("done");
+    // Retries start after 2 s, then after the 120 s Retry-After capped to 60 s; no double waiting.
+    expect(at).toEqual([0, 2000, 62_000]);
+  });
+
+  it("pauses the whole host after a 429, so other boards wait too (fake clock)", async () => {
+    const clock = new FakeClock();
+    const calls: { url: string; at: number }[] = [];
+    let first = true;
+    const impl = (async (url: string) => {
+      calls.push({ url, at: clock.now() });
+      if (first) {
+        first = false;
+        return new Response("", { status: 429, headers: { "Retry-After": "5" } });
+      }
+      return new Response("ok");
+    }) as unknown as typeof fetch;
+    const http = createHttpClient({
+      userAgent: "t",
+      fetchImpl: impl,
+      sleep: clock.sleep,
+      now: clock.now,
+      hostPolicies: { "*": { concurrency: 1, minGapMs: 0 } },
+    });
+    await clock.run(
+      Promise.all([
+        http.getText("https://apply.workable.com/api/v1/widget/accounts/a"),
+        http.getText("https://apply.workable.com/api/v1/widget/accounts/b"),
+      ]),
+    );
+    // Board a is rate-limited at t=0; board b must not start until the 5 s pause is over.
+    const b = calls.find((c) => c.url.endsWith("/b"));
+    expect(b?.at).toBeGreaterThanOrEqual(5000);
+    expect(calls).toHaveLength(3);
   });
 
   it("does not retry 404 or other 4xx", async () => {

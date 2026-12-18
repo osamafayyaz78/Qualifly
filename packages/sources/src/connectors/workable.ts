@@ -53,7 +53,11 @@ function rowLocations(j: WorkableJob): string[] {
 
 function toDraft(rows: WorkableJob[]): JobDraft {
   const j = rows[0] as WorkableJob;
-  const locations = rows.flatMap(rowLocations);
+  // A single row keeps its own order (its first location is primary). Merged rows have no primary
+  // location, so their locations are de-duplicated and sorted: the API's row order must not change
+  // `location` (and with it the content hash) from one day to the next.
+  const all = rows.flatMap(rowLocations);
+  const locations = rows.length > 1 ? [...new Set(all)].sort((a, b) => a.localeCompare(b, "en")) : all;
   return {
     externalJobId: j.shortcode,
     title: j.title,

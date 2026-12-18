@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { CONNECTORS, parseGreenhouseQuestions } from "../src/connectors";
+import { runContractCheck } from "../src/contract-check";
+import { contentHash } from "../src/hash";
 import type { SourceJob } from "../src/types";
 import { fixture, routedFetch, testHttp } from "./helpers";
 
@@ -327,7 +329,7 @@ describe("workable connector", () => {
     expect(res.jobs[0]).toMatchObject({
       externalJobId: "EAE33061D1",
       title: "AI Engineer",
-      location: "Miami Beach, Florida, United States / India / Brazil",
+      location: "Brazil / India / Miami Beach, Florida, United States",
       remote: true,
       department: "Product",
       employmentType: "full_time",
@@ -336,5 +338,52 @@ describe("workable connector", () => {
       publishedAt: new Date("2026-11-09T00:00:00.000Z"),
     });
     expectPlainText(res.jobs[0] as SourceJob);
+  });
+});
+
+describe("workable row order", () => {
+  it("gives the same location and content hash whatever order the per-location rows come in", async () => {
+    const original = JSON.parse(fixture("workable-board-awesomemotive.json")) as { jobs: unknown[] };
+    const reversed = { ...original, jobs: [...original.jobs].reverse() };
+    const url = "apply.workable.com/api/v1/widget/accounts/awesomemotive";
+    const a = await CONNECTORS.workable.fetchBoard(
+      "awesomemotive",
+      testHttp(routedFetch({ [url]: JSON.stringify(original) })),
+    );
+    const b = await CONNECTORS.workable.fetchBoard(
+      "awesomemotive",
+      testHttp(routedFetch({ [url]: JSON.stringify(reversed) })),
+    );
+    expect(b.jobs[0]?.location).toBe(a.jobs[0]?.location);
+    expect(await contentHash(b.jobs[0] as SourceJob, "")).toBe(await contentHash(a.jobs[0] as SourceJob, ""));
+  });
+});
+
+describe("contract check", () => {
+  it("fails a board whose jobs are mostly invalid (a renamed field), and passes the recorded one", async () => {
+    const broken = JSON.parse(fixture("greenhouse-board-pulumicorporation.json")) as {
+      jobs: Record<string, unknown>[];
+    };
+    for (const j of broken.jobs) delete j.absolute_url;
+    const results = async (body: string) =>
+      runContractCheck(
+        testHttp(
+          routedFetch({
+            "boards-api.greenhouse.io/v1/boards/pulumicorporation/jobs": body,
+            "boards-api.greenhouse.io/v1/boards/pulumicorporation/jobs/8037733003": fixture(
+              "greenhouse-job-8037733003-questions.json",
+            ),
+          }),
+        ),
+      );
+    const bad = (await results(JSON.stringify(broken))).find(
+      (r) => r.check === "greenhouse:pulumicorporation",
+    );
+    expect(bad?.ok).toBe(false);
+    expect(bad?.detail).toContain("more than half invalid");
+    const good = (await results(fixture("greenhouse-board-pulumicorporation.json"))).find(
+      (r) => r.check === "greenhouse:pulumicorporation",
+    );
+    expect(good?.ok).toBe(true);
   });
 });

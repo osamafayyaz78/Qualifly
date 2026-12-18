@@ -30,13 +30,7 @@ jobs:
   crawl:
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    env:
-      DATABASE_URL: ${{ secrets.DATABASE_URL }}
-      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
-      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-      R2_BUCKET: ${{ secrets.R2_BUCKET }}
-      CRAWLER_CONTACT: ${{ secrets.CRAWLER_CONTACT }}
+    # Secrets are given only to the steps that run our code (not checkout, setup or install), as in deploy.yml.
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -49,11 +43,24 @@ jobs:
       - name: 1. Seed companies
         id: seed
         if: ${{ !inputs.board }}
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          CRAWLER_CONTACT: ${{ secrets.CRAWLER_CONTACT }}
         run: pnpm --filter @qualifly/jobs start seed
 
       - name: 2. Crawl boards
         id: crawl
         env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          CRAWLER_CONTACT: ${{ secrets.CRAWLER_CONTACT }}
           BOARD: ${{ inputs.board }}
           RECHECK_QUESTIONS: ${{ inputs.recheck_questions }}
         run: |
@@ -65,4 +72,11 @@ jobs:
       # Runs even if the crawl failed (e.g. more than 20 % of boards failed), as long as seed succeeded.
       - name: 3. Retention
         if: ${{ always() && !inputs.board && steps.seed.outcome == 'success' }}
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          CRAWLER_CONTACT: ${{ secrets.CRAWLER_CONTACT }}
         run: pnpm --filter @qualifly/jobs start retention

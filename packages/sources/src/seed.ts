@@ -10,7 +10,7 @@ import seedFile from "../seed/companies.json" with { type: "json" };
 export const SeedEntry = z.object({
   name: z.string().min(1),
   ats: ATS,
-  /** As the ATS spells it; matched case-insensitively and stored lower-cased. */
+  /** As the ATS spells it, and stored that way (some boards are case-sensitive); matched case-insensitively. */
   slug: z.string().min(1),
   staffing: z.boolean(),
   /** Where the entry came from, for audit. */
@@ -50,25 +50,24 @@ export async function seedCompanies(
         isStaffing: companies.isStaffing,
       })
       .from(companies);
-    const byKey = new Map(existing.map((c) => [`${c.ats}:${c.boardSlug}`, c]));
+    const byKey = new Map(existing.map((c) => [`${c.ats}:${c.boardSlug.toLowerCase()}`, c]));
     const toInsert: (typeof companies.$inferInsert)[] = [];
     let updated = 0;
     for (const e of seed) {
-      const slug = e.slug.toLowerCase();
-      const row = byKey.get(`${e.ats}:${slug}`);
+      const row = byKey.get(`${e.ats}:${e.slug.toLowerCase()}`);
       if (!row) {
         toInsert.push({
           id: newId(),
           name: e.name,
           ats: e.ats,
-          boardSlug: slug,
+          boardSlug: e.slug,
           isStaffing: e.staffing,
           enabled: true,
         });
-      } else if (row.name !== e.name || row.isStaffing !== e.staffing) {
+      } else if (row.name !== e.name || row.isStaffing !== e.staffing || row.boardSlug !== e.slug) {
         await tx
           .update(companies)
-          .set({ name: e.name, isStaffing: e.staffing, updatedAt: new Date() })
+          .set({ name: e.name, isStaffing: e.staffing, boardSlug: e.slug, updatedAt: new Date() })
           .where(eq(companies.id, row.id));
         updated++;
       }

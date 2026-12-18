@@ -17,6 +17,7 @@ import {
 import { type BlobStore, createFakeBlobStore, createFakeSettings } from "@qualifly/platform";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { type CrawlDeps, crawlBoard } from "../src/crawl";
+import { runRetention } from "../src/retention";
 import type { Company } from "../src/types";
 import {
   createTempDatabase,
@@ -232,6 +233,74 @@ describe.skipIf(!testDbUrl)("crawlBoard sync (TEST_DATABASE_URL)", () => {
     ]);
   });
 
+  it("reopens a posting after retention with its description restored and re-queued", async () => {
+    const slug = "pulumi-retention";
+    const withoutEng = board((b) => {
+      b.jobs = b.jobs.filter((j) => String(j.id) !== ENG);
+    });
+    let current = board();
+    const routes = {
+      [`${GH}/${slug}/jobs`]: () => current,
+      [`${GH}/${slug}/jobs/${ENG}`]: fixture("greenhouse-job-7984527003-questions.json"),
+    };
+    let company = await addCompany("greenhouse", slug);
+    await crawlBoard(deps(routes, day("2026-08-01")).deps, company);
+    current = withoutEng;
+    for (const d of ["2026-08-02", "2026-08-03"]) {
+      company = await reload(company.id);
+      await crawlBoard(deps(routes, day(d)).deps, company);
+    }
+    const closed = await postingOf(slug, ENG);
+    expect(closed?.closedAt).toEqual(day("2026-08-03"));
+    // Mark it as already classified, then let retention clear the description (closed > 90 days).
+    await db
+      .update(postings)
+      .set({ normalizationStatus: "done" })
+      .where(eq(postings.id, closed?.id as string));
+    await runRetention(db, day("2026-12-16"));
+    expect((await postingOf(slug, ENG))?.descriptionText).toBeNull();
+
+    current = board();
+    company = await reload(company.id);
+    const r = await crawlBoard(deps(routes, day("2026-12-16")).deps, company);
+    expect(r.counts.reopened).toBe(1);
+    const reopened = await postingOf(slug, ENG);
+    expect(reopened?.closedAt).toBeNull();
+    expect(reopened?.descriptionText).toContain("autonomous infrastructure engineering agent");
+    expect(reopened?.normalizationStatus).toBe("pending");
+    const events = await eventsOf(reopened?.id as string);
+    expect(events.map((e) => e.type)).toEqual(["opened", "closed", "reopened"]);
+    // Same content as before closing: no fields reported as changed.
+    expect(events[2]?.details).toBeNull();
+  });
+
+  it("does not count a failed day as a miss", async () => {
+    const slug = "pulumi-flaky";
+    const withoutEng = board((b) => {
+      b.jobs = b.jobs.filter((j) => String(j.id) !== ENG);
+    });
+    let current: Route = board();
+    const routes = {
+      [`${GH}/${slug}/jobs`]: () => current,
+      [`${GH}/${slug}/jobs/${ENG}`]: fixture("greenhouse-job-7984527003-questions.json"),
+    };
+    let company = await addCompany("greenhouse", slug);
+    await crawlBoard(deps(routes, day("2026-12-14")).deps, company);
+    // Day 2: the board is down.
+    current = { status: 500, body: "down" };
+    company = await reload(company.id);
+    expect((await crawlBoard(deps(routes, day("2026-12-15")).deps, company)).status).toBe("failed");
+    // Day 3: back, without the job. That is the first successful miss, so the job stays open.
+    current = withoutEng;
+    company = await reload(company.id);
+    await crawlBoard(deps(routes, day("2026-12-16")).deps, company);
+    expect((await postingOf(slug, ENG))?.closedAt).toBeNull();
+    // Day 4: second successful miss in a row closes it.
+    company = await reload(company.id);
+    await crawlBoard(deps(routes, day("2026-12-17")).deps, company);
+    expect((await postingOf(slug, ENG))?.closedAt).toEqual(day("2026-12-17"));
+  });
+
   it("writes jobs.json.gz and questions.json.gz that gunzip back to the original bodies", async () => {
     const slug = "pulumi-snapshots";
     const company = await addCompany("greenhouse", slug);
@@ -440,7 +509,7 @@ describe.skipIf(!testDbUrl)("crawlBoard sync (TEST_DATABASE_URL)", () => {
     expect(wk.counts).toMatchObject({ jobsSeen: 1, opened: 1 });
     expect(await postingOf("awesomemotive", "EAE33061D1")).toMatchObject({
       itTrack: "ml_ai",
-      location: "Miami Beach, Florida, United States / India / Brazil",
+      location: "Brazil / India / Miami Beach, Florida, United States",
       urlSlug: expect.stringMatching(/^awesome-motive\/ai-engineer-[a-z2-9]{8}$/),
     });
   });

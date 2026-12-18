@@ -313,17 +313,22 @@ export async function syncBoard(db: Db, input: SyncInput): Promise<SyncCounts> {
       const urlsChanged = job.applyUrl !== row.applyUrl || job.jobUrl !== row.jobUrl;
 
       if (row.closedAt || contentChanged) {
-        const changed = changedFields(job, row, qsetHash);
+        // Only report fields as changed when the content really changed (retention may have cleared
+        // description_text on a closed posting without touching its hash).
+        const changed = contentChanged ? changedFields(job, row, qsetHash) : [];
+        // A reopened posting always gets its fields back (retention may have cleared the description);
+        // it is re-queued for normalization when its content changed or its description had been cleared.
+        const requeue = contentChanged || (row.closedAt !== null && row.descriptionText === null);
         await tx
           .update(postings)
           .set(
-            contentChanged
+            contentChanged || row.closedAt
               ? {
                   ...fields,
                   closedAt: null,
                   lastSeenAt: now,
-                  lastChangedAt: now,
-                  normalizationStatus: "pending",
+                  ...(contentChanged ? { lastChangedAt: now } : {}),
+                  ...(requeue ? { normalizationStatus: "pending" as const } : {}),
                   updatedAt: now,
                 }
               : {
@@ -377,7 +382,8 @@ export async function syncBoard(db: Db, input: SyncInput): Promise<SyncCounts> {
       .update(companies)
       .set({
         lastFetchedAt: now,
-        lastSuccessAt: now,
+        // Never move backwards: an older, slower crawl of the same board must not delay closes.
+        lastSuccessAt: sql`greatest(${companies.lastSuccessAt}, ${now.toISOString()}::timestamptz)`,
         consecutiveFailures: 0,
         lastError: null,
         updatedAt: now,

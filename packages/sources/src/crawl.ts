@@ -4,7 +4,7 @@
  * problem; only for a database error. crawlAll: every enabled board of every enabled ATS, 6 at a time.
  */
 import { AppError, type ATS } from "@qualifly/core";
-import { and, asc, companies, type Db, eq } from "@qualifly/db";
+import { and, asc, companies, type Db, eq, sql } from "@qualifly/db";
 import type { BlobStore, Logger, Settings } from "@qualifly/platform";
 import { CONNECTORS } from "./connectors";
 import { BoardFetchError, type HttpClient } from "./http";
@@ -237,7 +237,12 @@ export async function crawlAll(
     list = await deps.db
       .select()
       .from(companies)
-      .where(and(eq(companies.ats, opts.only.ats), eq(companies.boardSlug, opts.only.slug.toLowerCase())));
+      .where(
+        and(
+          eq(companies.ats, opts.only.ats),
+          sql`lower(${companies.boardSlug}) = ${opts.only.slug.toLowerCase()}`,
+        ),
+      );
     if (list.length === 0)
       throw new AppError(
         "NOT_FOUND",
@@ -276,7 +281,9 @@ export async function crawlAll(
         outcomes[i] = await crawlBoard(deps, c, { recheckQuestions });
       } catch (err) {
         // A database error for one board must not stop the others; the 20 % rule decides the run.
-        const error = truncate(`database: ${err instanceof Error ? err.message : String(err)}`);
+        // Drizzle wraps driver errors ("Failed query: insert into ..."); the cause has the real reason.
+        const cause = err instanceof Error && err.cause instanceof Error ? err.cause.message : null;
+        const error = truncate(`database: ${cause ?? (err instanceof Error ? err.message : String(err))}`);
         log.error("board crawl crashed", { ats: c.ats, board: c.boardSlug, error });
         outcomes[i] = {
           companyId: c.id,

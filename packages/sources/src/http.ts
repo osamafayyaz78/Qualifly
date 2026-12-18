@@ -95,6 +95,11 @@ class HostGate {
     this.active--;
     this.waiters.shift()?.();
   }
+
+  /** After a 429, no request to this host starts before `ms` from now (all boards share the gate). */
+  pauseFor(ms: number): void {
+    this.nextStart = Math.max(this.nextStart, this.now() + ms);
+  }
 }
 
 /** Seconds or an HTTP date; returns milliseconds from now, or null when absent or unreadable. */
@@ -197,7 +202,13 @@ export function createHttpClient(opts: HttpClientOptions): HttpClient {
         const jittered = Math.round(base * (0.8 + 0.4 * random()));
         const delay =
           result.retryAfterMs !== null ? Math.min(result.retryAfterMs, RETRY_AFTER_CAP_MS) : jittered;
-        await sleep(delay);
+        if (result.error.status === 429) {
+          // A rate limit applies to the host: pause the host's gate, so every board waits (this request
+          // included, when it acquires the gate again), rather than sleeping here as well.
+          gate.pauseFor(delay);
+        } else {
+          await sleep(delay);
+        }
       }
     },
   };
