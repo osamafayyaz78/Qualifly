@@ -349,14 +349,17 @@ describe("S3 blob store (used by the jobs)", () => {
       ...opts,
       fetchImpl: (async () => Promise.reject(new TypeError("fetch failed"))) as typeof fetch,
     });
-    for (const p of [
-      status500.put("k", "v"),
-      status500.get("k"),
-      offline.put("k", "v"),
-      offline.get("k"),
-      offline.delete("k"),
-    ]) {
-      const err = await p.then(
+    // Start each call only when it is awaited: creating them all up front lets a rejection fire
+    // before its handler is attached, which Vitest reports as an unhandled error (flaky in CI).
+    const calls = [
+      () => status500.put("k", "v"),
+      () => status500.get("k"),
+      () => offline.put("k", "v"),
+      () => offline.get("k"),
+      () => offline.delete("k"),
+    ];
+    for (const call of calls) {
+      const err = await call().then(
         () => null,
         (e: unknown) => e,
       );
