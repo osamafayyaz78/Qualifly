@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Approved (amended 17 Dec 2026) |
+| **Status** | Approved (amended 18 Dec 2026 by Spec 01) |
 | **Wave** | 0, built alone before any other spec |
 | **Owner packages** | `packages/core`, `packages/db`, `packages/platform`, repo root config, CI/CD, skeletons of `apps/web` and `apps/jobs` |
 | **Depends on** | Nothing |
@@ -528,3 +528,4 @@ Choices made while building, for review. None changes a decision in §13.
 | 17 Dec 2026 | Neon branches named `production` (Neon's default name) and `dev`; Postgres 18 |
 | 17 Dec 2026 | Built. Implementation notes in §15; deploy via `cf` CLI; migrations split into `initial` and `seed_settings` |
 | 17 Dec 2026 | Independent review fixes: migration-order guards (D31), health `lastCrawlAt`, generic 5xx messages, http(s)-only links, storage errors, settings fail-safe, deploy hardening (§15 items 10–18) |
+| 18 Dec 2026 | Amended by [Spec 01](01-ingestion.md): `postings.department`, `postings.employment_type`, `questions.field_type`, `questions.options`; core enums `EmploymentType`, `QuestionFieldType`; `Posting` gains department and employment type; `JobFailure` in the jobs runner |

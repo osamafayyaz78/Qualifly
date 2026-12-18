@@ -7,7 +7,7 @@ Qualifly tells job seekers which application question will reject them before th
 1. Every module gets a spec file in `docs/specs/` before any code is written for it.
 2. Each spec is settled in a **grill-me session** with Osama (`/grill-me`, project skill in `.claude/skills/`). Ask in rounds, give a recommended answer for every question, and look facts up yourself instead of asking for them.
 3. Write the spec only after Osama confirms the session reached a shared understanding. Mark it **Approved** in `docs/specs/README.md`, push it on a branch and open a pull request. `main` is protected: every change, specs included, goes through a pull request that Osama merges.
-4. **Spec 00 (Foundation) is built and verified first**, then the remaining specs are grilled. After that, no implementation code for a module until its spec is Approved, and the parallel waves start only once all their specs are Approved (decision D29).
+4. **Spec 00 (Foundation) is built and verified first**, then the remaining specs are grilled. After that, no implementation code for a module until its spec is Approved, and the parallel waves start only once all their specs are Approved (decision D29). Exception: Spec 01 is built ahead of Specs 02 and 03 (D32).
 5. Implementation is done by sub-agents working in parallel, one per spec. Each spec must give a sub-agent everything it needs on its own: scope, interfaces it owns, interfaces it consumes, data it reads and writes, acceptance criteria and tests.
 
 ## Rules that apply to every module
