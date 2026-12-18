@@ -7,7 +7,7 @@ Every module gets a spec here before any code is written for it. Each spec is se
 | Spec | Owns | Wave | Status |
 |---|---|---|---|
 | [00 Foundation](00-foundation.md) | Repo setup, `packages/core`, `packages/db`, `packages/platform`, CI/CD, app skeletons | 0 | **Approved (amended)**, built |
-| [01 Ingestion](01-ingestion.md) | `packages/sources`: ATS connectors, daily crawl, snapshots, change events, IT filter, retention job | 1 | **Approved** (building ahead of 02 and 03, D32) |
+| [01 Ingestion](01-ingestion.md) | `packages/sources`: ATS connectors, daily crawl, snapshots, change events, IT filter, retention job | 1 | **Approved**, built (ahead of 02 and 03, D32) |
 | 02 Normalization & evals | `packages/knockouts`, `packages/evals`: LLM classification, question cache, review queue, eval set, CI accuracy gate | 1 | Not started |
 | 03 Answer Profile & rule engine | `packages/rules`: profile schema, encryption use, guest storage, verdict computation | 1 | Not started |
 | 04 Radar | First seen, last changed, closed and repost facts | 2 | Not started |

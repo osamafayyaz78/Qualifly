@@ -458,8 +458,30 @@ Descriptions in the Pulumi fixtures are trimmed (marked "[trimmed for fixture]")
 | Q18 | Fixtures in CI; weekly live contract check against one board per ATS |
 | R2 defaults | Lever EU fallback on 404; run fails when > 20 % of boards fail (`JobFailure`); retention runs after crawl in the same workflow; `url_slug` stays stable on edits; questions raw file per board per day |
 
+## 13. Implementation notes (18 Dec 2026)
+
+Choices made while building, for review. None changes a decision in §12.
+
+1. **Workable lists a job once per location.** The recorded Awesome Motive board has three rows with the same shortcode (US, India, Brazil). Treating rows 2 and 3 as duplicates (§8) would make 2 of 3 jobs invalid and fail the board (§7.6). Rows with the same shortcode are merged into one job, with their locations joined (§5.2 location rule). Duplicate ids on the other ATS are still counted as invalid.
+2. **Seed counts.** The file has 578 boards as stated, but Greenhouse 239 (not 238); the per-ATS figures in §6.3 add up to 577. The data was kept as delivered (reformatted by Biome only).
+3. **Questions are fetched before the board's transaction**, so the posting sync and question sync are one transaction (§7.3) without holding it open during HTTP calls. Which postings get questions is decided from a read before the fetch; the transaction then re-reads with the company row locked (`FOR UPDATE`). Effect: a new posting's questions are stored with it (one `opened` event); a question-set change on an existing posting is part of its single `edited`/`reopened` event (`changed` includes `questions`), which is the "folded into the same event" rule.
+4. **Event details.** `closed` after two misses has `{ reason: "not_listed" }` (the spec fixes only `retitled_out_of_it`); `opened` has no details; `reopened` has `{ changed }` only when fields changed.
+5. **Links kept current.** When only `apply_url`/`job_url` change (not part of the hash), they are updated with `last_seen_at`, without an event. Unchanged postings get only `last_seen_at` (not `updated_at`).
+6. **Lever with several pages:** `rawBody` (and `jobs.json.gz`) is a JSON array of the page bodies, each as received. At most 100 pages are read.
+7. **Interfaces extended (additions only):** `BoardOutcome.counts` has `snapshotsWritten` and `snapshotFailures` (needed for §7.10); `HttpClientOptions` has `now` and `random` for the fake clock and jitter; `hostPolicies` is merged over the defaults, with `"*"` as the default policy. `JobContext.addSummary(markdown)` lets `crawl` add the failed-boards and disabled-boards sections to the Actions summary; `job_runs.stats` stay the numbers of §7.10.
+8. **One board can't stop the run.** `crawlBoard` still throws on database errors (§5.6), but `crawlAll` records such a board as failed (`database: …`) and carries on, so the 20 % rule decides. An unexpected non-`BoardFetchError` while fetching or parsing (a bug) is recorded as a board failure (`error: …`).
+9. **`--board`** crawls the named board even if it is disabled (manual diagnosis) but never re-enables it; an unknown board fails the run with `NOT_FOUND`. It still respects `sources.<ats>.enabled`.
+10. **Invalid jobs count as not listed**, so a stored posting whose URL turns invalid closes after two such fetches.
+11. **Seed file import** is a static JSON import (`with { type: "json" }`), so `seed.ts` has no Node-only import either; a test enforces §9 for every file except `contract-check.ts`.
+12. **Database tests** create their own throwaway database per test file (and drop it), so seed counts and `crawlAll` over "all enabled boards" are exact. `@qualifly/db` now also exports `@qualifly/db/migrate` for this. `TEST_DATABASE_URL` must be allowed to create databases (true for CI's container).
+13. **Workflow.** Inputs reach the shell through environment variables (no script injection). Retention's condition is `always() && !inputs.board && steps.seed.outcome == 'success'`. No GitHub `environment:` is used because the secrets are repository secrets (`docs/SETUP.md` §6).
+14. **IT filter parity** is exact on all 3,000 titles, including the prototype's gaps: Alterion's "Forward Deployment Engineer" matches no track (the prototype only knows "forward deployed"), so it is not stored. Changing that is a filter change for a later spec, with the parity set updated.
+15. **Greenhouse details.** The remote flag falls back to text when a "Location Type" metadata value says neither remote, hybrid nor on-site; the text check also reads each office's `location` field. A custom question with an empty label is skipped, and a question that appears twice on one form is linked once.
+16. **Not verified live.** The shell that built this cannot reach the job-board APIs; all behaviour is tested against the recorded fixtures. The weekly contract check (§11.3) is the first live run, and the first daily crawl the first full one.
+
 ## Changelog
 
 | Date | Change |
 |---|---|
 | 18 Dec 2026 | Approved after Round 1 (Q1–Q18); built in Wave 1 ahead of Specs 02 and 03 (D32) |
+| 18 Dec 2026 | Built. Implementation notes in §13 |
