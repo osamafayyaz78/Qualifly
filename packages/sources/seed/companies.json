@@ -1,0 +1,4048 @@
+[
+ {
+  "name": "1Password",
+  "ats": "ashby",
+  "slug": "1password",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "7shifts",
+  "ats": "ashby",
+  "slug": "7shifts",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "829 Studios",
+  "ats": "ashby",
+  "slug": "829studios",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Abridge",
+  "ats": "ashby",
+  "slug": "abridge",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "AgentMail",
+  "ats": "ashby",
+  "slug": "AgentMail",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Airbyte",
+  "ats": "ashby",
+  "slug": "airbyte",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Athena/AirOps",
+  "ats": "ashby",
+  "slug": "airops",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Ambience Healthcare",
+  "ats": "ashby",
+  "slug": "ambiencehealthcare",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Amplitude",
+  "ats": "ashby",
+  "slug": "amplitude",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Andela",
+  "ats": "ashby",
+  "slug": "andela",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Angi",
+  "ats": "ashby",
+  "slug": "angi",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Anyscale",
+  "ats": "ashby",
+  "slug": "anyscale",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Artisan",
+  "ats": "ashby",
+  "slug": "artisan",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Assort Health",
+  "ats": "ashby",
+  "slug": "assorthealth",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "A.Team",
+  "ats": "ashby",
+  "slug": "ateam",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Attio",
+  "ats": "ashby",
+  "slug": "attio",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Automat",
+  "ats": "ashby",
+  "slug": "automat",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Baseten",
+  "ats": "ashby",
+  "slug": "baseten",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Benchling",
+  "ats": "ashby",
+  "slug": "benchling",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Black Forest Labs",
+  "ats": "ashby",
+  "slug": "black-forest-labs",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Blacksmith Agency",
+  "ats": "ashby",
+  "slug": "Blacksmith%20Agency",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Bland AI",
+  "ats": "ashby",
+  "slug": "bland",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Braintrust",
+  "ats": "ashby",
+  "slug": "braintrust",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Bruno",
+  "ats": "ashby",
+  "slug": "bruno",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Bubble",
+  "ats": "ashby",
+  "slug": "bubble",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Buffer",
+  "ats": "ashby",
+  "slug": "buffer",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Camunda",
+  "ats": "ashby",
+  "slug": "camunda",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Cartesia",
+  "ats": "ashby",
+  "slug": "cartesia",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Cloud Accountant Staffing",
+  "ats": "ashby",
+  "slug": "cas",
+  "staffing": true,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Cerebras",
+  "ats": "ashby",
+  "slug": "cerebras",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Character.AI",
+  "ats": "ashby",
+  "slug": "character",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Chili Piper",
+  "ats": "ashby",
+  "slug": "chilipiper",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Cinder",
+  "ats": "ashby",
+  "slug": "cinder",
+  "staffing": false,
+  "source": "prototype-seed-2026-12"
+ },
+ {
+  "name": "Circle",
+  "ats": "ashby",
+  "slug": "circle",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Clay",
+  "ats": "ashby",
+  "slug": "claylabs",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Clerk",
+  "ats": "ashby",
+  "slug": "clerk",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "ClickHouse",
+  "ats": "ashby",
+  "slug": "clickhouse",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "ClickUp",
+  "ats": "ashby",
+  "slug": "clickup",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Close",
+  "ats": "ashby",
+  "slug": "close",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Codat",
+  "ats": "ashby",
+  "slug": "codat",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Coder",
+  "ats": "ashby",
+  "slug": "coder",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Cognition",
+  "ats": "ashby",
+  "slug": "cognition",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Cohere",
+  "ats": "ashby",
+  "slug": "cohere",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Composio",
+  "ats": "ashby",
+  "slug": "composio",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Constructor",
+  "ats": "ashby",
+  "slug": "constructor",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Contra",
+  "ats": "ashby",
+  "slug": "contra",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Convex",
+  "ats": "ashby",
+  "slug": "convex-dev",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "CreatorIQ",
+  "ats": "ashby",
+  "slug": "creatoriq",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Crusoe",
+  "ats": "ashby",
+  "slug": "crusoe",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Anysphere (Cursor)",
+  "ats": "ashby",
+  "slug": "cursor",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Darkroom",
+  "ats": "ashby",
+  "slug": "darkroom",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Dash0",
+  "ats": "ashby",
+  "slug": "dash0",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Decagon",
+  "ats": "ashby",
+  "slug": "decagon",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Deepgram",
+  "ats": "ashby",
+  "slug": "deepgram",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Demandbase",
+  "ats": "ashby",
+  "slug": "demandbase",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Directive",
+  "ats": "ashby",
+  "slug": "directive",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Distyl AI",
+  "ats": "ashby",
+  "slug": "distyl",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Docker",
+  "ats": "ashby",
+  "slug": "docker",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Drata",
+  "ats": "ashby",
+  "slug": "drata",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Dust",
+  "ats": "ashby",
+  "slug": "dust",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Duvo",
+  "ats": "ashby",
+  "slug": "duvo",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Element451",
+  "ats": "ashby",
+  "slug": "element451",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "ElevenLabs",
+  "ats": "ashby",
+  "slug": "elevenlabs",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Exa",
+  "ats": "ashby",
+  "slug": "exa",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Factory",
+  "ats": "ashby",
+  "slug": "factory",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Finch",
+  "ats": "ashby",
+  "slug": "finch",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Foundational",
+  "ats": "ashby",
+  "slug": "foundational",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "FullStory",
+  "ats": "ashby",
+  "slug": "fullstory",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Gainsight",
+  "ats": "ashby",
+  "slug": "gainsight",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Gamma",
+  "ats": "ashby",
+  "slug": "gamma",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "GitBook",
+  "ats": "ashby",
+  "slug": "gitbook",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "GoodRx",
+  "ats": "ashby",
+  "slug": "goodrx",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Gorgias",
+  "ats": "ashby",
+  "slug": "gorgias",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Granola",
+  "ats": "ashby",
+  "slug": "granola",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Gumloop",
+  "ats": "ashby",
+  "slug": "gumloop",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Handshake",
+  "ats": "ashby",
+  "slug": "handshake",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Harvey",
+  "ats": "ashby",
+  "slug": "harvey",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Help Scout",
+  "ats": "ashby",
+  "slug": "helpscout",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Hex",
+  "ats": "ashby",
+  "slug": "hex",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "HighlightTA",
+  "ats": "ashby",
+  "slug": "HighlightTA",
+  "staffing": true,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Hightouch",
+  "ats": "ashby",
+  "slug": "hightouch",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Hire Digital",
+  "ats": "ashby",
+  "slug": "hiredigital",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Hire Hangar",
+  "ats": "ashby",
+  "slug": "hirehangar",
+  "staffing": true,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Hostinger",
+  "ats": "ashby",
+  "slug": "hostinger",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "inBeat Agency",
+  "ats": "ashby",
+  "slug": "inbeat-agency",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Inferact",
+  "ats": "ashby",
+  "slug": "inferact",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Inngest",
+  "ats": "ashby",
+  "slug": "inngest",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Instructure",
+  "ats": "ashby",
+  "slug": "instructure",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Integrate",
+  "ats": "ashby",
+  "slug": "integrate",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Ironclad",
+  "ats": "ashby",
+  "slug": "ironcladhq",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Iterable",
+  "ats": "ashby",
+  "slug": "iterable",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Jellyfish",
+  "ats": "ashby",
+  "slug": "jellyfish",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Jellyfish (ashby)",
+  "ats": "ashby",
+  "slug": "jellyfishcareers",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Jobber",
+  "ats": "ashby",
+  "slug": "jobber",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "ConvertKit/Kit",
+  "ats": "ashby",
+  "slug": "kit",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Klue",
+  "ats": "ashby",
+  "slug": "klue",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Kombo",
+  "ats": "ashby",
+  "slug": "kombo",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Kong",
+  "ats": "ashby",
+  "slug": "kong",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Kraken",
+  "ats": "ashby",
+  "slug": "kraken.com",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Lambda",
+  "ats": "ashby",
+  "slug": "lambda",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "LangChain",
+  "ats": "ashby",
+  "slug": "langchain",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Legora",
+  "ats": "ashby",
+  "slug": "legora",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Lemlist",
+  "ats": "ashby",
+  "slug": "lemlist",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Lightspeed",
+  "ats": "ashby",
+  "slug": "lightspeedhq",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Linear",
+  "ats": "ashby",
+  "slug": "linear",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Litmus",
+  "ats": "ashby",
+  "slug": "litmus",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "LiveRamp",
+  "ats": "ashby",
+  "slug": "liveramp-inc",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "LlamaIndex",
+  "ats": "ashby",
+  "slug": "llamaindex",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Loopio",
+  "ats": "ashby",
+  "slug": "loopio",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Lovable",
+  "ats": "ashby",
+  "slug": "lovable",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Luma AI",
+  "ats": "ashby",
+  "slug": "lumaai",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Macroscope",
+  "ats": "ashby",
+  "slug": "macroscope",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Magic",
+  "ats": "ashby",
+  "slug": "magic",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "MagicSchool AI",
+  "ats": "ashby",
+  "slug": "magicschool",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Mercor",
+  "ats": "ashby",
+  "slug": "mercor",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Merge",
+  "ats": "ashby",
+  "slug": "merge",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Midjourney",
+  "ats": "ashby",
+  "slug": "midjourney",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Miro",
+  "ats": "ashby",
+  "slug": "miro",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Mistral AI",
+  "ats": "ashby",
+  "slug": "mistral.ai",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Modal",
+  "ats": "ashby",
+  "slug": "modal",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "MotherDuck",
+  "ats": "ashby",
+  "slug": "motherduck",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "MUI",
+  "ats": "ashby",
+  "slug": "mui",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Multiply AI",
+  "ats": "ashby",
+  "slug": "multiplyai",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "MultiplyMii",
+  "ats": "ashby",
+  "slug": "multiplymii",
+  "staffing": true,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Mutiny",
+  "ats": "ashby",
+  "slug": "mutiny",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Mux",
+  "ats": "ashby",
+  "slug": "mux",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "n8n",
+  "ats": "ashby",
+  "slug": "n8n",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Nango",
+  "ats": "ashby",
+  "slug": "nango",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Natter",
+  "ats": "ashby",
+  "slug": "natter",
+  "staffing": false,
+  "source": "prototype-seed-2026-12"
+ },
+ {
+  "name": "Neon",
+  "ats": "ashby",
+  "slug": "neon",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "NerdWallet",
+  "ats": "ashby",
+  "slug": "nerdwallet",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Notion AI",
+  "ats": "ashby",
+  "slug": "notion",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "OKTOBER",
+  "ats": "ashby",
+  "slug": "oktoberagency",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Omniscient Digital",
+  "ats": "ashby",
+  "slug": "omniscient",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "OpenAI",
+  "ats": "ashby",
+  "slug": "openai",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Orum",
+  "ats": "ashby",
+  "slug": "orum",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Oyster HR",
+  "ats": "ashby",
+  "slug": "oyster",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Pariveda",
+  "ats": "ashby",
+  "slug": "pariveda",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Parloa",
+  "ats": "ashby",
+  "slug": "parloa",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Patreon",
+  "ats": "ashby",
+  "slug": "patreon",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Paymentology",
+  "ats": "ashby",
+  "slug": "paymentology",
+  "staffing": false,
+  "source": "prototype-seed-2026-12"
+ },
+ {
+  "name": "Perplexity",
+  "ats": "ashby",
+  "slug": "perplexity",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "pganalyze",
+  "ats": "ashby",
+  "slug": "pganalyze",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Phantom",
+  "ats": "ashby",
+  "slug": "phantom",
+  "staffing": false,
+  "source": "prototype-seed-2026-12"
+ },
+ {
+  "name": "Physical Intelligence",
+  "ats": "ashby",
+  "slug": "physicalintelligence",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Pika",
+  "ats": "ashby",
+  "slug": "pika",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Pinecone",
+  "ats": "ashby",
+  "slug": "pinecone",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Plaid",
+  "ats": "ashby",
+  "slug": "plaid",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Poolside",
+  "ats": "ashby",
+  "slug": "poolside",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Poshmark",
+  "ats": "ashby",
+  "slug": "poshmark",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "PostHog",
+  "ats": "ashby",
+  "slug": "posthog",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Pylon",
+  "ats": "ashby",
+  "slug": "pylon",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Qdrant",
+  "ats": "ashby",
+  "slug": "qdrant.tech",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Quo (formerly OpenPhone)",
+  "ats": "ashby",
+  "slug": "quo",
+  "staffing": false,
+  "source": "prototype-seed-2026-12"
+ },
+ {
+  "name": "Quora",
+  "ats": "ashby",
+  "slug": "quora",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Railway",
+  "ats": "ashby",
+  "slug": "railway",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Ramp",
+  "ats": "ashby",
+  "slug": "ramp",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Recharge",
+  "ats": "ashby",
+  "slug": "recharge",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Redis",
+  "ats": "ashby",
+  "slug": "redis",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Reflection AI",
+  "ats": "ashby",
+  "slug": "reflectionai",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Rehire",
+  "ats": "ashby",
+  "slug": "rehire",
+  "staffing": true,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Reka",
+  "ats": "ashby",
+  "slug": "reka",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Relay.app",
+  "ats": "ashby",
+  "slug": "relay",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Relevance AI",
+  "ats": "ashby",
+  "slug": "relevanceai",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Render",
+  "ats": "ashby",
+  "slug": "render",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Replit",
+  "ats": "ashby",
+  "slug": "replit",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Replo",
+  "ats": "ashby",
+  "slug": "replo",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Resend",
+  "ats": "ashby",
+  "slug": "resend",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "RevenueCat",
+  "ats": "ashby",
+  "slug": "revenuecat",
+  "staffing": false,
+  "source": "prototype-seed-2026-12"
+ },
+ {
+  "name": "RevStone",
+  "ats": "ashby",
+  "slug": "revstone",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Rogo",
+  "ats": "ashby",
+  "slug": "rogo",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Runway",
+  "ats": "ashby",
+  "slug": "runway",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Runway (ashby)",
+  "ats": "ashby",
+  "slug": "runway-ml",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Sanity",
+  "ats": "ashby",
+  "slug": "sanity",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Scale Army",
+  "ats": "ashby",
+  "slug": "scale%20army%20careers",
+  "staffing": true,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Semgrep",
+  "ats": "ashby",
+  "slug": "semgrep",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Sentry",
+  "ats": "ashby",
+  "slug": "sentry",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Serval",
+  "ats": "ashby",
+  "slug": "serval",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Siege Media",
+  "ats": "ashby",
+  "slug": "siegemedia",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Sierra",
+  "ats": "ashby",
+  "slug": "sierra",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Simple AI",
+  "ats": "ashby",
+  "slug": "simple-ai",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Sitecore",
+  "ats": "ashby",
+  "slug": "sitecore",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Snowflake",
+  "ats": "ashby",
+  "slug": "snowflake",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Snyk",
+  "ats": "ashby",
+  "slug": "snyk",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Speak",
+  "ats": "ashby",
+  "slug": "speak",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Speakeasy",
+  "ats": "ashby",
+  "slug": "Speakeasy",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Strava",
+  "ats": "ashby",
+  "slug": "strava",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Substack",
+  "ats": "ashby",
+  "slug": "substack",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Suno",
+  "ats": "ashby",
+  "slug": "suno",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Supabase",
+  "ats": "ashby",
+  "slug": "supabase",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "SurveyMonkey",
+  "ats": "ashby",
+  "slug": "surveymonkey",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Swap",
+  "ats": "ashby",
+  "slug": "swap",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Synthesia",
+  "ats": "ashby",
+  "slug": "synthesia",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Tacto",
+  "ats": "ashby",
+  "slug": "tacto",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "TalentPop",
+  "ats": "ashby",
+  "slug": "talentpop",
+  "staffing": true,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Tavus",
+  "ats": "ashby",
+  "slug": "tavus",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Temporal",
+  "ats": "ashby",
+  "slug": "temporal",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Tennr",
+  "ats": "ashby",
+  "slug": "tennr",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "TestGorilla",
+  "ats": "ashby",
+  "slug": "testgorilla",
+  "staffing": false,
+  "source": "prototype-seed-2026-12"
+ },
+ {
+  "name": "Thinkific",
+  "ats": "ashby",
+  "slug": "thinkific",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Thinking Machines Lab",
+  "ats": "ashby",
+  "slug": "thinkingmachines",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Thumbtack",
+  "ats": "ashby",
+  "slug": "thumbtack",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Titan AI",
+  "ats": "ashby",
+  "slug": "titan-ai",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "tldraw",
+  "ats": "ashby",
+  "slug": "tldraw",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Tray.ai",
+  "ats": "ashby",
+  "slug": "tray-ai",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Trigger.dev",
+  "ats": "ashby",
+  "slug": "triggerdev",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "UiPath",
+  "ats": "ashby",
+  "slug": "uipath",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Unify",
+  "ats": "ashby",
+  "slug": "unify",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Vanta",
+  "ats": "ashby",
+  "slug": "vanta",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Vapi",
+  "ats": "ashby",
+  "slug": "vapi",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Vitally",
+  "ats": "ashby",
+  "slug": "vitally",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Weaviate",
+  "ats": "ashby",
+  "slug": "weaviate",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Webflow",
+  "ats": "ashby",
+  "slug": "webflow",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "WebFX",
+  "ats": "ashby",
+  "slug": "webfx",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Wisdom AI",
+  "ats": "ashby",
+  "slug": "Wisdom-AI",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Wistia",
+  "ats": "ashby",
+  "slug": "wistia",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "WorkOS",
+  "ats": "ashby",
+  "slug": "workos",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "World Labs",
+  "ats": "ashby",
+  "slug": "worldlabs",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Writer",
+  "ats": "ashby",
+  "slug": "writer",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Zapier",
+  "ats": "ashby",
+  "slug": "zapier",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Zed",
+  "ats": "ashby",
+  "slug": "zed",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "6sense",
+  "ats": "greenhouse",
+  "slug": "6sense",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Acquia",
+  "ats": "greenhouse",
+  "slug": "acquia",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Adyen",
+  "ats": "greenhouse",
+  "slug": "adyen",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "AE Studio",
+  "ats": "greenhouse",
+  "slug": "aestudio",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Affinitiv",
+  "ats": "greenhouse",
+  "slug": "affinitiv",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Affirm",
+  "ats": "greenhouse",
+  "slug": "affirm",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "AfterShip",
+  "ats": "greenhouse",
+  "slug": "aftership",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "WITHIN",
+  "ats": "greenhouse",
+  "slug": "agencywithin",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Airbnb",
+  "ats": "greenhouse",
+  "slug": "airbnb",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Airship",
+  "ats": "greenhouse",
+  "slug": "airship",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Airtable",
+  "ats": "greenhouse",
+  "slug": "airtable",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Algolia",
+  "ats": "greenhouse",
+  "slug": "algolia",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Anduril",
+  "ats": "greenhouse",
+  "slug": "andurilindustries",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Anteriad",
+  "ats": "greenhouse",
+  "slug": "anteriad",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Anthropic",
+  "ats": "greenhouse",
+  "slug": "anthropic",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Apollo.io",
+  "ats": "greenhouse",
+  "slug": "apolloio",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "AppLovin",
+  "ats": "greenhouse",
+  "slug": "applovin",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Arize AI",
+  "ats": "greenhouse",
+  "slug": "arizeai",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Asana",
+  "ats": "greenhouse",
+  "slug": "asana",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "AssemblyAI",
+  "ats": "greenhouse",
+  "slug": "assemblyai",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Atomic Object",
+  "ats": "greenhouse",
+  "slug": "atomicobject",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Attentive",
+  "ats": "greenhouse",
+  "slug": "attentive",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Automattic",
+  "ats": "greenhouse",
+  "slug": "automatticcareers",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Betterment",
+  "ats": "greenhouse",
+  "slug": "betterment",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Bitwarden",
+  "ats": "greenhouse",
+  "slug": "bitwarden",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Block",
+  "ats": "greenhouse",
+  "slug": "block",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Bloomreach",
+  "ats": "greenhouse",
+  "slug": "bloomreach",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Box",
+  "ats": "greenhouse",
+  "slug": "boxinc",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Brainlabs",
+  "ats": "greenhouse",
+  "slug": "brainlabs",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Brandwatch",
+  "ats": "greenhouse",
+  "slug": "brandwatch",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Brave",
+  "ats": "greenhouse",
+  "slug": "brave",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Braze",
+  "ats": "greenhouse",
+  "slug": "braze",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Brex",
+  "ats": "greenhouse",
+  "slug": "brex",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Calendly",
+  "ats": "greenhouse",
+  "slug": "calendly",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "CallRail",
+  "ats": "greenhouse",
+  "slug": "callrail",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Calm",
+  "ats": "greenhouse",
+  "slug": "calm",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Canonical",
+  "ats": "greenhouse",
+  "slug": "canonical",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Carta",
+  "ats": "greenhouse",
+  "slug": "carta",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "CASE Agency",
+  "ats": "greenhouse",
+  "slug": "caseagency",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Cast AI",
+  "ats": "greenhouse",
+  "slug": "castaigroupinc",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Celigo",
+  "ats": "greenhouse",
+  "slug": "celigo",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Celonis",
+  "ats": "greenhouse",
+  "slug": "celonis",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Chainguard",
+  "ats": "greenhouse",
+  "slug": "chainguard",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Chime",
+  "ats": "greenhouse",
+  "slug": "chime",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "CircleCI",
+  "ats": "greenhouse",
+  "slug": "circleci",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Cision",
+  "ats": "greenhouse",
+  "slug": "cision",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Cloudflare",
+  "ats": "greenhouse",
+  "slug": "cloudflare",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Cockroach Labs",
+  "ats": "greenhouse",
+  "slug": "cockroachlabs",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Code and Theory",
+  "ats": "greenhouse",
+  "slug": "codeandtheory",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Cognism",
+  "ats": "greenhouse",
+  "slug": "cognism",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Coinbase",
+  "ats": "greenhouse",
+  "slug": "coinbase",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Collibra",
+  "ats": "greenhouse",
+  "slug": "collibra",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "CommerceIQ",
+  "ats": "greenhouse",
+  "slug": "commerceiq",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "commercetools",
+  "ats": "greenhouse",
+  "slug": "commercetools",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Constant Contact",
+  "ats": "greenhouse",
+  "slug": "constantcontact",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Contentful",
+  "ats": "greenhouse",
+  "slug": "contentful",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Contentstack",
+  "ats": "greenhouse",
+  "slug": "contentstack",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "CoreWeave",
+  "ats": "greenhouse",
+  "slug": "coreweave",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Coursera",
+  "ats": "greenhouse",
+  "slug": "coursera",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Cresta",
+  "ats": "greenhouse",
+  "slug": "cresta",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Customer.io",
+  "ats": "greenhouse",
+  "slug": "customerio",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Databricks",
+  "ats": "greenhouse",
+  "slug": "databricks",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Datadog",
+  "ats": "greenhouse",
+  "slug": "datadog",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "DBeaver",
+  "ats": "greenhouse",
+  "slug": "dbeaver",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "DEPT",
+  "ats": "greenhouse",
+  "slug": "dept",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Descript",
+  "ats": "greenhouse",
+  "slug": "descript",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Dialpad",
+  "ats": "greenhouse",
+  "slug": "dialpad",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "DigitalOcean",
+  "ats": "greenhouse",
+  "slug": "digitalocean98",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Disco",
+  "ats": "greenhouse",
+  "slug": "disco",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Discord",
+  "ats": "greenhouse",
+  "slug": "discord",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "DoorDash",
+  "ats": "greenhouse",
+  "slug": "doordashusa",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Doximity",
+  "ats": "greenhouse",
+  "slug": "doximity",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Dropbox",
+  "ats": "greenhouse",
+  "slug": "dropbox",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Duda",
+  "ats": "greenhouse",
+  "slug": "duda",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Duolingo",
+  "ats": "greenhouse",
+  "slug": "duolingo",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Easyship",
+  "ats": "greenhouse",
+  "slug": "easyship",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Elastic",
+  "ats": "greenhouse",
+  "slug": "elastic",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Eleos Health",
+  "ats": "greenhouse",
+  "slug": "eleoshealth",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Emergent Labs",
+  "ats": "greenhouse",
+  "slug": "emergentlabsinc",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Epic Games",
+  "ats": "greenhouse",
+  "slug": "epicgames",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Exadel",
+  "ats": "greenhouse",
+  "slug": "exadelinc",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Extend",
+  "ats": "greenhouse",
+  "slug": "extend",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Faire",
+  "ats": "greenhouse",
+  "slug": "faire",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Fastly",
+  "ats": "greenhouse",
+  "slug": "fastly",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Figma",
+  "ats": "greenhouse",
+  "slug": "figma",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Figure AI",
+  "ats": "greenhouse",
+  "slug": "figureai",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Fivetran",
+  "ats": "greenhouse",
+  "slug": "fivetran",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Flexport",
+  "ats": "greenhouse",
+  "slug": "flexport",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Fueled",
+  "ats": "greenhouse",
+  "slug": "fueledcareers",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Ghost",
+  "ats": "greenhouse",
+  "slug": "ghost",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "GitLab",
+  "ats": "greenhouse",
+  "slug": "gitlab",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Glean",
+  "ats": "greenhouse",
+  "slug": "gleanwork",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Glide",
+  "ats": "greenhouse",
+  "slug": "glide",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "GOAT",
+  "ats": "greenhouse",
+  "slug": "goatgroup",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "GoDaddy",
+  "ats": "greenhouse",
+  "slug": "godaddy",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Gong",
+  "ats": "greenhouse",
+  "slug": "gongio",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Goodnotes",
+  "ats": "greenhouse",
+  "slug": "goodnotes",
+  "staffing": false,
+  "source": "prototype-seed-2026-12"
+ },
+ {
+  "name": "Grafana Labs",
+  "ats": "greenhouse",
+  "slug": "grafanalabs",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Gusto",
+  "ats": "greenhouse",
+  "slug": "gusto",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Harness",
+  "ats": "greenhouse",
+  "slug": "harnessinc",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Heygen",
+  "ats": "greenhouse",
+  "slug": "heygen",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Honeycomb",
+  "ats": "greenhouse",
+  "slug": "honeycomb",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Hootsuite",
+  "ats": "greenhouse",
+  "slug": "hootsuite",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "HopSkipDrive",
+  "ats": "greenhouse",
+  "slug": "hopskipdrive",
+  "staffing": false,
+  "source": "prototype-seed-2026-12"
+ },
+ {
+  "name": "HubSpot",
+  "ats": "greenhouse",
+  "slug": "hubspotjobs",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Huge",
+  "ats": "greenhouse",
+  "slug": "hugeinc",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Human Agency",
+  "ats": "greenhouse",
+  "slug": "humanagency",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Hume AI",
+  "ats": "greenhouse",
+  "slug": "humeai",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Imbue",
+  "ats": "greenhouse",
+  "slug": "imbue",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "IMPACT",
+  "ats": "greenhouse",
+  "slug": "impact",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Instacart",
+  "ats": "greenhouse",
+  "slug": "instacart",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Intercom Fin",
+  "ats": "greenhouse",
+  "slug": "intercom",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Invisible Technologies",
+  "ats": "greenhouse",
+  "slug": "invisibletech",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Ionos",
+  "ats": "greenhouse",
+  "slug": "ionos",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "January Digital",
+  "ats": "greenhouse",
+  "slug": "januarydigital",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "JetBrains",
+  "ats": "greenhouse",
+  "slug": "jetbrains",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Kalepa",
+  "ats": "greenhouse",
+  "slug": "kalepa",
+  "staffing": false,
+  "source": "prototype-seed-2026-12"
+ },
+ {
+  "name": "Klaviyo",
+  "ats": "greenhouse",
+  "slug": "klaviyo",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Labelbox",
+  "ats": "greenhouse",
+  "slug": "labelbox",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Later",
+  "ats": "greenhouse",
+  "slug": "later",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Lattice",
+  "ats": "greenhouse",
+  "slug": "lattice",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "LaunchDarkly",
+  "ats": "greenhouse",
+  "slug": "launchdarkly",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Levanta",
+  "ats": "greenhouse",
+  "slug": "levanta",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Lokalise",
+  "ats": "greenhouse",
+  "slug": "lokalise",
+  "staffing": false,
+  "source": "prototype-seed-2026-12"
+ },
+ {
+  "name": "Lovable",
+  "ats": "greenhouse",
+  "slug": "lovable",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Lucid",
+  "ats": "greenhouse",
+  "slug": "lucidsoftware",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Lyft",
+  "ats": "greenhouse",
+  "slug": "lyft",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Make",
+  "ats": "greenhouse",
+  "slug": "make",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Medium",
+  "ats": "greenhouse",
+  "slug": "medium",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Mercury",
+  "ats": "greenhouse",
+  "slug": "mercury",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "MetaLab",
+  "ats": "greenhouse",
+  "slug": "metalab",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Mixpanel",
+  "ats": "greenhouse",
+  "slug": "mixpanel",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "MongoDB",
+  "ats": "greenhouse",
+  "slug": "mongodb",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Media.Monks",
+  "ats": "greenhouse",
+  "slug": "monks",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Monzo",
+  "ats": "greenhouse",
+  "slug": "monzo",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Movable Ink",
+  "ats": "greenhouse",
+  "slug": "movableink",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Mozilla",
+  "ats": "greenhouse",
+  "slug": "mozilla",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Muck Rack",
+  "ats": "greenhouse",
+  "slug": "muckrack",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "N26",
+  "ats": "greenhouse",
+  "slug": "n26",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Narvar",
+  "ats": "greenhouse",
+  "slug": "narvar",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Nebius",
+  "ats": "greenhouse",
+  "slug": "nebius",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Netlify",
+  "ats": "greenhouse",
+  "slug": "netlify",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Nextdoor",
+  "ats": "greenhouse",
+  "slug": "nextdoor",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Nooks",
+  "ats": "greenhouse",
+  "slug": "nooks",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Northbeam",
+  "ats": "greenhouse",
+  "slug": "northbeam",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Observe.AI",
+  "ats": "greenhouse",
+  "slug": "observeai",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Ogilvy",
+  "ats": "greenhouse",
+  "slug": "ogilvy",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Okta",
+  "ats": "greenhouse",
+  "slug": "okta",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "onX",
+  "ats": "greenhouse",
+  "slug": "onxmaps",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "OpenTable",
+  "ats": "greenhouse",
+  "slug": "opentable",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Ordergroove",
+  "ats": "greenhouse",
+  "slug": "ordergroove",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Orkes",
+  "ats": "greenhouse",
+  "slug": "orkes",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Oscar Health",
+  "ats": "greenhouse",
+  "slug": "oscar",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Otter.ai",
+  "ats": "greenhouse",
+  "slug": "otterai",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Pacvue",
+  "ats": "greenhouse",
+  "slug": "pacvue",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "PandaDoc",
+  "ats": "greenhouse",
+  "slug": "pandadoc",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Pantheon",
+  "ats": "greenhouse",
+  "slug": "pantheon",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Peloton",
+  "ats": "greenhouse",
+  "slug": "peloton",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Pendo",
+  "ats": "greenhouse",
+  "slug": "pendo",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Pinterest",
+  "ats": "greenhouse",
+  "slug": "pinterest",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "PlanetScale",
+  "ats": "greenhouse",
+  "slug": "planetscale",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Podium",
+  "ats": "greenhouse",
+  "slug": "podium81",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "PolyAI",
+  "ats": "greenhouse",
+  "slug": "polyai",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Postscript",
+  "ats": "greenhouse",
+  "slug": "postscript",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Power Digital",
+  "ats": "greenhouse",
+  "slug": "powerdigitalmarketing",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Pressable",
+  "ats": "greenhouse",
+  "slug": "pressable",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Prismatic",
+  "ats": "greenhouse",
+  "slug": "prismatic",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Profound",
+  "ats": "greenhouse",
+  "slug": "profound",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Proton",
+  "ats": "greenhouse",
+  "slug": "proton",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Pulumi",
+  "ats": "greenhouse",
+  "slug": "pulumicorporation",
+  "staffing": false,
+  "source": "prototype-seed-2026-12"
+ },
+ {
+  "name": "Qualtrics",
+  "ats": "greenhouse",
+  "slug": "qualtrics",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Ramp",
+  "ats": "greenhouse",
+  "slug": "ramp",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Real Chemistry",
+  "ats": "greenhouse",
+  "slug": "realchemistry",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Reddit",
+  "ats": "greenhouse",
+  "slug": "reddit",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Remote.com",
+  "ats": "greenhouse",
+  "slug": "remote",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Resonate",
+  "ats": "greenhouse",
+  "slug": "resonate",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "R/GA",
+  "ats": "greenhouse",
+  "slug": "rga",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Riot Games",
+  "ats": "greenhouse",
+  "slug": "riotgames",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Robinhood",
+  "ats": "greenhouse",
+  "slug": "robinhood",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Roblox",
+  "ats": "greenhouse",
+  "slug": "roblox",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Route",
+  "ats": "greenhouse",
+  "slug": "route",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Salesloft",
+  "ats": "greenhouse",
+  "slug": "salesloft",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Salsify",
+  "ats": "greenhouse",
+  "slug": "salsify",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "SambaNova",
+  "ats": "greenhouse",
+  "slug": "sambanovasystems",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Samsara",
+  "ats": "greenhouse",
+  "slug": "samsara",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Scale AI",
+  "ats": "greenhouse",
+  "slug": "scaleai",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "SeatGeek",
+  "ats": "greenhouse",
+  "slug": "seatgeek",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "SE Ranking",
+  "ats": "greenhouse",
+  "slug": "seranking",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "ShipBob",
+  "ats": "greenhouse",
+  "slug": "shipbobinc",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Showpad",
+  "ats": "greenhouse",
+  "slug": "showpad",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Similarweb",
+  "ats": "greenhouse",
+  "slug": "similarweb",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Smartsheet",
+  "ats": "greenhouse",
+  "slug": "smartsheet",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Snorkel AI",
+  "ats": "greenhouse",
+  "slug": "snorkelai",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "SoFi",
+  "ats": "greenhouse",
+  "slug": "sofi",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Sourcegraph",
+  "ats": "greenhouse",
+  "slug": "sourcegraph91",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "SpaceX",
+  "ats": "greenhouse",
+  "slug": "spacex",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Sprout Social",
+  "ats": "greenhouse",
+  "slug": "sproutsocial",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Squarespace",
+  "ats": "greenhouse",
+  "slug": "squarespace",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Stability AI",
+  "ats": "greenhouse",
+  "slug": "stabilityai",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Bolt.new (StackBlitz)",
+  "ats": "greenhouse",
+  "slug": "stackblitz",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Starburst",
+  "ats": "greenhouse",
+  "slug": "starburst",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "StockX",
+  "ats": "greenhouse",
+  "slug": "stockx",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Storyblok",
+  "ats": "greenhouse",
+  "slug": "storyblok",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Stripe",
+  "ats": "greenhouse",
+  "slug": "stripe",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Tailscale",
+  "ats": "greenhouse",
+  "slug": "tailscale",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Taskrabbit",
+  "ats": "greenhouse",
+  "slug": "taskrabbit",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Teal Media",
+  "ats": "greenhouse",
+  "slug": "tealmedia",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Teikametrics",
+  "ats": "greenhouse",
+  "slug": "teikametrics",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Thoughtworks",
+  "ats": "greenhouse",
+  "slug": "thoughtworks",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Tines",
+  "ats": "greenhouse",
+  "slug": "tines",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Toast",
+  "ats": "greenhouse",
+  "slug": "toast",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Together AI",
+  "ats": "greenhouse",
+  "slug": "togetherai",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Torq",
+  "ats": "greenhouse",
+  "slug": "torq",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Navan",
+  "ats": "greenhouse",
+  "slug": "tripactions",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Triple Whale",
+  "ats": "greenhouse",
+  "slug": "triplewhale",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Turing",
+  "ats": "greenhouse",
+  "slug": "turing",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Twilio",
+  "ats": "greenhouse",
+  "slug": "twilio",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Twitch",
+  "ats": "greenhouse",
+  "slug": "twitch",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Typeface",
+  "ats": "greenhouse",
+  "slug": "typeface",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Typeform",
+  "ats": "greenhouse",
+  "slug": "typeform",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Udemy",
+  "ats": "greenhouse",
+  "slug": "udemy",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Upwork",
+  "ats": "greenhouse",
+  "slug": "upwork",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Varicent",
+  "ats": "greenhouse",
+  "slug": "varicent",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Velir",
+  "ats": "greenhouse",
+  "slug": "velir",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "v0/Vercel",
+  "ats": "greenhouse",
+  "slug": "vercel",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "VML Enterprise Solutions",
+  "ats": "greenhouse",
+  "slug": "vmlenterprisesolutions",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Warp",
+  "ats": "greenhouse",
+  "slug": "warp",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Webstacks",
+  "ats": "greenhouse",
+  "slug": "webstacks",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Wikimedia",
+  "ats": "greenhouse",
+  "slug": "wikimedia",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Wise",
+  "ats": "greenhouse",
+  "slug": "wise",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Workato",
+  "ats": "greenhouse",
+  "slug": "workato",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "WPP Media",
+  "ats": "greenhouse",
+  "slug": "wppmedia",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Wunderman Thompson/VML",
+  "ats": "greenhouse",
+  "slug": "wundermanthompson",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Yext",
+  "ats": "greenhouse",
+  "slug": "yext",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Yotpo",
+  "ats": "greenhouse",
+  "slug": "yotpo",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "ZipRecruiter",
+  "ats": "greenhouse",
+  "slug": "ziprecruiter",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Zocdoc",
+  "ats": "greenhouse",
+  "slug": "zocdoc",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "ZoomInfo",
+  "ats": "greenhouse",
+  "slug": "zoominfo",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Zuora",
+  "ats": "greenhouse",
+  "slug": "zuora",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "ActiveCampaign",
+  "ats": "lever",
+  "slug": "activecampaign",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Anomaly",
+  "ats": "lever",
+  "slug": "anomaly",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Basis",
+  "ats": "lever",
+  "slug": "basis",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Binance",
+  "ats": "lever",
+  "slug": "binance",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Bounteous",
+  "ats": "lever",
+  "slug": "bounteous",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Brafton",
+  "ats": "lever",
+  "slug": "brafton",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Brevo",
+  "ats": "lever",
+  "slug": "brevo",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Cloudinary",
+  "ats": "lever",
+  "slug": "cloudinary",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Hotjar/Contentsquare",
+  "ats": "lever",
+  "slug": "contentsquare",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "CourtAvenue",
+  "ats": "lever",
+  "slug": "court-avenue",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Cprime",
+  "ats": "lever",
+  "slug": "cprime",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Digital Media Management",
+  "ats": "lever",
+  "slug": "digitalmediamanagement",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "ELEKS",
+  "ats": "lever",
+  "slug": "eleks",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Fly.io",
+  "ats": "lever",
+  "slug": "fly",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "GALE",
+  "ats": "lever",
+  "slug": "galepartners",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Wing Assistant",
+  "ats": "lever",
+  "slug": "getwingapp",
+  "staffing": true,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "HighLevel",
+  "ats": "lever",
+  "slug": "gohighlevel",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Hatch IT",
+  "ats": "lever",
+  "slug": "hatchit",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Insider One",
+  "ats": "lever",
+  "slug": "insiderone",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Insomniac Design",
+  "ats": "lever",
+  "slug": "insomniacdesign",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Instrument",
+  "ats": "lever",
+  "slug": "instrument",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Kinsta",
+  "ats": "lever",
+  "slug": "kinsta",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "LaunchSquad",
+  "ats": "lever",
+  "slug": "launchsquad",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Lingaro",
+  "ats": "lever",
+  "slug": "lingarogroup",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Loop Returns",
+  "ats": "lever",
+  "slug": "loopreturns",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Massive Rocket",
+  "ats": "lever",
+  "slug": "massive-rocket",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Metabase",
+  "ats": "lever",
+  "slug": "metabase",
+  "staffing": false,
+  "source": "prototype-seed-2026-12"
+ },
+ {
+  "name": "Okendo",
+  "ats": "lever",
+  "slug": "okendo",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Omnisend",
+  "ats": "lever",
+  "slug": "omnisend",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Outreach",
+  "ats": "lever",
+  "slug": "outreach",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Outsourced Staff",
+  "ats": "lever",
+  "slug": "outsourcedstaff",
+  "staffing": true,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Palantir",
+  "ats": "lever",
+  "slug": "palantir",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Pattern",
+  "ats": "lever",
+  "slug": "pattern",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Product Ventures",
+  "ats": "lever",
+  "slug": "productventures",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Rover",
+  "ats": "lever",
+  "slug": "rover",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "iLawyer Marketing",
+  "ats": "lever",
+  "slug": "rynoss",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Seer Interactive",
+  "ats": "lever",
+  "slug": "seerinteractive",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Silverback Strategies",
+  "ats": "lever",
+  "slug": "silverbackstrategies",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "SiteGround",
+  "ats": "lever",
+  "slug": "siteground",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Skillerszone",
+  "ats": "lever",
+  "slug": "skillerszone",
+  "staffing": true,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Skio",
+  "ats": "lever",
+  "slug": "skio",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Smart Working Solutions",
+  "ats": "lever",
+  "slug": "smart-working-solutions",
+  "staffing": true,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "SnapLogic",
+  "ats": "lever",
+  "slug": "snaplogic",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Sonar",
+  "ats": "lever",
+  "slug": "sonarsource",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Spotify",
+  "ats": "lever",
+  "slug": "spotify",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Supermove",
+  "ats": "lever",
+  "slug": "supermove",
+  "staffing": false,
+  "source": "prototype-seed-2026-12"
+ },
+ {
+  "name": "Terra",
+  "ats": "lever",
+  "slug": "terrahq",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "The People Brand",
+  "ats": "lever",
+  "slug": "thepeoplebrand",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Tinybird",
+  "ats": "lever",
+  "slug": "tinybird",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Toptal",
+  "ats": "lever",
+  "slug": "toptal",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Veeva",
+  "ats": "lever",
+  "slug": "veeva",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Viget",
+  "ats": "lever",
+  "slug": "viget",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "WalkMe",
+  "ats": "lever",
+  "slug": "walkme",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Wealthfront",
+  "ats": "lever",
+  "slug": "wealthfront",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Welo Global",
+  "ats": "lever",
+  "slug": "weloglobal",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "WorkInProgress",
+  "ats": "lever",
+  "slug": "workinprogress",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Wpromote",
+  "ats": "lever",
+  "slug": "wpromote",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Acclaro",
+  "ats": "workable",
+  "slug": "acclaro",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Awesome Motive",
+  "ats": "workable",
+  "slug": "awesomemotive",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Blue Stout",
+  "ats": "workable",
+  "slug": "blue-stout",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Bolder Apps",
+  "ats": "workable",
+  "slug": "bolderapps",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Boldr",
+  "ats": "workable",
+  "slug": "boldr-1",
+  "staffing": true,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "C9 Staff",
+  "ats": "workable",
+  "slug": "c9staff",
+  "staffing": true,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "CloudTalk",
+  "ats": "workable",
+  "slug": "cloudtalk",
+  "staffing": false,
+  "source": "prototype-seed-2026-12"
+ },
+ {
+  "name": "Coconut VA",
+  "ats": "workable",
+  "slug": "coconutva",
+  "staffing": true,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "codesignal",
+  "ats": "workable",
+  "slug": "codesignal",
+  "staffing": false,
+  "source": "prototype-watch-2026-12"
+ },
+ {
+  "name": "crackerJCK",
+  "ats": "workable",
+  "slug": "crackerjck",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "CrewAI",
+  "ats": "workable",
+  "slug": "crewai",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "CrewBloom",
+  "ats": "workable",
+  "slug": "crewbloom",
+  "staffing": true,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "D2B",
+  "ats": "workable",
+  "slug": "d2b-1",
+  "staffing": true,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Darwin AI",
+  "ats": "workable",
+  "slug": "darwin-ai",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Design Shopp",
+  "ats": "workable",
+  "slug": "design-shopp",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "doist",
+  "ats": "workable",
+  "slug": "doist",
+  "staffing": false,
+  "source": "prototype-watch-2026-12"
+ },
+ {
+  "name": "duckduckgo",
+  "ats": "workable",
+  "slug": "duckduckgo",
+  "staffing": false,
+  "source": "prototype-watch-2026-12"
+ },
+ {
+  "name": "European Dynamics",
+  "ats": "workable",
+  "slug": "european-dynamics",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Evolving Web (wk)",
+  "ats": "workable",
+  "slug": "evolving-web",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Fluxe Digital Marketing",
+  "ats": "workable",
+  "slug": "fluxe",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Hireframe",
+  "ats": "workable",
+  "slug": "hireframe",
+  "staffing": true,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Horizontal Digital",
+  "ats": "workable",
+  "slug": "horizontal-digital",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Huble (HubSpot partner)",
+  "ats": "workable",
+  "slug": "huble",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Hugging Face",
+  "ats": "workable",
+  "slug": "huggingface",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Human Made (wk)",
+  "ats": "workable",
+  "slug": "humanmade",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Hunt St",
+  "ats": "workable",
+  "slug": "hunt-st",
+  "staffing": true,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Huzzle",
+  "ats": "workable",
+  "slug": "huzzle",
+  "staffing": true,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "IMPACT (wk)",
+  "ats": "workable",
+  "slug": "impactplus",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Intellibright",
+  "ats": "workable",
+  "slug": "intellibright",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Inspired Thinking Group",
+  "ats": "workable",
+  "slug": "itg",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Jasper",
+  "ats": "workable",
+  "slug": "jasper",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "june",
+  "ats": "workable",
+  "slug": "june",
+  "staffing": false,
+  "source": "prototype-watch-2026-12"
+ },
+ {
+  "name": "keelvar",
+  "ats": "workable",
+  "slug": "keelvar",
+  "staffing": false,
+  "source": "prototype-watch-2026-12"
+ },
+ {
+  "name": "Lago",
+  "ats": "workable",
+  "slug": "lago-1",
+  "staffing": true,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Level Agency",
+  "ats": "workable",
+  "slug": "levelagency",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "LMG Staffing",
+  "ats": "workable",
+  "slug": "lmg-staffing-solutions",
+  "staffing": true,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "mailerlite",
+  "ats": "workable",
+  "slug": "mailerlite",
+  "staffing": false,
+  "source": "prototype-watch-2026-12"
+ },
+ {
+  "name": "Maker Lab",
+  "ats": "workable",
+  "slug": "maker-lab",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "maze",
+  "ats": "workable",
+  "slug": "maze",
+  "staffing": false,
+  "source": "prototype-watch-2026-12"
+ },
+ {
+  "name": "MedVirtual",
+  "ats": "workable",
+  "slug": "medvirtual",
+  "staffing": true,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "NeoWork",
+  "ats": "workable",
+  "slug": "neowork",
+  "staffing": true,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Noble People",
+  "ats": "workable",
+  "slug": "noble-people",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Patchstack (wk)",
+  "ats": "workable",
+  "slug": "patchstack",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Pavago",
+  "ats": "workable",
+  "slug": "pavago",
+  "staffing": true,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Pearl Talent",
+  "ats": "workable",
+  "slug": "pearltalent",
+  "staffing": true,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Pineapple Staffing",
+  "ats": "workable",
+  "slug": "pineapple-staffing",
+  "staffing": true,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Quantumloop AI",
+  "ats": "workable",
+  "slug": "quantumloopai",
+  "staffing": true,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Remote Talent LATAM",
+  "ats": "workable",
+  "slug": "remote-talent-latam",
+  "staffing": true,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Richpanel",
+  "ats": "workable",
+  "slug": "richpanel-1",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "SourceCode Communications",
+  "ats": "workable",
+  "slug": "sourcecode-communications",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Steady Vision",
+  "ats": "workable",
+  "slug": "steadyvision",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "TaskForce",
+  "ats": "workable",
+  "slug": "taskforce",
+  "staffing": true,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "toggl",
+  "ats": "workable",
+  "slug": "toggl",
+  "staffing": false,
+  "source": "prototype-watch-2026-12"
+ },
+ {
+  "name": "Town Web",
+  "ats": "workable",
+  "slug": "town-web",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Uptalent",
+  "ats": "workable",
+  "slug": "uptalent-dot-i-o",
+  "staffing": true,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "VirtuHire",
+  "ats": "workable",
+  "slug": "virtuhire",
+  "staffing": true,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Visualsoft",
+  "ats": "workable",
+  "slug": "visualsoft",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "VividFront",
+  "ats": "workable",
+  "slug": "vividfront",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "Writesonic",
+  "ats": "workable",
+  "slug": "writesonic",
+  "staffing": false,
+  "source": "local-research-2026-11"
+ },
+ {
+  "name": "xiatech",
+  "ats": "workable",
+  "slug": "xiatech",
+  "staffing": false,
+  "source": "prototype-watch-2026-12"
+ },
+ {
+  "name": "xteam",
+  "ats": "workable",
+  "slug": "xteam",
+  "staffing": true,
+  "source": "prototype-watch-2026-12"
+ }
+]
