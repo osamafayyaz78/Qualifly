@@ -7,7 +7,7 @@ Last reviewed: 12 Dec 2026.
 ## Rules for every source
 
 1. Use only documented public endpoints. No logins, no scraping of sites whose terms forbid it.
-2. Read each board at most once a day, cache the result, and back off on rate-limit responses.
+2. Read each board at most once a day, cache the result, and back off on rate-limit responses. Workable is read one request at a time, at least a second apart, after rate-limit responses in November 2026.
 3. Review a source's terms before adding it, and record the verdict in this file.
 4. Show the attribution each source asks for.
 5. Act on any removal request from a company or source within 48 hours.
@@ -18,7 +18,7 @@ These are the core of Qualifly. Each company's own board is read directly, so th
 
 | ATS | Public endpoint | What it gives | Application questions? |
 |---|---|---|---|
-| **Greenhouse** | `boards-api.greenhouse.io/v1/boards/{token}/jobs?content=true`, and per job `.../jobs/{id}?questions=true` | Postings, plus custom questions, location questions and compliance questions ([docs](https://developers.greenhouse.io/job-board)) | **Yes**, official |
+| **Greenhouse** | `boards-api.greenhouse.io/v1/boards/{token}/jobs?content=true`, and per job `.../jobs/{id}?questions=true` | Postings, plus custom questions, location questions and compliance questions ([docs](https://developers.greenhouse.io/job-board)). Checked 18 Dec 2026: eligibility questions are custom questions (`question_<id>` fields, e.g. US state of residence, visa sponsorship); `location_questions` are only a hidden latitude/longitude and a free-text location box | **Yes**, official |
 | **Lever** | `api.lever.co/v0/postings/{slug}?mode=json` (EU: `api.eu.lever.co`) | Posting text, team, location, commitment ([guide](https://dev.to/zsevic/integration-with-lever-public-jobs-api-2mnn)) | Not confirmed; use description extraction |
 | **Ashby** | `api.ashbyhq.com/posting-api/job-board/{name}?includeCompensation=true` | Postings and published compensation ([docs](https://developers.ashbyhq.com/docs/public-job-posting-api)) | Not confirmed; use description extraction |
 | **Workable** | `apply.workable.com/api/v1/widget/accounts/{slug}?details=true` | Postings with descriptions | Not confirmed; use description extraction |
