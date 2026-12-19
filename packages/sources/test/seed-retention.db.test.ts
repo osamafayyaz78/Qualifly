@@ -16,9 +16,9 @@ describe("seed file", () => {
       workable: by("workable"),
       lever: by("lever"),
     }).toEqual({
-      greenhouse: 239,
-      ashby: 221,
-      workable: 61,
+      greenhouse: 235,
+      ashby: 223,
+      workable: 63,
       lever: 57,
     });
     expect(seed.filter((e) => e.staffing)).toHaveLength(32);

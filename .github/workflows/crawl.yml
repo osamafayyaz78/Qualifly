@@ -32,9 +32,9 @@ jobs:
     timeout-minutes: 90
     # Secrets are given only to the steps that run our code (not checkout, setup or install), as in deploy.yml.
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: pnpm

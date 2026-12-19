@@ -117,7 +117,14 @@ export function htmlToText(html: string): string {
     .replace(/<hr\b[^>]*>/gi, "\n")
     .replace(/<\/(td|th)\s*>/gi, " ")
     .replace(TAG, "");
-  s = decodeEntities(s)
+  // Some employers escape text more than twice (Bitwarden sends "&amp;amp;amp;"): keep decoding
+  // until nothing changes, a few passes at most.
+  for (let pass = 0; pass < 4; pass++) {
+    const next = decodeEntities(s);
+    if (next === s) break;
+    s = next;
+  }
+  s = s
     .replace(/\r\n?/g, "\n")
     .replace(/[ \t\f\v\u00a0\u2000-\u200a\u202f\u205f\u3000]+/g, " ")
     .replace(/[\u200b\ufeff]/g, "");

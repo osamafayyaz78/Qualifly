@@ -31,6 +31,13 @@ describe("htmlToText", () => {
     expect(htmlToText("<p>  a   b  </p><br><br><br><p>c</p>")).toBe("a b\n\nc");
   });
 
+  it("decodes text escaped more than twice (as on Bitwarden's Greenhouse board)", () => {
+    const text = htmlToText(
+      "&lt;ul&gt;&lt;li&gt;Cross-Functional Partnership &amp;amp;amp; Collaboration&lt;/li&gt;&lt;/ul&gt;",
+    );
+    expect(text).toBe("- Cross-Functional Partnership & Collaboration");
+  });
+
   it("leaves text that only looks like a tag after decoding as text", () => {
     expect(htmlToText("&amp;lt;not a tag&amp;gt;")).toBe("<not a tag>");
   });

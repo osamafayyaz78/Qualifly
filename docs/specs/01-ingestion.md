@@ -259,10 +259,12 @@ export const SeedEntry = z.object({
 });
 ```
 
-The first version has **578 boards** (Greenhouse 239, Ashby 221, Workable 61, Lever 57; 32 staffing), built from:
+The first version had **578 boards** (Greenhouse 239, Ashby 221, Workable 61, Lever 57; 32 staffing), built from:
 
 1. Osama's November 2026 research (`board_index.json`): 554 boards on the four ATS that answered with jobs, staffing flags included. One board was dropped because its Greenhouse company name belongs to another company (`xai` → "SpaceXSI").
 2. The 35 confirmed boards in `prototypes/seed-companies.js` and its 10 Workable watch boards (25 of these were new).
+
+On 19 Dec 2026, after the first crawl, six boards that had moved were replaced by where those companies hire now (Apollo.io → `ashby:apollo`, Thoughtworks → `ashby:thoughtworks`, A.Team → `ashby:a-team`, Udemy → `greenhouse:udemybedi`, Automattic → `workable:automattic`, Pressable → `workable:pressable`). The total stays 578: Greenhouse 235, Ashby 223, Workable 63, Lever 57. Boards with no current job system (Cursor, Exadel, RevStone) stay in the file and switch themselves off after 7 failed days (7.6); the replaced boards' rows do the same, since seeding never deletes.
 
 `companies.board_slug` stores the slug as the ATS spells it (five Ashby boards use mixed case, e.g. `AgentMail`, and board names may be case-sensitive); the seed and `--board` match it case-insensitively. Uniqueness is `(ats, board_slug)` from Spec 00.
 
@@ -496,3 +498,4 @@ Choices made while building, for review. None changes a decision in §12.
 |---|---|
 | 18 Dec 2026 | Approved after Round 1 (Q1–Q18); built in Wave 1 ahead of Specs 02 and 03 (D32) |
 | 18 Dec 2026 | Built. Implementation notes in §13 |
+| 19 Dec 2026 | After the first production crawl: six moved boards replaced in the seed list; `htmlToText` decodes entities until stable (text escaped more than twice) |
