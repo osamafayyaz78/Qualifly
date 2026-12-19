@@ -4,11 +4,14 @@ import {
   AppError,
   CORE_IT_TRACKS,
   Condition,
+  EmploymentType,
   HttpUrl,
   ItTrack,
   KnockoutType,
   newId,
   newShortId,
+  Posting,
+  QuestionFieldType,
   type QuestionVerdict,
   slugify,
   summarizePosting,
@@ -180,5 +183,48 @@ describe("HttpUrl (posting links)", () => {
     ]) {
       expect(HttpUrl.safeParse(bad).success).toBe(false);
     }
+  });
+});
+
+describe("Spec 01 additions", () => {
+  it("defines EmploymentType and QuestionFieldType", () => {
+    expect(EmploymentType.options).toEqual(["full_time", "part_time", "contract", "internship", "temporary"]);
+    expect(QuestionFieldType.options).toEqual([
+      "text",
+      "textarea",
+      "single_select",
+      "multi_select",
+      "boolean",
+      "file",
+      "other",
+    ]);
+  });
+
+  it("Posting carries department and employment type (both nullable)", () => {
+    const base = {
+      id: newId(),
+      companyId: newId(),
+      companyName: "Pulumi",
+      ats: "greenhouse",
+      boardSlug: "pulumicorporation",
+      externalJobId: "7984527003",
+      title: "Senior Software Engineer",
+      itTrack: "software_general",
+      location: "Remote",
+      remote: true,
+      applyUrl: "https://example.com/a",
+      jobUrl: "https://example.com/j",
+      shortId: "abcdefgh",
+      urlSlug: "pulumi/senior-software-engineer-abcdefgh",
+      firstSeenAt: new Date(),
+      lastChangedAt: new Date(),
+      closedAt: null,
+    };
+    expect(
+      Posting.parse({ ...base, department: "Engineering", employmentType: "full_time" }).department,
+    ).toBe("Engineering");
+    expect(Posting.parse({ ...base, department: null, employmentType: null }).employmentType).toBeNull();
+    expect(Posting.safeParse({ ...base, department: null, employmentType: "permanent" }).success).toBe(false);
+    expect(Posting.safeParse(base).success).toBe(false);
   });
 });

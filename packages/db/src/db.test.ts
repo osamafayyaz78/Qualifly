@@ -45,6 +45,24 @@ describe.skipIf(!url)("database (TEST_DATABASE_URL)", () => {
     for (const t of EXPECTED_TABLES) expect(names).toContain(t);
   });
 
+  it("has the Spec 01 ingestion columns", async () => {
+    const raw = postgres(url as string, { max: 1 });
+    const rows = await raw<
+      { table_name: string; column_name: string; data_type: string; is_nullable: string }[]
+    >`
+      select table_name, column_name, data_type, is_nullable from information_schema.columns
+      where table_schema = 'public' and (table_name, column_name) in
+        (('postings', 'department'), ('postings', 'employment_type'), ('questions', 'field_type'), ('questions', 'options'))
+      order by table_name, column_name`;
+    await raw.end();
+    expect(rows.map((r) => [r.table_name, r.column_name, r.data_type, r.is_nullable])).toEqual([
+      ["postings", "department", "text", "YES"],
+      ["postings", "employment_type", "text", "YES"],
+      ["questions", "field_type", "text", "YES"],
+      ["questions", "options", "jsonb", "YES"],
+    ]);
+  });
+
   it("seeds settings defaults", async () => {
     const rows = await conn.db.select().from(settings);
     const map = Object.fromEntries(rows.map((r) => [r.key, r.value]));

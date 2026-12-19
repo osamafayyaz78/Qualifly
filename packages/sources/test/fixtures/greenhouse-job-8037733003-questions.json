@@ -1,0 +1,232 @@
+{
+ "absolute_url": "https://job-boards.greenhouse.io/pulumicorporation/jobs/8037733003",
+ "data_compliance": [
+  {
+   "type": "gdpr",
+   "requires_consent": false,
+   "requires_processing_consent": false,
+   "requires_retention_consent": false,
+   "retention_period": null,
+   "demographic_data_consent_applies": false
+  }
+ ],
+ "internal_job_id": 5904759003,
+ "location": {
+  "name": "London"
+ },
+ "metadata": null,
+ "id": 8037733003,
+ "updated_at": "2026-12-09T14:32:11-05:00",
+ "requisition_id": "256",
+ "title": "Enterprise Account Executive (EMEA)",
+ "company_name": "Pulumi ",
+ "first_published": "2026-10-21T14:03:21-04:00",
+ "language": "en",
+ "application_deadline": null,
+ "content": "&lt;p&gt;We’re looking for a driven Enterprise Account Executive to help organizations adopt Pulumi’s modern infrastructure platform—enabling teams to build, deploy, and manage cloud infrastructure using the full power of software engineering.&lt;/p&gt;\n&lt;p&gt;Pulumi’s go-to-market motion is anchored in a strong open-source, product-led growth (PLG) foundation, paired with meaningful investment …[trimmed for fixture]",
+ "departments": [
+  {
+   "id": 4029830003,
+   "name": "Sales",
+   "child_ids": [],
+   "parent_id": null
+  }
+ ],
+ "offices": [
+  {
+   "id": 4113434003,
+   "name": "EMEA",
+   "location": null,
+   "child_ids": [],
+   "parent_id": null
+  }
+ ],
+ "ai_disclaimer": null,
+ "include_ai_disclaimer": false,
+ "ai_opt_out_request_url": "http://app3.greenhouse.io/ai_opt_out_request/job_post/8037733003/ai_opt_out",
+ "compliance": null,
+ "demographic_questions": null,
+ "questions": [
+  {
+   "description": null,
+   "label": "First Name",
+   "required": true,
+   "fields": [
+    {
+     "name": "first_name",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Last Name",
+   "required": true,
+   "fields": [
+    {
+     "name": "last_name",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Preferred First Name",
+   "required": false,
+   "fields": [
+    {
+     "name": "preferred_name",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Email",
+   "required": true,
+   "fields": [
+    {
+     "name": "email",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Phone",
+   "required": true,
+   "fields": [
+    {
+     "name": "phone",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Resume/CV",
+   "required": true,
+   "fields": [
+    {
+     "name": "resume",
+     "type": "input_file",
+     "values": []
+    },
+    {
+     "name": "resume_text",
+     "type": "textarea",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Cover Letter",
+   "required": false,
+   "fields": [
+    {
+     "name": "cover_letter",
+     "type": "input_file",
+     "values": []
+    },
+    {
+     "name": "cover_letter_text",
+     "type": "textarea",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "LinkedIn Profile",
+   "required": true,
+   "fields": [
+    {
+     "name": "question_33181781003",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Github Profile, Personal Website or Blog ",
+   "required": false,
+   "fields": [
+    {
+     "name": "question_33181782003",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Where do you currently reside? Please select the option that best describes your current location. This position requires candidates to be based in Greater London or within reasonable commuting distance. Your response will be used solely to determine geographic eligibility for the role. ",
+   "required": true,
+   "fields": [
+    {
+     "name": "question_35151249003",
+     "type": "multi_value_single_select",
+     "values": [
+      {
+       "label": "Greater London",
+       "value": 173132265003
+      },
+      {
+       "label": "Elsewhere in the United Kingdom",
+       "value": 173132266003
+      },
+      {
+       "label": "Outside the United Kingdom",
+       "value": 173132267003
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "location_questions": [
+  {
+   "description": null,
+   "label": "Longitude",
+   "required": true,
+   "fields": [
+    {
+     "name": "longitude",
+     "type": "input_hidden",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Latitude",
+   "required": true,
+   "fields": [
+    {
+     "name": "latitude",
+     "type": "input_hidden",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Location",
+   "required": true,
+   "fields": [
+    {
+     "name": "location",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  }
+ ]
+}

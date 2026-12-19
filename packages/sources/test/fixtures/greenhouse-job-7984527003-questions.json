@@ -1,0 +1,445 @@
+{
+ "absolute_url": "https://job-boards.greenhouse.io/pulumicorporation/jobs/7984527003",
+ "data_compliance": [
+  {
+   "type": "gdpr",
+   "requires_consent": false,
+   "requires_processing_consent": false,
+   "requires_retention_consent": false,
+   "retention_period": null,
+   "demographic_data_consent_applies": false
+  }
+ ],
+ "internal_job_id": 5881471003,
+ "location": {
+  "name": "PST"
+ },
+ "metadata": null,
+ "id": 7984527003,
+ "updated_at": "2026-12-09T14:32:11-05:00",
+ "requisition_id": "255",
+ "title": "Senior Software Engineer, Agentic AI",
+ "company_name": "Pulumi ",
+ "first_published": "2026-09-02T18:22:28-04:00",
+ "language": "en",
+ "application_deadline": null,
+ "content": "&lt;p&gt;&lt;em&gt;We&#39;re building an autonomous infrastructure engineering agent: think Claude Code, but for your cloud. If you&#39;re excited about agentic AI systems that solve impactful problems for engineers, developers, and security experts at innovative startups and iconic enterprises alike, this role is for you.&lt;/em&gt;&lt;/p&gt;\n&lt;p&gt;Neo is Pulumi&#39;s answer to what infrastruc…[trimmed for fixture]",
+ "departments": [
+  {
+   "id": 4029827003,
+   "name": "Engineering",
+   "child_ids": [],
+   "parent_id": null
+  }
+ ],
+ "offices": [
+  {
+   "id": 4020641003,
+   "name": "Remote",
+   "location": "Remote",
+   "child_ids": [],
+   "parent_id": null
+  }
+ ],
+ "ai_disclaimer": null,
+ "include_ai_disclaimer": false,
+ "ai_opt_out_request_url": "http://app3.greenhouse.io/ai_opt_out_request/job_post/7984527003/ai_opt_out",
+ "compliance": null,
+ "demographic_questions": null,
+ "questions": [
+  {
+   "description": null,
+   "label": "First Name",
+   "required": true,
+   "fields": [
+    {
+     "name": "first_name",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Last Name",
+   "required": true,
+   "fields": [
+    {
+     "name": "last_name",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Preferred First Name",
+   "required": false,
+   "fields": [
+    {
+     "name": "preferred_name",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Email",
+   "required": true,
+   "fields": [
+    {
+     "name": "email",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Phone",
+   "required": true,
+   "fields": [
+    {
+     "name": "phone",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Resume/CV",
+   "required": true,
+   "fields": [
+    {
+     "name": "resume",
+     "type": "input_file",
+     "values": []
+    },
+    {
+     "name": "resume_text",
+     "type": "textarea",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Cover Letter",
+   "required": false,
+   "fields": [
+    {
+     "name": "cover_letter",
+     "type": "input_file",
+     "values": []
+    },
+    {
+     "name": "cover_letter_text",
+     "type": "textarea",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "LinkedIn Profile",
+   "required": true,
+   "fields": [
+    {
+     "name": "question_32959492003",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Github Profile, Personal Website or Blog ",
+   "required": false,
+   "fields": [
+    {
+     "name": "question_32959493003",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Where do you currently reside? Please select your current U.S. state of residence or “I currently reside outside the United States.” Pulumi can hire only in locations where we are able to employ staff. Your response will be used solely to determine whether your location is eligible for employment.",
+   "required": true,
+   "fields": [
+    {
+     "name": "question_35150276003",
+     "type": "multi_value_single_select",
+     "values": [
+      {
+       "label": "Alabama",
+       "value": 173132112003
+      },
+      {
+       "label": "Alaska",
+       "value": 173132113003
+      },
+      {
+       "label": "Arizona",
+       "value": 173132114003
+      },
+      {
+       "label": "Arkansas",
+       "value": 173132115003
+      },
+      {
+       "label": "California",
+       "value": 173132116003
+      },
+      {
+       "label": "Colorado",
+       "value": 173132117003
+      },
+      {
+       "label": "Connecticut",
+       "value": 173132118003
+      },
+      {
+       "label": "Delaware",
+       "value": 173132119003
+      },
+      {
+       "label": "Florida",
+       "value": 173132120003
+      },
+      {
+       "label": "Georgia",
+       "value": 173132121003
+      },
+      {
+       "label": "Hawaii",
+       "value": 173132122003
+      },
+      {
+       "label": "Idaho",
+       "value": 173132123003
+      },
+      {
+       "label": "Illinois",
+       "value": 173132124003
+      },
+      {
+       "label": "Indiana",
+       "value": 173132125003
+      },
+      {
+       "label": "Iowa",
+       "value": 173132126003
+      },
+      {
+       "label": "Kansas",
+       "value": 173132127003
+      },
+      {
+       "label": "Kentucky",
+       "value": 173132128003
+      },
+      {
+       "label": "Louisiana",
+       "value": 173132129003
+      },
+      {
+       "label": "Maine",
+       "value": 173132130003
+      },
+      {
+       "label": "Maryland",
+       "value": 173132131003
+      },
+      {
+       "label": "Massachusetts",
+       "value": 173132132003
+      },
+      {
+       "label": "Michigan",
+       "value": 173132133003
+      },
+      {
+       "label": "Minnesota",
+       "value": 173132134003
+      },
+      {
+       "label": "Mississippi",
+       "value": 173132135003
+      },
+      {
+       "label": "Missouri",
+       "value": 173132136003
+      },
+      {
+       "label": "Montana",
+       "value": 173132137003
+      },
+      {
+       "label": "Nebraska",
+       "value": 173132138003
+      },
+      {
+       "label": "Nevada",
+       "value": 173132139003
+      },
+      {
+       "label": "New Hampshire",
+       "value": 173132140003
+      },
+      {
+       "label": "New Jersey",
+       "value": 173132141003
+      },
+      {
+       "label": "New Mexico",
+       "value": 173132142003
+      },
+      {
+       "label": "New York",
+       "value": 173132143003
+      },
+      {
+       "label": "North Carolina",
+       "value": 173132144003
+      },
+      {
+       "label": "North Dakota",
+       "value": 173132145003
+      },
+      {
+       "label": "Ohio",
+       "value": 173132146003
+      },
+      {
+       "label": "Oklahoma",
+       "value": 173132147003
+      },
+      {
+       "label": "Oregon",
+       "value": 173132148003
+      },
+      {
+       "label": "Pennsylvania",
+       "value": 173132149003
+      },
+      {
+       "label": "Rhode Island",
+       "value": 173132150003
+      },
+      {
+       "label": "South Carolina",
+       "value": 173132151003
+      },
+      {
+       "label": "South Dakota",
+       "value": 173132152003
+      },
+      {
+       "label": "Tennessee",
+       "value": 173132153003
+      },
+      {
+       "label": "Texas",
+       "value": 173132154003
+      },
+      {
+       "label": "Utah",
+       "value": 173132155003
+      },
+      {
+       "label": "Vermont",
+       "value": 173132156003
+      },
+      {
+       "label": "Virginia",
+       "value": 173132157003
+      },
+      {
+       "label": "Washington",
+       "value": 173132158003
+      },
+      {
+       "label": "West Virginia",
+       "value": 173132159003
+      },
+      {
+       "label": "Wisconsin",
+       "value": 173132160003
+      },
+      {
+       "label": "Wyoming",
+       "value": 173132161003
+      },
+      {
+       "label": "I am not located in the United States",
+       "value": 173132162003
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Do you now or will you in the future require visa sponsorship to work in the US?",
+   "required": true,
+   "fields": [
+    {
+     "name": "question_32959495003",
+     "type": "multi_value_single_select",
+     "values": [
+      {
+       "label": "Yes",
+       "value": 1
+      },
+      {
+       "label": "No",
+       "value": 0
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "location_questions": [
+  {
+   "description": null,
+   "label": "Longitude",
+   "required": true,
+   "fields": [
+    {
+     "name": "longitude",
+     "type": "input_hidden",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Latitude",
+   "required": true,
+   "fields": [
+    {
+     "name": "latitude",
+     "type": "input_hidden",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Location",
+   "required": true,
+   "fields": [
+    {
+     "name": "location",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  }
+ ]
+}

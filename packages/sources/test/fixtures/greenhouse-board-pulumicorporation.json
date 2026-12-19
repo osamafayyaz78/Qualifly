@@ -1,0 +1,195 @@
+{
+ "jobs": [
+  {
+   "absolute_url": "https://job-boards.greenhouse.io/pulumicorporation/jobs/8037733003",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null,
+     "demographic_data_consent_applies": false
+    }
+   ],
+   "internal_job_id": 5904759003,
+   "location": {
+    "name": "London"
+   },
+   "metadata": null,
+   "id": 8037733003,
+   "updated_at": "2026-12-09T14:32:11-05:00",
+   "requisition_id": "256",
+   "title": "Enterprise Account Executive (EMEA)",
+   "company_name": "Pulumi ",
+   "first_published": "2026-10-21T14:03:21-04:00",
+   "language": "en",
+   "application_deadline": null,
+   "content": "&lt;p&gt;We’re looking for a driven Enterprise Account Executive to help organizations adopt Pulumi’s modern infrastructure platform—enabling teams to build, deploy, and manage cloud infrastructure using the full power of software engineering.&lt;/p&gt;\n&lt;p&gt;Pulumi’s go-to-market motion is anchored in a strong open-source, product-led growth (PLG) foundation, paired with meaningful investment …[trimmed for fixture]",
+   "departments": [
+    {
+     "id": 4029830003,
+     "name": "Sales",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ],
+   "offices": [
+    {
+     "id": 4113434003,
+     "name": "EMEA",
+     "location": null,
+     "child_ids": [],
+     "parent_id": null
+    }
+   ],
+   "ai_disclaimer": null,
+   "include_ai_disclaimer": false,
+   "ai_opt_out_request_url": "http://app3.greenhouse.io/ai_opt_out_request/job_post/8037733003/ai_opt_out"
+  },
+  {
+   "absolute_url": "https://job-boards.greenhouse.io/pulumicorporation/jobs/8227083003",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null,
+     "demographic_data_consent_applies": false
+    }
+   ],
+   "internal_job_id": 6064764003,
+   "location": {
+    "name": "Remote"
+   },
+   "metadata": null,
+   "id": 8227083003,
+   "updated_at": "2026-12-09T14:32:11-05:00",
+   "requisition_id": "259",
+   "title": "Senior Product Marketing Manager",
+   "company_name": "Pulumi ",
+   "first_published": "2026-12-07T12:47:31-05:00",
+   "language": "en",
+   "application_deadline": null,
+   "content": "&lt;p&gt;&lt;strong&gt;&lt;em&gt;Pulumi is looking for an experienced Product Marketing Manager&lt;/em&gt;&lt;/strong&gt;&lt;em&gt; to articulate Pulumi&#39;s vision of everything as code. You will be a part of realizing a vision that empowers every developer to program the cloud.&lt;/em&gt;&lt;/p&gt;…[trimmed for fixture]",
+   "departments": [
+    {
+     "id": 4029829003,
+     "name": "Marketing",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ],
+   "offices": [
+    {
+     "id": 4020641003,
+     "name": "Remote",
+     "location": "Remote",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ],
+   "ai_disclaimer": null,
+   "include_ai_disclaimer": false,
+   "ai_opt_out_request_url": "http://app3.greenhouse.io/ai_opt_out_request/job_post/8227083003/ai_opt_out"
+  },
+  {
+   "absolute_url": "https://job-boards.greenhouse.io/pulumicorporation/jobs/7984527003",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null,
+     "demographic_data_consent_applies": false
+    }
+   ],
+   "internal_job_id": 5881471003,
+   "location": {
+    "name": "PST"
+   },
+   "metadata": null,
+   "id": 7984527003,
+   "updated_at": "2026-12-09T14:32:11-05:00",
+   "requisition_id": "255",
+   "title": "Senior Software Engineer, Agentic AI",
+   "company_name": "Pulumi ",
+   "first_published": "2026-09-02T18:22:28-04:00",
+   "language": "en",
+   "application_deadline": null,
+   "content": "&lt;p&gt;&lt;em&gt;We&#39;re building an autonomous infrastructure engineering agent: think Claude Code, but for your cloud. If you&#39;re excited about agentic AI systems that solve impactful problems for engineers, developers, and security experts at innovative startups and iconic enterprises alike, this role is for you.&lt;/em&gt;&lt;/p&gt;\n&lt;p&gt;Neo is Pulumi&#39;s answer to what infrastruc…[trimmed for fixture]",
+   "departments": [
+    {
+     "id": 4029827003,
+     "name": "Engineering",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ],
+   "offices": [
+    {
+     "id": 4020641003,
+     "name": "Remote",
+     "location": "Remote",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ],
+   "ai_disclaimer": null,
+   "include_ai_disclaimer": false,
+   "ai_opt_out_request_url": "http://app3.greenhouse.io/ai_opt_out_request/job_post/7984527003/ai_opt_out"
+  },
+  {
+   "absolute_url": "https://job-boards.greenhouse.io/pulumicorporation/jobs/7677578003",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null,
+     "demographic_data_consent_applies": false
+    }
+   ],
+   "internal_job_id": 5738755003,
+   "location": {
+    "name": "San Francisco, CA"
+   },
+   "metadata": null,
+   "id": 7677578003,
+   "updated_at": "2026-12-09T14:32:10-05:00",
+   "requisition_id": "233",
+   "title": "Solutions Architect",
+   "company_name": "Pulumi ",
+   "first_published": "2026-03-24T13:39:04-04:00",
+   "language": "en",
+   "application_deadline": null,
+   "content": "&lt;p&gt;We’re seeking a Solutions Architect that is excited to help guide customers in adopting Pulumi’s infrastructure-as-code platform, redefining how teams build and operate cloud infrastructure through real programming languages, automation, and developer-first workflows.&lt;/p&gt;\n&lt;p&gt;While Pulumi is headquartered in Seattle, WA., we are dedicated to being a remote first company. This role will be located remotely in…[trimmed for fixture]",
+   "departments": [
+    {
+     "id": 4029828003,
+     "name": "Customer Engineering",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ],
+   "offices": [
+    {
+     "id": 4020641003,
+     "name": "Remote",
+     "location": "Remote",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ],
+   "ai_disclaimer": null,
+   "include_ai_disclaimer": false,
+   "ai_opt_out_request_url": "http://app3.greenhouse.io/ai_opt_out_request/job_post/7677578003/ai_opt_out"
+  }
+ ],
+ "meta": {
+  "total": 4
+ }
+}
