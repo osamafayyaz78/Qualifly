@@ -8,7 +8,7 @@ Every module gets a spec here before any code is written for it. Each spec is se
 |---|---|---|---|
 | [00 Foundation](00-foundation.md) | Repo setup, `packages/core`, `packages/db`, `packages/platform`, CI/CD, app skeletons | 0 | **Approved (amended)**, built |
 | [01 Ingestion](01-ingestion.md) | `packages/sources`: ATS connectors, daily crawl, snapshots, change events, IT filter, retention job | 1 | **Approved**, built (ahead of 02 and 03, D32) |
-| 02 Normalization & evals | `packages/knockouts`, `packages/evals`: LLM classification, question cache, review queue, eval set, CI accuracy gate | 1 | Not started |
+| [02 Normalization & evals](02-normalization.md) | `packages/knockouts`, `packages/evals`: LLM classification, question cache, review queue, eval set, CI accuracy gate | 1 | **Approved** |
 | 03 Answer Profile & rule engine | `packages/rules`: profile schema, encryption use, guest storage, verdict computation | 1 | Not started |
 | 04 Radar | First seen, last changed, closed and repost facts | 2 | Not started |
 | 05 Job board | Public list and job pages, filters, onboarding | 2 | Not started |
