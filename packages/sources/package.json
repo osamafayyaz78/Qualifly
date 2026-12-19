@@ -1,0 +1,24 @@
+{
+  "name": "@qualifly/sources",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "contract-check": "tsx src/contract-check.ts"
+  },
+  "dependencies": {
+    "@qualifly/core": "workspace:*",
+    "@qualifly/db": "workspace:*",
+    "@qualifly/platform": "workspace:*",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "tsx": "4.23.16"
+  }
+}

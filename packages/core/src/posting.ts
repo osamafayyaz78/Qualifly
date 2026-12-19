@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { ATS, ItTrack } from "./enums";
+import { ATS, EmploymentType, ItTrack } from "./enums";
 
 /** An absolute http or https URL. */
 export const HttpUrl = z.url({ protocol: /^https?$/ });
@@ -17,6 +17,9 @@ export const Posting = z.object({
   /** As written by the employer. */
   location: z.string().nullable(),
   remote: z.boolean().nullable(),
+  /** Added by Spec 01 (Q9). */
+  department: z.string().nullable(),
+  employmentType: EmploymentType.nullable(),
   /** http(s) only: these are rendered as links, so javascript: and data: URLs must never pass. */
   applyUrl: HttpUrl,
   jobUrl: HttpUrl,

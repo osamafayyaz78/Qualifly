@@ -16,7 +16,9 @@
       "!**/*.astro",
       "!prototypes",
       "!**/*.md",
-      "!.claude"
+      "!.claude",
+      "!packages/sources/test/fixtures",
+      "!packages/sources/reference"
     ]
   },
   "formatter": {

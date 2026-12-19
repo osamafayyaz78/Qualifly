@@ -13,6 +13,7 @@
     "@qualifly/core": "workspace:*",
     "@qualifly/db": "workspace:*",
     "@qualifly/platform": "workspace:*",
+    "@qualifly/sources": "workspace:*",
     "zod": "4.6.7"
   },
   "devDependencies": {

@@ -28,6 +28,8 @@ export interface JobContext {
   env: JobsEnv;
   /** The job_runs row id for this run. */
   jobRunId: string;
+  /** Adds a Markdown section to the Actions summary under the stats table (e.g. failed boards). */
+  addSummary: (markdown: string) => void;
 }
 
 /** Stats a command returns; stored in job_runs.stats and shown in the Actions summary. */

@@ -55,6 +55,22 @@ export type ItTrack = z.infer<typeof ItTrack>;
 /** Tracks shown by default; the rest are "adjacent" and hidden behind a toggle. */
 export const CORE_IT_TRACKS: ReadonlySet<ItTrack> = new Set<ItTrack>(CORE_TRACKS);
 
+/** Employment type of a posting, normalized from each ATS's wording (Spec 01 §5.1). */
+export const EmploymentType = z.enum(["full_time", "part_time", "contract", "internship", "temporary"]);
+export type EmploymentType = z.infer<typeof EmploymentType>;
+
+/** Answer field of an application form question (Spec 01 §5.1). */
+export const QuestionFieldType = z.enum([
+  "text",
+  "textarea",
+  "single_select",
+  "multi_select",
+  "boolean",
+  "file",
+  "other",
+]);
+export type QuestionFieldType = z.infer<typeof QuestionFieldType>;
+
 export const VerdictResult = z.enum(["pass", "likely_knockout", "unknown"]);
 export type VerdictResult = z.infer<typeof VerdictResult>;
 

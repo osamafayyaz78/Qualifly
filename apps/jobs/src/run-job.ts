@@ -7,6 +7,22 @@ export interface RunResult {
   ok: boolean;
   stats: JobStats;
   error?: string;
+  /** Markdown sections a command added with ctx.addSummary. */
+  sections?: string[];
+}
+
+/**
+ * Thrown by a command that finished its work but must fail the run (Spec 01 §5.7), e.g. a crawl where more than
+ * 20 % of boards failed. runJob marks the run failed and still stores and renders `stats`.
+ */
+export class JobFailure extends Error {
+  readonly stats: JobStats;
+
+  constructor(message: string, stats: JobStats) {
+    super(message);
+    this.name = "JobFailure";
+    this.stats = stats;
+  }
 }
 
 /**
@@ -16,7 +32,7 @@ export interface RunResult {
 export async function runJob(
   kind: string,
   command: Command,
-  base: Omit<JobContext, "jobRunId">,
+  base: Omit<JobContext, "jobRunId" | "addSummary">,
   args: string[] = [],
   opts: { summaryFile?: string | undefined } = {},
 ): Promise<RunResult> {
@@ -26,14 +42,19 @@ export async function runJob(
   await base.db.insert(jobRuns).values({ id: jobRunId, kind, startedAt, status: "running" });
   log.info("job started");
 
+  const sections: string[] = [];
+  const addSummary = (markdown: string) => {
+    sections.push(markdown);
+  };
+
   let result: RunResult;
   try {
-    const stats = await command({ ...base, log, jobRunId }, args);
-    result = { ok: true, stats };
+    const stats = await command({ ...base, log, jobRunId, addSummary }, args);
+    result = { ok: true, stats, sections };
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
     log.error("job failed", { err });
-    result = { ok: false, stats: {}, error: message };
+    result = { ok: false, stats: err instanceof JobFailure ? err.stats : {}, error: message, sections };
   }
 
   const finishedAt = new Date();
@@ -68,6 +89,7 @@ export function renderSummary(kind: string, result: RunResult, ms: number): stri
     "",
     ...(result.error ? [`**Error:** ${result.error}`, ""] : []),
     ...(rows.length ? ["| Stat | Value |", "|---|---|", ...rows, ""] : []),
+    ...(result.sections ?? []).flatMap((s) => [s.trimEnd(), ""]),
     "",
   ].join("\n");
 }
