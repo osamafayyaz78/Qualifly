@@ -128,8 +128,9 @@ export function mergeCalls(existing: Recording | null, calls: RecordedCall[]): R
 
 /**
  * Fill mode (the default for `--live`): a call already in the item's recording, with the same purpose, model and
- * prompt hash and no error, is replayed for free; only new or changed calls (and recorded failures) go to the live
- * client. `counter.live` counts the paid calls.
+ * prompt hash, is replayed for free, a recorded failure as the same failure (so a call that keeps failing is not paid
+ * for on every run; `--full` retries everything). Only new or changed calls go to the live client. `counter.live`
+ * counts the paid calls.
  */
 export function fillClient(
   existing: Recording | null,
@@ -143,8 +144,12 @@ export function fillClient(
   ): Promise<CompleteJsonResult<z.infer<S>>> => {
     const hash = await promptHash(req.system, req.prompt);
     const hit = existing?.calls.find(
-      (c) => c.purpose === req.purpose && c.model === req.model && c.promptHash === hash && c.error === null,
+      (c) => c.purpose === req.purpose && c.model === req.model && c.promptHash === hash,
     );
+    if (hit?.error) {
+      calls.push(hit);
+      throw new AppError("LLM_FAILED", hit.error, 502);
+    }
     if (hit) {
       const value = req.schema.safeParse(hit.response);
       if (value.success) {

@@ -352,6 +352,22 @@ describe("fill mode (D42)", () => {
     expect(liveCalls).toBe(1);
     expect(counter.live).toBe(1);
     expect(calls).toHaveLength(2);
+
+    // A recorded failure replays as the same failure, without a paid call.
+    const failed = {
+      ...existing,
+      calls: [
+        {
+          ...existing.calls[0],
+          promptHash: await promptHash("S", "failed"),
+          response: null,
+          error: "LLM response was not valid JSON",
+        },
+      ],
+    };
+    const failClient = fillClient(failed as Parameters<typeof fillClient>[0], live, [], counter);
+    await expect(failClient.completeJsonWithMeta(req("failed"))).rejects.toThrow(/not valid JSON/);
+    expect(liveCalls).toBe(1);
   });
 
   it("parses --full only with --live", () => {
