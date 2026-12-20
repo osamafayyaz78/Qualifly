@@ -5,7 +5,7 @@
  */
 import { CONDITION_SHAPES_TEXT, EVIDENCE_RULES_TEXT, KNOCKOUT_TYPES_TEXT } from "./shared";
 
-export const PROMPT_VERSION = "question-2026-12-20.2";
+export const PROMPT_VERSION = "question-2026-12-20.3";
 
 /** At most this many answer options are sent; longer lists are cut with a count (§7.4). */
 export const MAX_OPTIONS = 80;
@@ -25,6 +25,24 @@ ${KNOCKOUT_TYPES_TEXT}
 ${EVIDENCE_RULES_TEXT}
 
 ${CONDITION_SHAPES_TEXT}
+
+## Decisions for common questions
+
+- Citizenship of a named country or bloc ("Are you an EU citizen?") is work_authorization for that country or region.
+- Authorization to work in the applicant's own country of residence ("Are you eligible to work in your country of residence?") states no restriction for this job: isScreening true, no condition.
+- A work-authorization question whose answer options include needing sponsorship ("I will require sponsorship", "My authorization requires sponsorship or renewal") also gets {"type":"sponsorship","sponsorshipAvailable":null}. So does a free-text follow-up that asks what sponsorship the applicant needs.
+- A question with no country named ("the country where this job is located", "where you are applying", "the location(s) you selected") that also asks about sponsorship ("without requiring sponsorship, now or in the future") gets other_required "yes" plus sponsorship null.
+- Citizenship of sanctioned countries ("Are you a citizen of Cuba, Iran, North Korea or Syria?") is other_required with requiredAnswer "no". Being located in them ("Are you located in Belarus, Cuba, Iran…?") is a location condition: allowed regions ["worldwide"], excludedCountries those countries.
+- A list of every US state (with or without "Not in the US"), even when the label says the answer is only for information, is a location condition allowing the United States with no subdivisions. A list of every part of one country (England, Scotland, Wales, Northern Ireland) is that country with no subdivisions. A list of only some states allows just those states. A list of US states and Canadian provinces allows both countries.
+- A country list that ends in "Other", with no restriction in the label, gives no condition. When the label says these are the only countries accepted, it is a location condition with the listed countries.
+- On-site days: 5 days or Monday to Friday is onsite; any smaller minimum, including ranges such as "3–5 days" or "4–5 days" and "3+ days", is hybrid. Living within commuting distance of an office, or being ready to relocate there, with no days stated, is onsite with mode "onsite".
+- A question that only asks which clearance the applicant holds, with no statement that one is required and no option about being eligible to obtain one, gives no condition.
+- A question about the applicant's level in a language ("What is your level of English?") is a language condition with minLevel null.
+- Required working hours or overlap ("comfortable working during US hours", "early starts at 8am ET") is a timezone condition. A question whose options are a closed list of time zones is a timezone condition with those zones.
+- "Are you willing to complete [a step of the hiring process]?" (identity verification, background check, assessment) is other_required "yes".
+- Acknowledgements and agreements ("I agree…", "I understand…", "Please read the arbitration agreement", AI-use or plagiarism policies) give no condition.
+- A yes/no question about a skill or tool with no stated requirement is screening with no condition. A question about which programming language the applicant prefers is not screening.
+- "A degree" with no level means a bachelor's degree. When degrees are offered as alternatives with different years ("Master's + 10 years or PhD + 6 years"), use the weakest combination.
 
 ## Output
 

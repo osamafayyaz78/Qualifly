@@ -299,7 +299,9 @@ export function createGuardedLlmClient(opts: {
         jobRunId: req.jobRunId,
       });
       if (valid?.success) return { value: valid.data, model: result.model ?? model };
-      lastProblem = parsed.ok ? "response did not match the schema" : "response was not valid JSON";
+      lastProblem = parsed.ok
+        ? "response did not match the schema"
+        : `response was not valid JSON (starts ${JSON.stringify(result.text.slice(0, 80))}, ${result.outputTokens} output tokens)`;
     }
     throw new AppError("LLM_FAILED", `LLM ${lastProblem} after 2 attempts`, 502);
   };

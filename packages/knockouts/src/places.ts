@@ -59,6 +59,9 @@ const COUNTRY_ALIASES: ReadonlyArray<readonly [string, readonly string[]]> = [
       "the States",
       "United States (US)",
       "Estados Unidos",
+      // Misspellings seen in real forms (live eval, 20 Dec 2026).
+      "Unite States",
+      "Untied States",
     ],
   ],
   ["GB", ["UK", "U.K.", "Great Britain", "Britain", "England", "Scotland", "Wales", "Northern Ireland"]],
@@ -467,7 +470,21 @@ const EUROPE_ZONES = ["Europe/London", "Europe/Paris", "Europe/Athens"];
 const TIMEZONE_ALIASES: ReadonlyArray<readonly [string, readonly string[]]> = [
   [
     "America/New_York",
-    ["ET", "EST", "EDT", "Eastern", "Eastern Time", "US Eastern", "Eastern Standard Time"],
+    [
+      "ET",
+      "EST",
+      "EDT",
+      "Eastern",
+      "Eastern Time",
+      "US Eastern",
+      "Eastern Standard Time",
+      // Wordings seen in real forms (live eval, 20 Dec 2026).
+      "Eastern Time Zone",
+      "Eastern Time Zone (EST)",
+      "Eastern Time (ET)",
+      "US Eastern Time",
+      "US Eastern Time Zone",
+    ],
   ],
   ["America/Chicago", ["CT", "CST", "CDT", "Central", "Central Time", "US Central", "Central Standard Time"]],
   [
@@ -486,7 +503,7 @@ const TIMEZONE_ALIASES: ReadonlyArray<readonly [string, readonly string[]]> = [
     "Etc/UTC",
     ["UTC", "GMT", "Z", "Zulu", "Coordinated Universal Time", "Greenwich Mean Time", "UTC+0", "GMT+0"],
   ],
-  ["Europe/London", ["UK time", "British time", "London time"]],
+  ["Europe/London", ["UK time", "British time", "London time", "UK", "UK hours", "United Kingdom time"]],
   ["Europe/Lisbon", ["WET", "WEST", "Western European Time"]],
   ["Europe/Paris", ["CET", "CEST", "Central European Time", "Central European Summer Time"]],
   ["Europe/Athens", ["EET", "EEST", "Eastern European Time"]],
@@ -526,6 +543,10 @@ const TIMEZONE_GROUPS: ReadonlyArray<readonly [readonly string[], readonly strin
       "continental US",
       "continental US time zones",
       "North American time zones",
+      "US business hours",
+      "US working hours",
+      "US hours",
+      "US time",
     ],
   ],
   [EUROPE_ZONES, ["European time zones", "European timezones", "Europe time zones"]],

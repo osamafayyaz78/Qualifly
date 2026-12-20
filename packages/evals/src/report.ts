@@ -124,12 +124,12 @@ export function renderReport(r: ReportInput): string {
   }
   if (s.questions?.mistakes.length) {
     out.push(
-      "### Question mistakes (first 30)",
+      "### Question mistakes (first 150)",
       "",
       "| Id | Question | Gold | Predicted |",
       "|---|---|---|---|",
     );
-    for (const m of s.questions.mistakes.slice(0, 30))
+    for (const m of s.questions.mistakes.slice(0, 150))
       out.push(
         `| ${m.id} | ${cell(m.text)} | ${m.gold.join(", ") || "—"} | ${
           m.predicted === null ? "failed" : m.predicted.join(", ") || "—"

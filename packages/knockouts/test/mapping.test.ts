@@ -139,6 +139,11 @@ describe("place tables", () => {
     expect(timezoneNames("IST")).toBeNull();
     expect(timezoneNames("UTC+5:30")).toBeNull();
     expect(timezoneNames("Mars/Olympus")).toBeNull();
+    // Wordings from the first live eval (20 Dec 2026).
+    expect(timezoneNames("Eastern Time Zone (EST)")).toEqual(["America/New_York"]);
+    expect(timezoneNames("US Eastern time")).toEqual(["America/New_York"]);
+    expect(timezoneNames("US business hours")).toHaveLength(4);
+    expect(timezoneNames("UK")).toEqual(["Europe/London"]);
   });
 });
 
@@ -151,6 +156,29 @@ const ok = (raw: RawCondition) => {
 };
 
 describe("mapConditions", () => {
+  it("reads a location that lists only exclusions as worldwide minus them (policy P6)", () => {
+    expect(
+      ok({
+        type: "location",
+        allowed: { countries: [], regions: [], subdivisions: [] },
+        excludedCountries: ["Cuba", "Iran", "North Korea", "Syria"],
+      }),
+    ).toMatchObject({ allowedRegions: ["WORLDWIDE"], excludedCountries: ["CU", "IR", "KP", "SY"] });
+    expect(
+      one({
+        type: "location",
+        allowed: { countries: [], regions: [], subdivisions: [] },
+        excludedCountries: [],
+      }).ok,
+    ).toBe(false);
+  });
+
+  it("knows common misspellings of a country", () => {
+    expect(ok({ type: "work_authorization", countries: ["Unite States"], mode: "any" })).toMatchObject({
+      countries: ["US"],
+    });
+  });
+
   it("maps every type to a valid core condition with code-set source, sourceText and confidence", () => {
     const raws: RawCondition[] = [
       { type: "work_authorization", countries: ["United States"], mode: "any" },
