@@ -266,6 +266,13 @@ export async function runEval(opts: RunOptions): Promise<RunResult> {
     titles: gold.titles.rows.length ? titleScores(gold.titles.rows) : null,
     skipConflicts: skipListConflicts(gold.questions.rows),
   };
+  const humanQ = questionPreds.filter((p) => p.gold.reviewedBy === "human");
+  const humanD = descriptionPreds.filter((p) => p.gold.reviewedBy === "human");
+  if (scores.questions || scores.descriptions)
+    scores.humanOnly = {
+      questions: scores.questions && humanQ.length ? scoreQuestions(byId(humanQ)) : null,
+      descriptions: scores.descriptions && humanD.length ? scoreDescriptions(byId(humanD)) : null,
+    };
   // Calibrated on Haiku's first-pass answers only: the threshold decides whether that answer is accepted (§8.2).
   const calibrationItems = questionPreds
     .filter((p) => p.firstPass)

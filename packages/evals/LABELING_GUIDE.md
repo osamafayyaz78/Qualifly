@@ -60,13 +60,13 @@ The eval compares **types** (gate) and these **key fields** (gate): countries/re
 |---|---|
 | "Do you (now or in the future) require sponsorship…?" (Yes/No) | `sponsorship`, `sponsorshipAvailable: null` |
 | "Are you legally authorized to work in the United States?" | `work_authorization` `["US"]`, `any` |
-| "Are you authorized to work in the country where this job is located?" (no country named) | **Open (policy P1, awaiting Osama):** the prompt currently says `other_required`, `requiredAnswer: "yes"`; the draft gold set says informational (`isScreening: true`, `conditions: []`). Whichever Osama picks, the prompt, this guide and the gold set are aligned before the gate counts |
+| "Are you authorized to work in the country where this job is located?" (no country named) | `other_required`, `requiredAnswer: "yes"` (P1). If the same question also asks about sponsorship, add `sponsorship`, `sponsorshipAvailable: null` |
 | Pulumi: "Where do you currently reside? Please select your current U.S. state of residence or 'I currently reside outside the United States.'…" with 50 states + "I am not located in the United States" | `location` `allowedCountries: ["US"]`, no subdivisions (every state is allowed) |
 | A state list that offers only some states ("We can hire in CA, NY, TX") | `location` `allowedCountries: ["US"]`, `allowedSubdivisions: ["US-CA","US-NY","US-TX"]` |
 | "Based in Greater London or within commuting distance" | `location` `allowedCountries: ["GB"]` (Greater London is not an ISO subdivision); note it |
 | "Remote within the EU or UK" | `location` `allowedRegions: ["EU","UK"]` |
 | "Europe" (unspecified) | do not translate into EU/EEA; label the countries only if listed, otherwise `location` with the reviewer's decision and a note "Europe" |
-| Export-control questions ("U.S. citizen, permanent resident, refugee or asylee?") | `work_authorization` `["US"]`, `any`; note "export control" |
+| Export-control "U.S. person" questions ("U.S. citizen, permanent resident, refugee or asylee?", or "Citizenship Status" with those options) | `work_authorization` `["US"]`, `any` **plus** `other_required`, `yes` (P7): a work-visa holder may work in the US but is not a U.S. person |
 | "This position requires eligibility to obtain a U.S. security clearance" | `clearance`, `level: "eligible"`, `country: "US"` |
 | "Are you at least 18?" | `other_required`, `yes` |
 | "Can you perform the essential functions with or without accommodation?" | `other_required`, `yes` |
@@ -78,7 +78,7 @@ The eval compares **types** (gate) and these **key fields** (gate): countries/re
 | GPA / SAT / GRE scores (informational) | `isScreening: false` |
 | "Are you located in Cuba, Iran, North Korea, Syria or Russia?" | `location` with `allowedRegions: ["WORLDWIDE"]` and those countries in `excludedCountries` |
 
-Several conditions in one question are fine (at most 4), e.g. "authorized to work in the US without sponsorship" → `work_authorization` + `sponsorship false`.
+Several conditions in one question are fine (at most 4), e.g. "We cannot sponsor; you must be authorized to work in the US without sponsorship" → `work_authorization` + `sponsorship false`. A question that names a country and only asks "Do you have the right to work in Canada without visa sponsorship?", with no statement of the employer's policy, is `work_authorization` alone (Osama, Disputed tab: q231, q233, q327).
 
 ## 4. Descriptions
 
@@ -110,18 +110,22 @@ About 30 descriptions: ~20 English (including short ones and ones full of code w
 3. Is anything filled in that the text does not state? Remove it.
 4. Set `"reviewed": true`, add a `note` for any judgment call.
 
-## 9. Policies awaiting Osama's review
+## 9. Policies (confirmed by Osama, 20 Dec 2026)
 
-The draft gold set (`data/*.jsonl`, all `reviewed: false`) follows nine policy calls that Osama is confirming in the review sheet ("Spec 02 gold set review", tab "Start here"). Until he has, the eval result is provisional. Once he has, this guide, the prompts and the gold rows are updated together.
-
-| # | Policy (draft) |
+| # | Policy |
 |---|---|
-| P1 | Work authorization "in the country of this job" with no country named: informational in the draft gold set (conflicts with the prompt, see §3) |
-| P2 | Country lists that include "Other": informational |
-| P3 | A US-state list plus "Not in the US": location allowing the US (or only the listed states) |
+| P1 | Work authorization "in the country of this job" with no country named: a requirement, `other_required: "yes"` (plus `sponsorship: null` when sponsorship is also asked). Osama changed this from the draft's "informational" |
+| P2 | Country lists that include "Other": informational, unless the label says the list is complete ("the only countries where we accept applications"): then `location` with the listed countries |
+| P3 | A US-state list plus "Not in the US": location allowing the US (or only the listed states when some are missing) |
 | P4 | 5 days or Mon–Fri in the office = onsite; any smaller minimum = hybrid |
-| P5 | Clearance country only when stated or implied by a one-country term (TS/SCI, polygraph → US; NV2 → AU) |
+| P5 | Clearance country only when stated or implied by a one-country term (TS/SCI, polygraph → US; NV2 → AU); plain "Top Secret" with no country: informational |
 | P6 | Sanctioned-citizenship questions: `other_required: "no"`; "located in" those countries: location worldwide minus them |
-| P7 | Export-control "U.S. person" questions (including "Citizenship Status"): work authorization US |
+| P7 | Export-control "U.S. person" questions (including "Citizenship Status"): work authorization US **plus** `other_required: "yes"`. Osama changed this from the draft's "work authorization US" after 4 of the 5 review agents flagged it |
 | P8 | "A degree" = bachelor; disjunctions = the weakest combination; enrolled/graduating = `other_required` |
 | P9 | Skill yes/no questions with no stated requirement: screening, informational; programming-language preferences: not screening |
+
+## 10. Who reviewed each row (D39)
+
+Osama reviewed every title and language row, 13 questions and 6 descriptions himself (`reviewedBy: "human"`). The other question and description rows were labeled again from scratch by 5 independent agents that saw only this guide, the policies above and the item, never the draft or each other. A row counts as reviewed (`reviewedBy: "consensus"`) only when all 5 agree on everything the eval scores: `isScreening`, the condition types and their key fields for a question, the condition types for a description. Rows where they disagreed, and rows where all 5 disagreed with the first draft, went to Osama on the review sheet's "Disputed" tab; a split row he has not decided stays `reviewed: false`.
+
+The agents are the same family of model as the classifier, so they can share its blind spots. The eval therefore also reports accuracy on the human-reviewed rows alone.

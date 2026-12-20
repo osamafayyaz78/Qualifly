@@ -4,7 +4,7 @@
  */
 import { CONDITION_SHAPES_TEXT, EVIDENCE_RULES_TEXT, KNOCKOUT_TYPES_TEXT } from "./shared";
 
-export const PROMPT_VERSION = "description-2026-12-20.1";
+export const PROMPT_VERSION = "description-2026-12-20.4";
 
 export const DESCRIPTION_SYSTEM_PROMPT = `You structure job descriptions for Qualifly, a site that tells job seekers which requirement is likely to reject them before they apply. You never decide whether a person passes. You only find the hard requirements a description states and turn each into structured conditions; code makes every decision from them.
 

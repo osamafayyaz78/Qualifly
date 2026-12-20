@@ -266,7 +266,7 @@ Spec 02 never changes Spec 01's columns (`text`, `field_type`, `options`, `text_
 
 ### 7.1 Language (Q21)
 
-`detectLanguage(text)` is code only: it counts common English function words ("the", "and", "you", "with", "to", "of", "for", "our", "we", "is", "are", "will", "in") among the first 400 words of the description. At least 12% English function words means `en`; fewer than 40 words means `en` (too short to judge, and forms on these boards are English); otherwise `other`. The threshold is checked against `language.jsonl` (≥ 95% correct) **(R3 default)**.
+`detectLanguage(text)` is code only: it counts common English function words ("the", "and", "you", "with", "to", "of", "for", "our", "we", "is", "are", "will", "in") among the first 100 words of the description: a posting that opens in English is English, even when the rest is in another language (D40; was 400 words). At least 12% English function words means `en`; fewer than 40 words means `en` (too short to judge, and forms on these boards are English); otherwise `other`. The threshold is checked against `language.jsonl` (≥ 95% correct) **(R3 default)**.
 
 - `other`: `postings.language = 'other'`, `normalization_status = 'skipped'`. No LLM call. Spec 05 shows "Not analysed: posting not in English".
 - A form question is classified only if at least one English posting links to it.
@@ -299,7 +299,7 @@ A match is stored as `status = 'classified'`, `method = 'skip_rule'`, `condition
 
 1. If an override exists for `(text_hash, source)`: apply it (`method = 'override'`, `confidence = 1`, `status = 'classified'`) and stop.
 2. If the skip list matches: as 7.3.
-3. Haiku 5.5 (`model: "small"`, temperature 0, `cacheSystem: true`, `maxOutputTokens: 600`, purpose `classify_question`) with the question prompt (7.11). Input: label, required flag, field type and options (at most 80 options; longer lists are cut with a note "…and N more", and the count is passed).
+3. Haiku 5.5 (`model: "small"`, `cacheSystem: true`, `maxOutputTokens: 1,200` (was 600, which cut off replies listing 50 states), purpose `classify_question`) with the question prompt (7.11). Input: label, required flag, field type and options (at most 80 options; longer lists are cut with a note "…and N more", and the count is passed).
 4. Map and check the result (7.6). A mapping or consistency failure is treated like a failed call.
 5. If `confidence ≥ llm.confidence_threshold` (0.7 until calibrated, Q17): store as `classified`, `method = 'llm_small'`.
 6. Otherwise Sonnet 5.5 (`model: "large"`, purpose `classify_question_large`), same prompt. If its confidence is ≥ the threshold: `classified`, `method = 'llm_large'`. If not: `needs_review` with the Sonnet result stored (shown as unknown until a human decides).
@@ -310,7 +310,7 @@ A match is stored as `status = 'classified'`, `method = 'skip_rule'`, `condition
 ### 7.5 Extracting requirements from a description (Q3, Q4)
 
 1. **Pre-filter** (`prefilter.ts`, code): split `description_text` into lines, then lines into sentences. Keep a sentence if it matches any requirement pattern: years/yrs of experience, degree/bachelor/master/PhD/diploma, authorized/authorization/eligible to work/right to work/citizen/permanent resident/green card/visa/sponsor, located/based in/reside/residency/must live, remote within/only, time zone/timezone/hours/overlap/EST/PST/CET/GMT/UTC, on-site/onsite/in office/hybrid/relocate/relocation/commute, clearance/TS/SCI/secret/export control/ITAR, fluent/fluency/proficient/native/language names, certified/certification/license, salary/compensation/pay range/$/€/£ with numbers, notice period/start date/available to start, and (added after the gold-set labeling showed the first list missed about 21% of real requirement sentences) office, in person, a line starting with "Location:", the word remote, degree abbreviations (BSc, BEng, MSc, BA, BS, MS), graduating, start immediately, shift, "following countries/locations". Keep at most 60 sentences and 6,000 characters (first ones win). If nothing matches, the posting has no description requirements and no LLM call is made.
-2. Haiku 5.5 (`classify` purpose `extract_description`, temperature 0, `cacheSystem: true`, `maxOutputTokens: 1,500`) with the description prompt and the kept sentences, numbered.
+2. Haiku 5.5 (`classify` purpose `extract_description`, `cacheSystem: true`, `maxOutputTokens: 1,500`) with the description prompt and the kept sentences, numbered.
 3. For each returned requirement, code checks:
    - the `quote`, whitespace-collapsed, is a substring of the kept text (otherwise dropped and counted as `quoteRejected`; the model must not invent text); the row is stored under the whole kept sentence containing it (6.3, D35), and the prompt asks for whole sentences;
    - every place string the model wrote in a condition (countries, regions, subdivisions, excluded countries, clearance country) appears in that sentence as whole words, case-insensitive (otherwise dropped and counted as `quoteRejected`, D35);
@@ -391,7 +391,7 @@ Both system prompts are longer than 512 tokens (so caching applies) and contain:
 | `gold-titles.jsonl` | 300 | Random stored titles, each labeled IT or not IT, with the expected track if IT |
 | `language.jsonl` | ~30 | Descriptions labeled `en` or `other` |
 
-Claude drafts every label from production data following `LABELING_GUIDE.md`, in a review sheet; Osama reviews and corrects every row. Only rows with `reviewed: true` count toward the gate. Until all rows are reviewed, the eval reports scores but marks the result **provisional** and does not block.
+Claude drafts every label from production data following `LABELING_GUIDE.md`, in a review sheet. Osama reviews every title and language row; question and description rows he does not review himself count as reviewed when 5 independent labeling agents agree unanimously, and splits go to him (D39, `reviewedBy` on each row). Only rows with `reviewed: true` count toward the gate. Until all rows are reviewed, the eval reports scores but marks the result **provisional** and does not block.
 
 ### 8.2 Scoring (Q16, Q17)
 
@@ -472,7 +472,7 @@ Claude drafts every label from production data following `LABELING_GUIDE.md`, in
 | Q6 | Code decides: skip list, place-name mapping to ISO codes, consistency checks |
 | Q7 | Answer options are evidence; only conditions are stored; unstated parts stay unknown; Spec 03 decides verdicts |
 | Q8 | Description requirements are question rows with their exact sentence, de-duplicated |
-| Q9 | Claude drafts gold labels against a written guide; Osama reviews every row |
+| Q9 | Claude drafts gold labels against a written guide; Osama reviews every row (amended by D39: unanimous 5-agent consensus for question and description rows he does not review) |
 | Q10 | Live eval only on prompt or classifier changes; recorded responses elsewhere |
 | Q11 | Human decisions in `overrides.json`, applied by code, changed through PRs |
 | Q12 | Re-classification only by explicit command after the live eval passes |
@@ -496,7 +496,7 @@ Choices made while building, for review. None changes a decision in §13.
 
 1. **Extra column `postings.normalization_attempts`** (integer, default 0) in the `normalization` migration. §7.5 step 6 ("after 3 failed runs the posting is `failed`") needs a per-posting counter that survives between runs, and §6.1 had none. It is reset to 0 on a successful extraction and by `--reclassify`.
 2. **Migration** `20261219141648_normalization` is drizzle-generated (the `condition` → `conditions` prompt answered "create", so `condition` is dropped, not renamed; no code ever wrote it) with the two settings rows appended by hand (`ON CONFLICT DO NOTHING`).
-3. **`temperature`** is a new optional field of `CompleteJsonRequest` and the transport (§7.4 and §7.5 ask for temperature 0; the Spec 00 client had no such field). `completeJsonWithMeta` is a required method of `LlmClient`; `costUsd(price, input, output)` keeps working next to the new `costUsd(price, tokens)`.
+3. ~~**`temperature`** is a new optional field of `CompleteJsonRequest` and the transport.~~ Removed on 20 Dec 2026: the 5.5 models reject the parameter (`400 temperature: Extra inputs are not permitted`), which failed every call of the first live eval. Requests use the provider's default sampling. `completeJsonWithMeta` is a required method of `LlmClient`; `costUsd(price, input, output)` keeps working next to the new `costUsd(price, tokens)`.
 4. **Prices** are the §3 table as written. Note: Sonnet's cache hit there ($0.10) is 0.05× of input, not the 0.1× ratio §5.2 mentions for Opus; Opus is priced at 1.25× / 0.1× ($5 / $0.40).
 5. **Pre-filter patterns** were extended after the gold-set labeling found ~21 % of real requirement sentences missed (coordinator, 19 Dec 2026): `office`, `in person`, `remote`, `shift`, a line starting `Location:`, degree abbreviations (BSc, BEng, MSc, BA, BS, MS), `graduat…`, `start immediately` / `immediate start`, `following countries|locations`. Degree abbreviations are matched **case-sensitively** so "200 ms" or "bs" are not kept; §7.5 is being updated by the coordinator.
 6. **Skip list safety veto:** a free-text label that also contains a screening word (authorized, sponsor, visa, citizen, reside, located, relocate, salary, years, degree, notice, time zone, country, "city and state", on-site, hybrid, fluent, certified, licence…) is never skipped, so "If located in the US, in what city and state do you reside?" still reaches the classifier. Follow-up patterns are anchored at the start of the label ("If yes/other …, please …", "Please specify").
@@ -552,3 +552,5 @@ Choices made while building, for review. None changes a decision in §13.
 | 19 Dec 2026 | §7.5 pre-filter patterns extended after the gold-set draft measured a 21% miss rate with the first list |
 | 20 Dec 2026 | Built. Implementation notes in §14 |
 | 20 Dec 2026 | Review fixes: description rows keyed by the whole sentence (D35), provider-wide stops and $8 cap (D36), precedence by specificity (D37); notes 28–38 in §14 |
+| 20 Dec 2026 | Gold set settled: Osama's review, 5-agent consensus (D39), policies P1–P9 with P1 and P7 changed, language judged on the first 100 words, an equipment pattern in the pre-filter (D40). Prompts bumped to `question-2026-12-20.2` and `description-2026-12-20.2` |
+| 20 Dec 2026 | First live evals. Round 1 failed every call (the 5.5 models reject `temperature`, now removed); round 2 scored 84.5% type accuracy; round 3 (`question-2026-12-20.4`, `description-2026-12-20.4`: confirmed policies in the prompt, 1,200 output tokens for questions, mapping fixes) passed the gate: type accuracy 94.7%, key fields 97.0%, every gated type ≥ 86.8%, Osama-reviewed rows 76.5% (reported). About $0.39 a run |

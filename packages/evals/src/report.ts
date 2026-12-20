@@ -85,6 +85,15 @@ export function renderReport(r: ReportInput): string {
     out.push(`| IT title recall | ${pct(s.titles.recall)} | reported |`);
     out.push(`| IT track accuracy | ${pct(s.titles.trackAccuracy)} | reported |`);
   }
+  const h = s.humanOnly;
+  if (h?.questions)
+    out.push(
+      `| Type accuracy, Osama-reviewed rows only (${h.questions.n}) | ${pct(h.questions.accuracy)} | reported (D39) |`,
+    );
+  if (h?.descriptions)
+    out.push(
+      `| Description recall, Osama-reviewed rows only (${h.descriptions.postings}) | ${pct(h.descriptions.recall)} | reported (D39) |`,
+    );
   out.push(`| Gold items with a condition matching the skip list | ${s.skipConflicts.length} | 0 |`, "");
 
   if (s.questions) {
@@ -108,14 +117,19 @@ export function renderReport(r: ReportInput): string {
       "",
     );
   }
+  if (s.questions?.failures.length) {
+    out.push("### Why items failed", "", "| Count | Error |", "|---|---|");
+    for (const f of s.questions.failures.slice(0, 10)) out.push(`| ${f.count} | ${cell(f.error)} |`);
+    out.push("");
+  }
   if (s.questions?.mistakes.length) {
     out.push(
-      "### Question mistakes (first 30)",
+      "### Question mistakes (first 150)",
       "",
       "| Id | Question | Gold | Predicted |",
       "|---|---|---|---|",
     );
-    for (const m of s.questions.mistakes.slice(0, 30))
+    for (const m of s.questions.mistakes.slice(0, 150))
       out.push(
         `| ${m.id} | ${cell(m.text)} | ${m.gold.join(", ") || "—"} | ${
           m.predicted === null ? "failed" : m.predicted.join(", ") || "—"

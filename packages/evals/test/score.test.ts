@@ -270,6 +270,7 @@ describe("evaluateGate", () => {
       },
       keyFields: { compared: 100, matched: 86, accuracy: 0.86 },
       statuses: { classified: 100, needs_review: 0, pending: 0 },
+      failures: [],
       mistakes: [],
     },
     descriptions: null,

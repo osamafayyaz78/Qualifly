@@ -18,8 +18,6 @@ export interface CompleteJsonRequest<S extends z.ZodType> {
   jobRunId?: string;
   /** Send `system` as one text block with cache_control { type: "ephemeral" } (5-minute cache, Spec 02 §5.2). */
   cacheSystem?: boolean;
-  /** Sampling temperature; the provider default when omitted (Spec 02 uses 0). */
-  temperature?: number;
 }
 
 /** A validated value and the model id that actually answered (Spec 02 §5.2). */
@@ -148,7 +146,6 @@ export interface TransportRequest {
   maxOutputTokens: number;
   /** Send `system` as a cached text block. */
   cacheSystem?: boolean;
-  temperature?: number;
 }
 
 export interface TransportResponse {
@@ -178,7 +175,6 @@ export function anthropicRequestBody(req: TransportRequest): Anthropic.MessageCr
       ? [{ type: "text", text: req.system, cache_control: { type: "ephemeral" } }]
       : req.system,
     messages: [{ role: "user", content: req.prompt }],
-    ...(req.temperature !== undefined ? { temperature: req.temperature } : {}),
   };
 }
 
@@ -262,7 +258,6 @@ export function createGuardedLlmClient(opts: {
           prompt: req.prompt,
           maxOutputTokens: req.maxOutputTokens,
           ...(req.cacheSystem ? { cacheSystem: true } : {}),
-          ...(req.temperature !== undefined ? { temperature: req.temperature } : {}),
         });
       } catch (err) {
         await opts.usage.record({
@@ -304,7 +299,9 @@ export function createGuardedLlmClient(opts: {
         jobRunId: req.jobRunId,
       });
       if (valid?.success) return { value: valid.data, model: result.model ?? model };
-      lastProblem = parsed.ok ? "response did not match the schema" : "response was not valid JSON";
+      lastProblem = parsed.ok
+        ? "response did not match the schema"
+        : `response was not valid JSON (starts ${JSON.stringify(result.text.slice(0, 80))}, ${result.outputTokens} output tokens)`;
     }
     throw new AppError("LLM_FAILED", `LLM ${lastProblem} after 2 attempts`, 502);
   };
@@ -379,7 +376,6 @@ export function createFakeTransport(
     system: string;
     prompt: string;
     cacheSystem: boolean;
-    temperature: number | undefined;
     maxOutputTokens: number;
   }> = [];
   const transport: LlmTransport = {
@@ -389,7 +385,6 @@ export function createFakeTransport(
         system: req.system,
         prompt: req.prompt,
         cacheSystem: req.cacheSystem === true,
-        temperature: req.temperature,
         maxOutputTokens: req.maxOutputTokens,
       });
       const next = responses.shift();

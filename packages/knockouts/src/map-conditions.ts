@@ -140,6 +140,9 @@ function mapOne(
       // A subdivision implies its country.
       for (const s of subdivisions) countries.push(subdivisionCountry(s));
       const excluded = raw.excludedCountries.map((t) => requireCountry(t, "excluded country"));
+      // "Are you located in Cuba, Iran, …?" states only exclusions: anywhere else is allowed (policy P6).
+      if (countries.length + regions.length + subdivisions.length === 0 && excluded.length > 0)
+        regions.push("WORLDWIDE");
       if (countries.length + regions.length + subdivisions.length === 0)
         fail("location condition lists no known country, region or subdivision");
       return {

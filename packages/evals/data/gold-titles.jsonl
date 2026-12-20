@@ -1,300 +1,300 @@
-{"id":"t001","title":"Software Engineer, Privacy Engineering","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t002","title":"Software Engineer, Data Engineering (X)","isIt":true,"track":"data_engineering","reviewed":false,"note":"stored posting. 'Software Engineer, Data Engineering': the data-engineering specialty is the track a human picks; filter falls to software_general."}
-{"id":"t003","title":"Software Engineer, New Grad","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t004","title":"Senior Project Manager - Ostro Implementation","isIt":true,"track":"tpm_delivery","reviewed":false,"note":"stored posting. HARD: Project manager for an (unknown) implementation; read as delivery PM, could be non-technical."}
-{"id":"t005","title":"Senior Staff Data Center Systems Engineer, R&D","isIt":false,"track":null,"reviewed":false,"note":"stored posting. HARD: Data-center systems engineering (power/cooling/hardware), not software."}
-{"id":"t006","title":"Manufacturing Test Engineer, Connected Warfare","isIt":false,"track":null,"reviewed":false,"note":"stored posting. Manufacturing test engineering = hardware."}
-{"id":"t007","title":"Campus Infrastructure Project Manager","isIt":false,"track":null,"reviewed":false,"note":"stored posting. Campus infrastructure = facilities/construction."}
-{"id":"t008","title":"Senior Product Manager","isIt":true,"track":"product_management","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t009","title":"Senior Product Manager, Customer Care Platform & Data","isIt":true,"track":"product_management","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t010","title":"Mobile iOS Engineer","isIt":true,"track":"mobile","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t011","title":"Software Engineer (Components)","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t012","title":"Senior Product Manager, Consumer Payments","isIt":true,"track":"product_management","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t013","title":"Senior Director of Engineering - Inference Serving","isIt":true,"track":"eng_leadership","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t014","title":"Staff Backend Engineer, Performance Enablement","isIt":true,"track":"backend","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t015","title":"Enterprise Sales Engineer - LATAM","isIt":true,"track":"solutions_engineering","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t016","title":"Staff Product Manager, Payments","isIt":true,"track":"product_management","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t017","title":"Staff Product Manager – Firefox Enterprise","isIt":true,"track":"product_management","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t018","title":"Software Engineer, HITL - Top Secret Clearance","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t019","title":"Associate Product Manager - Vault CRM Suite","isIt":true,"track":"product_management","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t020","title":"Staff Backend Engineer, Agent Infrastructure","isIt":true,"track":"backend","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t021","title":"Principal Data Scientist - Safety","isIt":true,"track":"ml_ai","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t022","title":"Specialist Solutions Architect, Billing","isIt":true,"track":"solutions_engineering","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t023","title":"Forward Deployed Engineer, Onboarding","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t024","title":"Software Developer, Data Engineering","isIt":true,"track":"data_engineering","reviewed":false,"note":"stored posting. Software Developer specialised in data engineering."}
-{"id":"t025","title":"CyberSecurity, Platform Security Engineer","isIt":true,"track":"security","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t026","title":"Staff Software Engineer, Backend Platform","isIt":true,"track":"backend","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t027","title":"Webflow Developer","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t028","title":"Delivery Solutions Architect","isIt":true,"track":"solutions_engineering","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t029","title":"Senior Machine Learning Engineer","isIt":true,"track":"ml_ai","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t030","title":"Tracking Software Engineer, Space","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t031","title":"Senior Solutions Engineer","isIt":true,"track":"solutions_engineering","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t032","title":"Robotic Software Engineer","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t033","title":"Software Engineer, Collective Communication","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t034","title":"Senior Software Engineer -Guardrails","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t035","title":"Staff Software Engineer, Social Systems - Unpublished R&D Product","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t036","title":"Staff Network Software Engineer","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t037","title":"Staff Software Engineer, Native Mobile","isIt":true,"track":"mobile","reviewed":false,"note":"stored posting. Native mobile specialty."}
-{"id":"t038","title":"Full Stack Software Engineer (Build Reliability)","isIt":true,"track":"fullstack","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t039","title":"Electrical Design Engineer, Gateways & Customer Hardware (Starlink)","isIt":false,"track":null,"reviewed":false,"note":"stored posting. Electrical design engineer (hardware); filter matched 'design engineer'."}
-{"id":"t040","title":"Data Engineer, AI & Analytics","isIt":true,"track":"data_engineering","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t041","title":"Security Engineer (Blue Team)","isIt":true,"track":"security","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t042","title":"Mission Software Engineer","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t043","title":"Senior Security Engineer","isIt":true,"track":"security","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t044","title":"Staff Software Engineer, Cloud Platform","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t045","title":"Product Manager","isIt":true,"track":"product_management","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t046","title":"Research Engineer, Reinforcement Learning Systems","isIt":true,"track":"ml_ai","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t047","title":"Systems Engineer, Space Imaging","isIt":false,"track":null,"reviewed":false,"note":"stored posting. HARD: Aerospace systems engineering (space imaging), not software; filter matched 'systems engineer'."}
-{"id":"t048","title":"Senior Software Engineer - Compute","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t049","title":"Sr. Specialist Solutions Architect (AI/ML)","isIt":true,"track":"solutions_engineering","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t050","title":"Product Manager, Core Maps","isIt":true,"track":"product_management","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t051","title":"Full Stack Developer Intern","isIt":true,"track":"fullstack","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t052","title":"Applied AI Engineer, Mid-Market Enterprise","isIt":true,"track":"ml_ai","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t053","title":"Product Manager, Claude Science","isIt":true,"track":"product_management","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t054","title":"Analytics Engineer","isIt":true,"track":"data_engineering","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t055","title":"AI Support Engineer - Dublin","isIt":true,"track":"technical_support","reviewed":false,"note":"stored posting. HARD: AI Support Engineer is a support role; filter matched 'AI ... engineer'."}
-{"id":"t056","title":"Staff Software Engineer, Product","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t057","title":"Senior Product Quality Engineer","isIt":false,"track":null,"reviewed":false,"note":"stored posting. HARD: Product quality engineering usually hardware/manufacturing; literal reading."}
-{"id":"t058","title":"E-Commerce Project Manager","isIt":true,"track":"tpm_delivery","reviewed":false,"note":"stored posting. HARD: E-commerce (web) project manager; could be business-side."}
-{"id":"t059","title":"Software Engineer in Test","isIt":true,"track":"qa_test","reviewed":false,"note":"stored posting. Software Engineer in Test = SDET."}
-{"id":"t060","title":"Senior Staff Machine Learning Engineer, ML Understanding","isIt":true,"track":"ml_ai","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t061","title":"Kannada Linguistic Evaluator & Functional Tester","isIt":false,"track":null,"reviewed":false,"note":"stored posting. HARD: Linguistic evaluation / localization testing, not software QA."}
-{"id":"t062","title":"Research Scientist","isIt":true,"track":"ml_ai","reviewed":false,"note":"stored posting. HARD: 'Research Scientist' with no field; ML read from the tech-company context of the board, literal-ish."}
-{"id":"t063","title":"Data Center - Manufacturing Engineering Manager","isIt":false,"track":null,"reviewed":false,"note":"stored posting. Manufacturing engineering manager."}
-{"id":"t064","title":"Senior/Staff Software Engineer - Commerce Platform","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t065","title":"Principal Java Engineer - Distributed Systems, Serverless - Elasticsearch","isIt":true,"track":"backend","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t066","title":"Sr. Network Engineer, AI Infrastructure (Starshield)","isIt":true,"track":"devops_sre","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t067","title":"Founding Engineer, Verticals","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t068","title":"Network Engineer","isIt":true,"track":"devops_sre","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t069","title":"Product Test Engineer, Secure Communications","isIt":false,"track":null,"reviewed":false,"note":"stored posting. HARD: Product test engineering for secure-comms hardware."}
-{"id":"t070","title":"Forward Deployed Engineer - Tokyo","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t071","title":"Mechanical Design Engineer","isIt":false,"track":null,"reviewed":false,"note":"stored posting. Mechanical design engineer."}
-{"id":"t072","title":"Staff Software Engineer","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t073","title":"Software Engineer, Infrastructure","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t074","title":"GTM Data Solutions Architect","isIt":true,"track":"solutions_engineering","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t075","title":"Senior Systems Engineer, Mission Autonomy, Active Clearance","isIt":false,"track":null,"reviewed":false,"note":"stored posting. HARD: Defense systems engineering (mission autonomy), not a software track; ambiguous."}
-{"id":"t076","title":"Workday System Developer","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t077","title":"KSA National Graduate Designer (UX/UI)","isIt":true,"track":"product_design","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t078","title":"Product Security Engineer","isIt":true,"track":"security","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t079","title":"Certification Operations and Policy Program Manager","isIt":false,"track":null,"reviewed":false,"note":"stored posting. Certification operations/policy program manager (non-technical)."}
-{"id":"t080","title":"Data Annotation Project Manager","isIt":false,"track":null,"reviewed":false,"note":"stored posting. HARD: Data annotation project manager = operations, not technical delivery."}
-{"id":"t081","title":"Senior Solutions Architect (Public Sector)","isIt":true,"track":"solutions_engineering","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t082","title":"Sr. Fluid Systems Engineer, Solar Cell Factory","isIt":false,"track":null,"reviewed":false,"note":"stored posting. Fluid systems engineering in a solar factory."}
-{"id":"t083","title":"Senior Implementation Engineer","isIt":true,"track":"solutions_engineering","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t084","title":"Senior Sales Engineer - Public Sector","isIt":true,"track":"solutions_engineering","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t085","title":"Security Engineer","isIt":true,"track":"security","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t086","title":"IT Infrastructure Engineer, Virtualization & Storage","isIt":true,"track":"devops_sre","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t087","title":"Senior Customer Engineer, Digital Native Enterprise","isIt":true,"track":"solutions_engineering","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t088","title":"Regional Manager, Sales Engineering - Public Sector","isIt":true,"track":"solutions_engineering","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t089","title":"Technical Support Engineer","isIt":true,"track":"technical_support","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t090","title":"Video Game Developer","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t091","title":"Data Scientist, Intern (PhD)","isIt":true,"track":"ml_ai","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t092","title":"Sr. Data Scientist, Business Analytics","isIt":true,"track":"ml_ai","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t093","title":"Reliability Engineer","isIt":true,"track":"devops_sre","reviewed":false,"note":"stored posting. HARD: 'Reliability Engineer' alone could be hardware reliability; read as SRE."}
-{"id":"t094","title":"Senior Product Manager (Credit Cards) - Canada","isIt":true,"track":"product_management","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t095","title":"Senior AI Software Engineer, Risk - Insurance Claims Management","isIt":true,"track":"ml_ai","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t096","title":"Senior Solution Architect","isIt":true,"track":"solutions_engineering","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t097","title":"Frontier Agent Engineering Manager, Enterprise","isIt":true,"track":"eng_leadership","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t098","title":"Senior Software Engineer, Control Planes","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t099","title":"Physical Design Engineer (Silicon Engineering)","isIt":false,"track":null,"reviewed":false,"note":"stored posting. Silicon physical design (chip)."}
-{"id":"t100","title":"Senior Software Engineer, AI Gateway","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t101","title":"Senior Information Security Analyst","isIt":true,"track":"security","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t102","title":"Staff Software Engineer , Observability","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t103","title":"Product Director - Crossix Audiences","isIt":true,"track":"product_management","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t104","title":"Staff Software Engineer, Windows/Enterprise","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t105","title":"Surge Team Lead, Air Defense Systems Engineering","isIt":false,"track":null,"reviewed":false,"note":"stored posting. Air defense systems engineering lead."}
-{"id":"t106","title":"Senior Solutions Architect - Retail / CPG x3 new roles","isIt":true,"track":"solutions_engineering","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t107","title":"Staff AI Engineer","isIt":true,"track":"ml_ai","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t108","title":"Staff Software Engineer, Infrastructure","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t109","title":"Product Manager - AI","isIt":true,"track":"product_management","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t110","title":"Software Engineer, Data Model","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t111","title":"Senior Guidance, Navigation & Control (GNC) Engineer, Air Dominance & Strike","isIt":false,"track":null,"reviewed":false,"note":"stored posting. Guidance, navigation & control = aerospace controls."}
-{"id":"t112","title":"System Integration and Test Engineer, Space Systems","isIt":false,"track":null,"reviewed":false,"note":"stored posting. Space systems integration & test (hardware)."}
-{"id":"t113","title":"Principal Software Engineer - Python","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t114","title":"Sr Lead, Developer Education & Engagement","isIt":true,"track":"devrel","reviewed":false,"note":"stored posting. Developer education & engagement = developer relations; filter matched 'developer'."}
-{"id":"t115","title":"Senior Pre-Sales Engineer (NYC)","isIt":true,"track":"solutions_engineering","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t116","title":"Staff Software Engineer, Banking","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t117","title":"Solutions Architect","isIt":true,"track":"solutions_engineering","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t118","title":"Field CTO, Southern Europe","isIt":true,"track":"solutions_engineering","reviewed":false,"note":"stored posting. HARD: Field CTO is a customer-facing technical executive (pre-sales), not engineering leadership."}
-{"id":"t119","title":"Senior Site Reliability Engineer (Data Platform)","isIt":true,"track":"devops_sre","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t120","title":"Forward Deployed Engineer - (East coast based)","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t121","title":"Engineering Manager, Connectivity - London","isIt":true,"track":"eng_leadership","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t122","title":"AI Architect (Technical Lead)","isIt":true,"track":"ml_ai","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t123","title":"Data Analyst / Data Engineer","isIt":true,"track":"data_engineering","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t124","title":"Senior Software Engineer - Autonomous Systems","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t125","title":"Solutions Architect - Digital Native Business (Healthtech)","isIt":true,"track":"solutions_engineering","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t126","title":"Sr. Site Reliability Engineer, AI Infrastructure (Starshield)","isIt":true,"track":"devops_sre","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t127","title":"AI/ML & Prompt Engineer LLM, RAG & Voice Agent","isIt":true,"track":"ml_ai","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t128","title":"Principal Software Engineer, International Integrations","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t129","title":"Software Engineer 3, Kubernetes Platform","isIt":true,"track":"devops_sre","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t130","title":"Senior Software Engineer, Satellite Command and Control","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t131","title":"Technical Support Engineer II - Federal","isIt":true,"track":"technical_support","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t132","title":"Senior Fullstack Engineer (Python + TypeScript)","isIt":true,"track":"fullstack","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t133","title":"Solution Engineer, Spain","isIt":true,"track":"solutions_engineering","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t134","title":"Senior Software Engineer I","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t135","title":"Sr. Frontend Software Engineer - Console Experience","isIt":true,"track":"frontend","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t136","title":"Senior Full Stack Developer","isIt":true,"track":"fullstack","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t137","title":"Sr. Manager, Solutions Architect - SMB","isIt":true,"track":"solutions_engineering","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t138","title":"Software Security Engineer, Access Control and Secrets (Starlink)","isIt":true,"track":"security","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t139","title":"Sr. Engineer, GTM Systems","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t140","title":"Staff Software Engineer, Gustie Assist","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t141","title":"Curriculum Developer","isIt":false,"track":null,"reviewed":false,"note":"stored posting. Curriculum developer = education content."}
-{"id":"t142","title":"Engineering Manager - IAM","isIt":true,"track":"eng_leadership","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t143","title":"Sr. Power Electronics Engineer, AI Satellites (Starmind)","isIt":false,"track":null,"reviewed":false,"note":"stored posting. Power electronics engineering (hardware)."}
-{"id":"t144","title":"Software Engineer, Real-Time Sync Infrastructure","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t145","title":"Research Engineer, Text Data","isIt":true,"track":"ml_ai","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t146","title":"Senior Open Architecture Systems Engineer, Mission Systems","isIt":false,"track":null,"reviewed":false,"note":"stored posting. HARD: Defense mission-systems engineering."}
-{"id":"t147","title":"Group Product Manager, Lucie Platform","isIt":true,"track":"product_management","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t148","title":"Jr. Business Data Analyst","isIt":true,"track":"analytics","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t149","title":"Senior Machine Learning Engineer, Relevance","isIt":true,"track":"ml_ai","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t150","title":"Software Engineer - Secure Container Images","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t151","title":"Systems Network Engineer","isIt":true,"track":"devops_sre","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t152","title":"Senior Designer (Temporary)","isIt":true,"track":"product_design","reviewed":false,"note":"stored posting. HARD: 'Senior Designer' with no qualifier; filter treats a bare designer as product design."}
-{"id":"t153","title":"Senior Director, Product and Brand Communications","isIt":false,"track":null,"reviewed":false,"note":"stored posting. Product and brand communications = marketing."}
-{"id":"t154","title":"Manager, Developer Relations - Open Source","isIt":true,"track":"devrel","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t155","title":"Backend Engineer (Platform)","isIt":true,"track":"backend","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t156","title":"2027 Early Career Software Engineer","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t157","title":"Staff Software Engineer, Backend - NYC","isIt":true,"track":"backend","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t158","title":"Senior GTM Systems Manager","isIt":true,"track":"it_ops","reviewed":false,"note":"stored posting. GTM systems manager = business systems/IT ops."}
-{"id":"t159","title":"Senior Software Engineer, Consumer Engineering","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t160","title":"Solutions Engineer, DACH","isIt":true,"track":"solutions_engineering","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t161","title":"Manager, Customer Engineering - Central","isIt":true,"track":"solutions_engineering","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t162","title":"Staff / Principal Software Engineer, Platform","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t163","title":"AI Research Engineer","isIt":true,"track":"ml_ai","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t164","title":"Support System Engineering Lead, Thunder","isIt":false,"track":null,"reviewed":false,"note":"stored posting. HARD: 'Support System Engineering' in a defense program; not software."}
-{"id":"t165","title":"Electrical Test and Reliability Engineer, Satellites (Starlink)","isIt":false,"track":null,"reviewed":false,"note":"stored posting. Electrical test and reliability engineering (hardware)."}
-{"id":"t166","title":"Sales Engineer Enterprise - DACH","isIt":true,"track":"solutions_engineering","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t167","title":"Software Engineer, Mobile SDK","isIt":true,"track":"mobile","reviewed":false,"note":"stored posting. Mobile SDK specialty."}
-{"id":"t168","title":"Open-Source Machine Learning Engineer - US Remote","isIt":true,"track":"ml_ai","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t169","title":"Senior Site Reliability Engineer","isIt":true,"track":"devops_sre","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t170","title":"Staff Data Engineer, Market Data","isIt":true,"track":"data_engineering","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t171","title":"Principal AI Architect, Sales - Life Sciences","isIt":true,"track":"solutions_engineering","reviewed":false,"note":"stored posting. HARD: AI architect in Sales = pre-sales architect."}
-{"id":"t172","title":"Software Engineer, Robot Interfaces","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t173","title":"UX/UI Designer Sr","isIt":true,"track":"product_design","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t174","title":"Senior Data Scientist, Post-Sales Analytics","isIt":true,"track":"ml_ai","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t175","title":"Senior Systems Engineer, Advanced Effects, Active Clearance","isIt":false,"track":null,"reviewed":false,"note":"stored posting. Defense systems engineering (advanced effects)."}
-{"id":"t176","title":"Software Engineer, Cloud Infrastructure","isIt":true,"track":"devops_sre","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t177","title":"Quality Assurance Engineer","isIt":true,"track":"qa_test","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t178","title":"Staff Software Engineer, Applied AI","isIt":true,"track":"ml_ai","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t179","title":"Staff Software Engineer, AI and Data Risk","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t180","title":"Sr Product Manager - Quantitative Growth","isIt":true,"track":"product_management","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t181","title":"Manufacturing Test Engineer (Secure Communications)","isIt":false,"track":null,"reviewed":false,"note":"stored posting. Manufacturing test engineering."}
-{"id":"t182","title":"Sr. Solutions Architect, CustomerLake","isIt":true,"track":"solutions_engineering","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t183","title":"Director, Product Management (Platform, Security & Enterprise Readiness)","isIt":true,"track":"product_management","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t184","title":"Senior Product Manager - Veeva Labs","isIt":true,"track":"product_management","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t185","title":"Senior Software Engineer, Backend (Product Engineering)","isIt":true,"track":"backend","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t186","title":"iOS Engineer II, Government Products","isIt":true,"track":"mobile","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t187","title":"Sr. Solutions Architect","isIt":true,"track":"solutions_engineering","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t188","title":"Forward Deployed Product Manager, AI Agent","isIt":true,"track":"product_management","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t189","title":"Engineering Manager, Marketing Technology","isIt":true,"track":"eng_leadership","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t190","title":"Forward Deployed Engineer (UK)","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t191","title":"Research Engineer, Content Understanding","isIt":true,"track":"ml_ai","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t192","title":"Presales Engineer","isIt":true,"track":"solutions_engineering","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t193","title":"Software Engineer, Platform Security (All Levels)","isIt":true,"track":"security","reviewed":false,"note":"stored posting. Platform Security specialty."}
-{"id":"t194","title":"Machine Learning Intern","isIt":true,"track":"ml_ai","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t195","title":"Database Reliability Engineer - Core Team","isIt":true,"track":"devops_sre","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t196","title":"Senior Developer Success Engineer","isIt":true,"track":"solutions_engineering","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t197","title":"Integration Reliability Engineer, Technical Operations","isIt":true,"track":"devops_sre","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t198","title":"Machine Learning Engineer, EPD Ads","isIt":true,"track":"ml_ai","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t199","title":"Software Engineer, Mobile Core (Android)","isIt":true,"track":"mobile","reviewed":false,"note":"stored posting. Android specialty."}
-{"id":"t200","title":"Lead Product Manager, API Platform","isIt":true,"track":"product_management","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t201","title":"Member of Technical Staff (Applied AI Engineer, Agent Capabilities)","isIt":true,"track":"ml_ai","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t202","title":"Thermal Design Engineer","isIt":false,"track":null,"reviewed":false,"note":"stored posting. Thermal design engineering (hardware)."}
-{"id":"t203","title":"Software Engineer, Frontier Data Products","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t204","title":"Staff Software Engineer, Canvas Logic & Execution","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t205","title":"Principal Product Designer, Design Systems Lead","isIt":true,"track":"product_design","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t206","title":"Braze Solution Architect","isIt":true,"track":"solutions_engineering","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t207","title":"Senior Systems Engineer II - Platform Engineering","isIt":true,"track":"devops_sre","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t208","title":"Senior Machine Learning Tracking Engineer","isIt":true,"track":"ml_ai","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t209","title":"Senior Security Engineer, Threat Intelligence (Cyber - Threat Hunting)","isIt":true,"track":"security","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t210","title":"Software Engineer, Communication Safety","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t211","title":"Senior Software Engineer - Dynamic Tables","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t212","title":"Engineering Manager, Terminal","isIt":true,"track":"eng_leadership","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t213","title":"Sr. Program Manager, AI and Support Experience Operations","isIt":false,"track":null,"reviewed":false,"note":"stored posting. HARD: Support-experience operations program manager (non-technical)."}
-{"id":"t214","title":"Senior Software Engineer, Foundational Storage","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t215","title":"Forward Deployed Engineer","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t216","title":"Staff+ Software Engineer, Databases","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t217","title":"Staff Software Engineer, Mobile QA","isIt":true,"track":"qa_test","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t218","title":"Sr. Embedded Security Engineer (Starlink)","isIt":true,"track":"security","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t219","title":"Android Engineer, Plugin Developer Platform","isIt":true,"track":"mobile","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t220","title":"Senior Cloud Security Engineer","isIt":true,"track":"security","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t221","title":"Manager, Software Engineering (Capacity Modeling)","isIt":true,"track":"eng_leadership","reviewed":false,"note":"stored posting. Manager of software engineering."}
-{"id":"t222","title":"Senior Manager-Data Engineer","isIt":true,"track":"data_engineering","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t223","title":"Staff+ Software Engineer, Platform Acceleration","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t224","title":"OpenStack Engineering Manager","isIt":true,"track":"eng_leadership","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t225","title":"Engineering Manager, Agentic Platform","isIt":true,"track":"eng_leadership","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t226","title":"Senior Product Manager - Medical Grants Management","isIt":true,"track":"product_management","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t227","title":"Shopify Developer","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t228","title":"People Technology Analyst | United Kingdom | Remote","isIt":true,"track":"it_ops","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t229","title":"Staff Software Engineer, Batch Processing Platform","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t230","title":"Azure Data Engineer - freelance","isIt":true,"track":"data_engineering","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t231","title":"Manager, Commercial Sales Engineering","isIt":true,"track":"solutions_engineering","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t232","title":"Sr. Product Manager, Lakeflow","isIt":true,"track":"product_management","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t233","title":"Construction Project Manager (Starship Launch Pad)","isIt":false,"track":null,"reviewed":false,"note":"stored posting. Construction project manager."}
-{"id":"t234","title":"Sr. Forward Deployed Engineer (FDE) - Financial Services","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t235","title":"Security Analyst, Third-Party Ecosystem Risk Management","isIt":true,"track":"security","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t236","title":"Crux - Video and Audio QA - German (Germany)","isIt":false,"track":null,"reviewed":false,"note":"stored posting. HARD: Video/audio QA for a language market = media/linguistic QA, not software QA."}
-{"id":"t237","title":"Product Strategy Lead - AI Developer Platform","isIt":true,"track":"product_management","reviewed":false,"note":"stored posting. HARD: Product strategy lead for a platform = product management."}
-{"id":"t238","title":"Senior Software Engineer, Backend (Continuous Delivery)","isIt":true,"track":"backend","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t239","title":"Senior Software Engineer (TypeScript, Node) - SSC","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t240","title":"Staff Engineer, Atlas Agent Engine","isIt":true,"track":"software_general","reviewed":false,"note":"stored posting. Filter track agrees with a human reading."}
-{"id":"t241","title":"Senior Strategic Finance Specialist","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t242","title":"Contract Operations Strategist","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t243","title":"Global CX Workforce Manager","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t244","title":"Ecosystem Growth Executive - Workday","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t245","title":"Strategist, Agent Development (Flemish speaking)","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. HARD: AI agent 'strategist' (language-specific ops role)."}
-{"id":"t246","title":"3PL Territory Lead - West","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t247","title":"Partner Development Representative | Accounting","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t248","title":"Media Buyer, Paid Social","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t249","title":"Sales Specialist - Poland (They/She/He)","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t250","title":"Product Trainer","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t251","title":"Executive Business Partner, Chief Creator Officer","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t252","title":"Propulsion Engineer, Chamber and Nozzle Manufacturing (Raptor)","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t253","title":"GET HIRED IN ONE DAY - Account Manager SMB - Poland","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t254","title":"Sr. Manager, Procure to Pay","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t255","title":"Career Revolution: Hi-Tech","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t256","title":"Medical Director Scientific Affairs","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t257","title":"Business Development Representative, East","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t258","title":"Support Specialist, Safety","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t259","title":"Senior Customer Activation Manager | Partnerships","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t260","title":"Fire Sprinkler / Fire Alarm Designer (008-01360)","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t261","title":"Associate Account Executive (Top Talent Sales Program - Lunar) BENELUX","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t262","title":"Air Vehicle Systems Verification Lead","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t263","title":"Select Major Account Executive (EST)","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t264","title":"VP Production, Connected Warfare","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t265","title":"Legal Counsel, EU Employment Law (Platform Workers)","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t266","title":"Customer Success Manager, LATAM","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t267","title":"Full-Cycle Recruiter","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t268","title":"Financial Analyst – Revenue & Metrics (Ireland Based)","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t269","title":"Manager, Go-to-Market Enablement Business Partners","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t270","title":"Hardware Reliability Specialist (Starlink Aviation)","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t271","title":"Sr. Technical Recruiter (Starlink)","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t272","title":"Velocity, Sales Director - USA & Europe","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t273","title":"Regional Vice President - Canvas - BizGov","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t274","title":"SOC Analyst","isIt":true,"track":"security","reviewed":false,"note":"rejected by the filter. SOC analyst = security operations; filter misses it (recall)."}
-{"id":"t275","title":"Manager, Analytics, UK","isIt":true,"track":"analytics","reviewed":false,"note":"rejected by the filter. Analytics manager = analytics track; filter misses it."}
-{"id":"t276","title":"Red Team - Cyber","isIt":true,"track":"security","reviewed":false,"note":"rejected by the filter. Red team (cyber) = offensive security; filter misses it."}
-{"id":"t277","title":"Project Sceptrum - Multilingual AI Coding Evaluation Specialist - Dutch","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. HARD: AI coding evaluation contractor (data labeling), not a software role."}
-{"id":"t278","title":"Pessoa Supervisora de Mídia - Performance/E-commerce","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t279","title":"Production Scheduler","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t280","title":"FinOps Engineer III","isIt":true,"track":"devops_sre","reviewed":false,"note":"rejected by the filter. HARD: FinOps engineer = cloud cost engineering, closest to DevOps/platform."}
-{"id":"t281","title":"Account Associate, Japan","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t282","title":"Financial Services Transfer Pricing Strategist","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t283","title":"Director of Brand","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t284","title":"Senior Automation & Process Specialist","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t285","title":"Strategy & Performance Specialist","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t286","title":"Research Manager - Foundation & World Models","isIt":true,"track":"ml_ai","reviewed":false,"note":"rejected by the filter. HARD: Research manager for foundation/world models (ML research)."}
-{"id":"t287","title":"Social Media and E-Commerce Manager","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t288","title":"Deployment Lead, FDE- NYC","isIt":true,"track":"software_general","reviewed":false,"note":"rejected by the filter. HARD: Lead of forward-deployed engineers."}
-{"id":"t289","title":"Senior CX Operations Lead","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t290","title":"Technical Customer Success Manager","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Technical Customer Success Manager is customer success (filter comment excludes it)."}
-{"id":"t291","title":"Senior Business Value Engineer | Germany | Remote","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. HARD: Business value engineer = value consulting for sales."}
-{"id":"t292","title":"Director, PR","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t293","title":"Sales Executive SMB Italy - Milano","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t294","title":"Staff FPGA Engineer, EW","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. FPGA engineering = hardware."}
-{"id":"t295","title":"Strategic Account Executive - Mandarin Speaking","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t296","title":"Content Marketing Manager Indonesia","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t297","title":"Territory Account Executive, Retail - Tallahassee","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t298","title":"Manager, Credit Risk","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t299","title":"GNC Engineer - Embedded Controls, AI Satellites (Starmind)","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
-{"id":"t300","title":"Senior Project Engineer - Advanced Effects","isIt":false,"track":null,"reviewed":false,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t001","title":"Software Engineer, Privacy Engineering","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t002","title":"Software Engineer, Data Engineering (X)","isIt":true,"track":"data_engineering","reviewed":true,"note":"stored posting. 'Software Engineer, Data Engineering': the data-engineering specialty is the track a human picks; filter falls to software_general."}
+{"id":"t003","title":"Software Engineer, New Grad","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t004","title":"Senior Project Manager - Ostro Implementation","isIt":true,"track":"tpm_delivery","reviewed":true,"note":"stored posting. HARD: Project manager for an (unknown) implementation; read as delivery PM, could be non-technical."}
+{"id":"t005","title":"Senior Staff Data Center Systems Engineer, R&D","isIt":false,"track":null,"reviewed":true,"note":"stored posting. HARD: Data-center systems engineering (power/cooling/hardware), not software."}
+{"id":"t006","title":"Manufacturing Test Engineer, Connected Warfare","isIt":false,"track":null,"reviewed":true,"note":"stored posting. Manufacturing test engineering = hardware."}
+{"id":"t007","title":"Campus Infrastructure Project Manager","isIt":false,"track":null,"reviewed":true,"note":"stored posting. Campus infrastructure = facilities/construction."}
+{"id":"t008","title":"Senior Product Manager","isIt":true,"track":"product_management","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t009","title":"Senior Product Manager, Customer Care Platform & Data","isIt":true,"track":"product_management","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t010","title":"Mobile iOS Engineer","isIt":true,"track":"mobile","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t011","title":"Software Engineer (Components)","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t012","title":"Senior Product Manager, Consumer Payments","isIt":true,"track":"product_management","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t013","title":"Senior Director of Engineering - Inference Serving","isIt":true,"track":"eng_leadership","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t014","title":"Staff Backend Engineer, Performance Enablement","isIt":true,"track":"backend","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t015","title":"Enterprise Sales Engineer - LATAM","isIt":true,"track":"solutions_engineering","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t016","title":"Staff Product Manager, Payments","isIt":true,"track":"product_management","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t017","title":"Staff Product Manager – Firefox Enterprise","isIt":true,"track":"product_management","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t018","title":"Software Engineer, HITL - Top Secret Clearance","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t019","title":"Associate Product Manager - Vault CRM Suite","isIt":true,"track":"product_management","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t020","title":"Staff Backend Engineer, Agent Infrastructure","isIt":true,"track":"backend","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t021","title":"Principal Data Scientist - Safety","isIt":true,"track":"ml_ai","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t022","title":"Specialist Solutions Architect, Billing","isIt":true,"track":"solutions_engineering","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t023","title":"Forward Deployed Engineer, Onboarding","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t024","title":"Software Developer, Data Engineering","isIt":true,"track":"data_engineering","reviewed":true,"note":"stored posting. Software Developer specialised in data engineering."}
+{"id":"t025","title":"CyberSecurity, Platform Security Engineer","isIt":true,"track":"security","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t026","title":"Staff Software Engineer, Backend Platform","isIt":true,"track":"backend","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t027","title":"Webflow Developer","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t028","title":"Delivery Solutions Architect","isIt":true,"track":"solutions_engineering","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t029","title":"Senior Machine Learning Engineer","isIt":true,"track":"ml_ai","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t030","title":"Tracking Software Engineer, Space","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t031","title":"Senior Solutions Engineer","isIt":true,"track":"solutions_engineering","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t032","title":"Robotic Software Engineer","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t033","title":"Software Engineer, Collective Communication","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t034","title":"Senior Software Engineer -Guardrails","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t035","title":"Staff Software Engineer, Social Systems - Unpublished R&D Product","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t036","title":"Staff Network Software Engineer","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t037","title":"Staff Software Engineer, Native Mobile","isIt":true,"track":"mobile","reviewed":true,"note":"stored posting. Native mobile specialty."}
+{"id":"t038","title":"Full Stack Software Engineer (Build Reliability)","isIt":true,"track":"fullstack","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t039","title":"Electrical Design Engineer, Gateways & Customer Hardware (Starlink)","isIt":false,"track":null,"reviewed":true,"note":"stored posting. Electrical design engineer (hardware); filter matched 'design engineer'."}
+{"id":"t040","title":"Data Engineer, AI & Analytics","isIt":true,"track":"data_engineering","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t041","title":"Security Engineer (Blue Team)","isIt":true,"track":"security","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t042","title":"Mission Software Engineer","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t043","title":"Senior Security Engineer","isIt":true,"track":"security","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t044","title":"Staff Software Engineer, Cloud Platform","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t045","title":"Product Manager","isIt":true,"track":"product_management","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t046","title":"Research Engineer, Reinforcement Learning Systems","isIt":true,"track":"ml_ai","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t047","title":"Systems Engineer, Space Imaging","isIt":false,"track":null,"reviewed":true,"note":"stored posting. HARD: Aerospace systems engineering (space imaging), not software; filter matched 'systems engineer'."}
+{"id":"t048","title":"Senior Software Engineer - Compute","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t049","title":"Sr. Specialist Solutions Architect (AI/ML)","isIt":true,"track":"solutions_engineering","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t050","title":"Product Manager, Core Maps","isIt":true,"track":"product_management","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t051","title":"Full Stack Developer Intern","isIt":true,"track":"fullstack","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t052","title":"Applied AI Engineer, Mid-Market Enterprise","isIt":true,"track":"ml_ai","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t053","title":"Product Manager, Claude Science","isIt":true,"track":"product_management","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t054","title":"Analytics Engineer","isIt":true,"track":"data_engineering","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t055","title":"AI Support Engineer - Dublin","isIt":true,"track":"technical_support","reviewed":true,"note":"stored posting. HARD: AI Support Engineer is a support role; filter matched 'AI ... engineer'."}
+{"id":"t056","title":"Staff Software Engineer, Product","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t057","title":"Senior Product Quality Engineer","isIt":false,"track":null,"reviewed":true,"note":"stored posting. HARD: Product quality engineering usually hardware/manufacturing; literal reading."}
+{"id":"t058","title":"E-Commerce Project Manager","isIt":true,"track":"tpm_delivery","reviewed":true,"note":"stored posting. HARD: E-commerce (web) project manager; could be business-side."}
+{"id":"t059","title":"Software Engineer in Test","isIt":true,"track":"qa_test","reviewed":true,"note":"stored posting. Software Engineer in Test = SDET."}
+{"id":"t060","title":"Senior Staff Machine Learning Engineer, ML Understanding","isIt":true,"track":"ml_ai","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t061","title":"Kannada Linguistic Evaluator & Functional Tester","isIt":false,"track":null,"reviewed":true,"note":"stored posting. HARD: Linguistic evaluation / localization testing, not software QA."}
+{"id":"t062","title":"Research Scientist","isIt":true,"track":"ml_ai","reviewed":true,"note":"stored posting. HARD: 'Research Scientist' with no field; ML read from the tech-company context of the board, literal-ish."}
+{"id":"t063","title":"Data Center - Manufacturing Engineering Manager","isIt":false,"track":null,"reviewed":true,"note":"stored posting. Manufacturing engineering manager."}
+{"id":"t064","title":"Senior/Staff Software Engineer - Commerce Platform","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t065","title":"Principal Java Engineer - Distributed Systems, Serverless - Elasticsearch","isIt":true,"track":"backend","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t066","title":"Sr. Network Engineer, AI Infrastructure (Starshield)","isIt":true,"track":"devops_sre","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t067","title":"Founding Engineer, Verticals","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t068","title":"Network Engineer","isIt":true,"track":"devops_sre","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t069","title":"Product Test Engineer, Secure Communications","isIt":false,"track":null,"reviewed":true,"note":"stored posting. HARD: Product test engineering for secure-comms hardware."}
+{"id":"t070","title":"Forward Deployed Engineer - Tokyo","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t071","title":"Mechanical Design Engineer","isIt":false,"track":null,"reviewed":true,"note":"stored posting. Mechanical design engineer."}
+{"id":"t072","title":"Staff Software Engineer","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t073","title":"Software Engineer, Infrastructure","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t074","title":"GTM Data Solutions Architect","isIt":true,"track":"solutions_engineering","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t075","title":"Senior Systems Engineer, Mission Autonomy, Active Clearance","isIt":false,"track":null,"reviewed":true,"note":"stored posting. HARD: Defense systems engineering (mission autonomy), not a software track; ambiguous."}
+{"id":"t076","title":"Workday System Developer","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t077","title":"KSA National Graduate Designer (UX/UI)","isIt":true,"track":"product_design","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t078","title":"Product Security Engineer","isIt":true,"track":"security","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t079","title":"Certification Operations and Policy Program Manager","isIt":false,"track":null,"reviewed":true,"note":"stored posting. Certification operations/policy program manager (non-technical)."}
+{"id":"t080","title":"Data Annotation Project Manager","isIt":false,"track":null,"reviewed":true,"note":"stored posting. HARD: Data annotation project manager = operations, not technical delivery."}
+{"id":"t081","title":"Senior Solutions Architect (Public Sector)","isIt":true,"track":"solutions_engineering","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t082","title":"Sr. Fluid Systems Engineer, Solar Cell Factory","isIt":false,"track":null,"reviewed":true,"note":"stored posting. Fluid systems engineering in a solar factory."}
+{"id":"t083","title":"Senior Implementation Engineer","isIt":true,"track":"solutions_engineering","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t084","title":"Senior Sales Engineer - Public Sector","isIt":true,"track":"solutions_engineering","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t085","title":"Security Engineer","isIt":true,"track":"security","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t086","title":"IT Infrastructure Engineer, Virtualization & Storage","isIt":true,"track":"devops_sre","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t087","title":"Senior Customer Engineer, Digital Native Enterprise","isIt":true,"track":"solutions_engineering","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t088","title":"Regional Manager, Sales Engineering - Public Sector","isIt":true,"track":"solutions_engineering","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t089","title":"Technical Support Engineer","isIt":true,"track":"technical_support","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t090","title":"Video Game Developer","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t091","title":"Data Scientist, Intern (PhD)","isIt":true,"track":"ml_ai","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t092","title":"Sr. Data Scientist, Business Analytics","isIt":true,"track":"ml_ai","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t093","title":"Reliability Engineer","isIt":true,"track":"devops_sre","reviewed":true,"note":"stored posting. HARD: 'Reliability Engineer' alone could be hardware reliability; read as SRE."}
+{"id":"t094","title":"Senior Product Manager (Credit Cards) - Canada","isIt":true,"track":"product_management","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t095","title":"Senior AI Software Engineer, Risk - Insurance Claims Management","isIt":true,"track":"ml_ai","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t096","title":"Senior Solution Architect","isIt":true,"track":"solutions_engineering","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t097","title":"Frontier Agent Engineering Manager, Enterprise","isIt":true,"track":"eng_leadership","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t098","title":"Senior Software Engineer, Control Planes","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t099","title":"Physical Design Engineer (Silicon Engineering)","isIt":false,"track":null,"reviewed":true,"note":"stored posting. Silicon physical design (chip)."}
+{"id":"t100","title":"Senior Software Engineer, AI Gateway","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t101","title":"Senior Information Security Analyst","isIt":true,"track":"security","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t102","title":"Staff Software Engineer , Observability","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t103","title":"Product Director - Crossix Audiences","isIt":true,"track":"product_management","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t104","title":"Staff Software Engineer, Windows/Enterprise","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t105","title":"Surge Team Lead, Air Defense Systems Engineering","isIt":false,"track":null,"reviewed":true,"note":"stored posting. Air defense systems engineering lead."}
+{"id":"t106","title":"Senior Solutions Architect - Retail / CPG x3 new roles","isIt":true,"track":"solutions_engineering","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t107","title":"Staff AI Engineer","isIt":true,"track":"ml_ai","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t108","title":"Staff Software Engineer, Infrastructure","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t109","title":"Product Manager - AI","isIt":true,"track":"product_management","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t110","title":"Software Engineer, Data Model","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t111","title":"Senior Guidance, Navigation & Control (GNC) Engineer, Air Dominance & Strike","isIt":false,"track":null,"reviewed":true,"note":"stored posting. Guidance, navigation & control = aerospace controls."}
+{"id":"t112","title":"System Integration and Test Engineer, Space Systems","isIt":false,"track":null,"reviewed":true,"note":"stored posting. Space systems integration & test (hardware)."}
+{"id":"t113","title":"Principal Software Engineer - Python","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t114","title":"Sr Lead, Developer Education & Engagement","isIt":true,"track":"devrel","reviewed":true,"note":"stored posting. Developer education & engagement = developer relations; filter matched 'developer'."}
+{"id":"t115","title":"Senior Pre-Sales Engineer (NYC)","isIt":true,"track":"solutions_engineering","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t116","title":"Staff Software Engineer, Banking","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t117","title":"Solutions Architect","isIt":true,"track":"solutions_engineering","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t118","title":"Field CTO, Southern Europe","isIt":true,"track":"solutions_engineering","reviewed":true,"note":"stored posting. HARD: Field CTO is a customer-facing technical executive (pre-sales), not engineering leadership."}
+{"id":"t119","title":"Senior Site Reliability Engineer (Data Platform)","isIt":true,"track":"devops_sre","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t120","title":"Forward Deployed Engineer - (East coast based)","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t121","title":"Engineering Manager, Connectivity - London","isIt":true,"track":"eng_leadership","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t122","title":"AI Architect (Technical Lead)","isIt":true,"track":"ml_ai","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t123","title":"Data Analyst / Data Engineer","isIt":true,"track":"data_engineering","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t124","title":"Senior Software Engineer - Autonomous Systems","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t125","title":"Solutions Architect - Digital Native Business (Healthtech)","isIt":true,"track":"solutions_engineering","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t126","title":"Sr. Site Reliability Engineer, AI Infrastructure (Starshield)","isIt":true,"track":"devops_sre","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t127","title":"AI/ML & Prompt Engineer LLM, RAG & Voice Agent","isIt":true,"track":"ml_ai","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t128","title":"Principal Software Engineer, International Integrations","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t129","title":"Software Engineer 3, Kubernetes Platform","isIt":true,"track":"devops_sre","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t130","title":"Senior Software Engineer, Satellite Command and Control","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t131","title":"Technical Support Engineer II - Federal","isIt":true,"track":"technical_support","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t132","title":"Senior Fullstack Engineer (Python + TypeScript)","isIt":true,"track":"fullstack","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t133","title":"Solution Engineer, Spain","isIt":true,"track":"solutions_engineering","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t134","title":"Senior Software Engineer I","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t135","title":"Sr. Frontend Software Engineer - Console Experience","isIt":true,"track":"frontend","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t136","title":"Senior Full Stack Developer","isIt":true,"track":"fullstack","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t137","title":"Sr. Manager, Solutions Architect - SMB","isIt":true,"track":"solutions_engineering","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t138","title":"Software Security Engineer, Access Control and Secrets (Starlink)","isIt":true,"track":"security","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t139","title":"Sr. Engineer, GTM Systems","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t140","title":"Staff Software Engineer, Gustie Assist","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t141","title":"Curriculum Developer","isIt":false,"track":null,"reviewed":true,"note":"stored posting. Curriculum developer = education content."}
+{"id":"t142","title":"Engineering Manager - IAM","isIt":true,"track":"eng_leadership","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t143","title":"Sr. Power Electronics Engineer, AI Satellites (Starmind)","isIt":false,"track":null,"reviewed":true,"note":"stored posting. Power electronics engineering (hardware)."}
+{"id":"t144","title":"Software Engineer, Real-Time Sync Infrastructure","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t145","title":"Research Engineer, Text Data","isIt":true,"track":"ml_ai","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t146","title":"Senior Open Architecture Systems Engineer, Mission Systems","isIt":false,"track":null,"reviewed":true,"note":"stored posting. HARD: Defense mission-systems engineering."}
+{"id":"t147","title":"Group Product Manager, Lucie Platform","isIt":true,"track":"product_management","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t148","title":"Jr. Business Data Analyst","isIt":true,"track":"analytics","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t149","title":"Senior Machine Learning Engineer, Relevance","isIt":true,"track":"ml_ai","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t150","title":"Software Engineer - Secure Container Images","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t151","title":"Systems Network Engineer","isIt":true,"track":"devops_sre","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t152","title":"Senior Designer (Temporary)","isIt":true,"track":"product_design","reviewed":true,"note":"stored posting. HARD: 'Senior Designer' with no qualifier; filter treats a bare designer as product design."}
+{"id":"t153","title":"Senior Director, Product and Brand Communications","isIt":false,"track":null,"reviewed":true,"note":"stored posting. Product and brand communications = marketing."}
+{"id":"t154","title":"Manager, Developer Relations - Open Source","isIt":true,"track":"devrel","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t155","title":"Backend Engineer (Platform)","isIt":true,"track":"backend","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t156","title":"2027 Early Career Software Engineer","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t157","title":"Staff Software Engineer, Backend - NYC","isIt":true,"track":"backend","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t158","title":"Senior GTM Systems Manager","isIt":true,"track":"it_ops","reviewed":true,"note":"stored posting. GTM systems manager = business systems/IT ops."}
+{"id":"t159","title":"Senior Software Engineer, Consumer Engineering","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t160","title":"Solutions Engineer, DACH","isIt":true,"track":"solutions_engineering","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t161","title":"Manager, Customer Engineering - Central","isIt":true,"track":"solutions_engineering","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t162","title":"Staff / Principal Software Engineer, Platform","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t163","title":"AI Research Engineer","isIt":true,"track":"ml_ai","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t164","title":"Support System Engineering Lead, Thunder","isIt":false,"track":null,"reviewed":true,"note":"stored posting. HARD: 'Support System Engineering' in a defense program; not software."}
+{"id":"t165","title":"Electrical Test and Reliability Engineer, Satellites (Starlink)","isIt":false,"track":null,"reviewed":true,"note":"stored posting. Electrical test and reliability engineering (hardware)."}
+{"id":"t166","title":"Sales Engineer Enterprise - DACH","isIt":true,"track":"solutions_engineering","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t167","title":"Software Engineer, Mobile SDK","isIt":true,"track":"mobile","reviewed":true,"note":"stored posting. Mobile SDK specialty."}
+{"id":"t168","title":"Open-Source Machine Learning Engineer - US Remote","isIt":true,"track":"ml_ai","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t169","title":"Senior Site Reliability Engineer","isIt":true,"track":"devops_sre","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t170","title":"Staff Data Engineer, Market Data","isIt":true,"track":"data_engineering","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t171","title":"Principal AI Architect, Sales - Life Sciences","isIt":true,"track":"solutions_engineering","reviewed":true,"note":"stored posting. HARD: AI architect in Sales = pre-sales architect."}
+{"id":"t172","title":"Software Engineer, Robot Interfaces","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t173","title":"UX/UI Designer Sr","isIt":true,"track":"product_design","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t174","title":"Senior Data Scientist, Post-Sales Analytics","isIt":true,"track":"ml_ai","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t175","title":"Senior Systems Engineer, Advanced Effects, Active Clearance","isIt":false,"track":null,"reviewed":true,"note":"stored posting. Defense systems engineering (advanced effects)."}
+{"id":"t176","title":"Software Engineer, Cloud Infrastructure","isIt":true,"track":"devops_sre","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t177","title":"Quality Assurance Engineer","isIt":true,"track":"qa_test","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t178","title":"Staff Software Engineer, Applied AI","isIt":true,"track":"ml_ai","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t179","title":"Staff Software Engineer, AI and Data Risk","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t180","title":"Sr Product Manager - Quantitative Growth","isIt":true,"track":"product_management","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t181","title":"Manufacturing Test Engineer (Secure Communications)","isIt":false,"track":null,"reviewed":true,"note":"stored posting. Manufacturing test engineering."}
+{"id":"t182","title":"Sr. Solutions Architect, CustomerLake","isIt":true,"track":"solutions_engineering","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t183","title":"Director, Product Management (Platform, Security & Enterprise Readiness)","isIt":true,"track":"product_management","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t184","title":"Senior Product Manager - Veeva Labs","isIt":true,"track":"product_management","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t185","title":"Senior Software Engineer, Backend (Product Engineering)","isIt":true,"track":"backend","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t186","title":"iOS Engineer II, Government Products","isIt":true,"track":"mobile","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t187","title":"Sr. Solutions Architect","isIt":true,"track":"solutions_engineering","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t188","title":"Forward Deployed Product Manager, AI Agent","isIt":true,"track":"product_management","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t189","title":"Engineering Manager, Marketing Technology","isIt":true,"track":"eng_leadership","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t190","title":"Forward Deployed Engineer (UK)","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t191","title":"Research Engineer, Content Understanding","isIt":true,"track":"ml_ai","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t192","title":"Presales Engineer","isIt":true,"track":"solutions_engineering","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t193","title":"Software Engineer, Platform Security (All Levels)","isIt":true,"track":"security","reviewed":true,"note":"stored posting. Platform Security specialty."}
+{"id":"t194","title":"Machine Learning Intern","isIt":true,"track":"ml_ai","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t195","title":"Database Reliability Engineer - Core Team","isIt":true,"track":"devops_sre","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t196","title":"Senior Developer Success Engineer","isIt":true,"track":"solutions_engineering","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t197","title":"Integration Reliability Engineer, Technical Operations","isIt":true,"track":"devops_sre","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t198","title":"Machine Learning Engineer, EPD Ads","isIt":true,"track":"ml_ai","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t199","title":"Software Engineer, Mobile Core (Android)","isIt":true,"track":"mobile","reviewed":true,"note":"stored posting. Android specialty."}
+{"id":"t200","title":"Lead Product Manager, API Platform","isIt":true,"track":"product_management","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t201","title":"Member of Technical Staff (Applied AI Engineer, Agent Capabilities)","isIt":true,"track":"ml_ai","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t202","title":"Thermal Design Engineer","isIt":false,"track":null,"reviewed":true,"note":"stored posting. Thermal design engineering (hardware)."}
+{"id":"t203","title":"Software Engineer, Frontier Data Products","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t204","title":"Staff Software Engineer, Canvas Logic & Execution","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t205","title":"Principal Product Designer, Design Systems Lead","isIt":true,"track":"product_design","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t206","title":"Braze Solution Architect","isIt":true,"track":"solutions_engineering","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t207","title":"Senior Systems Engineer II - Platform Engineering","isIt":true,"track":"devops_sre","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t208","title":"Senior Machine Learning Tracking Engineer","isIt":true,"track":"ml_ai","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t209","title":"Senior Security Engineer, Threat Intelligence (Cyber - Threat Hunting)","isIt":true,"track":"security","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t210","title":"Software Engineer, Communication Safety","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t211","title":"Senior Software Engineer - Dynamic Tables","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t212","title":"Engineering Manager, Terminal","isIt":true,"track":"eng_leadership","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t213","title":"Sr. Program Manager, AI and Support Experience Operations","isIt":false,"track":null,"reviewed":true,"note":"stored posting. HARD: Support-experience operations program manager (non-technical)."}
+{"id":"t214","title":"Senior Software Engineer, Foundational Storage","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t215","title":"Forward Deployed Engineer","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t216","title":"Staff+ Software Engineer, Databases","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t217","title":"Staff Software Engineer, Mobile QA","isIt":true,"track":"qa_test","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t218","title":"Sr. Embedded Security Engineer (Starlink)","isIt":true,"track":"security","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t219","title":"Android Engineer, Plugin Developer Platform","isIt":true,"track":"mobile","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t220","title":"Senior Cloud Security Engineer","isIt":true,"track":"security","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t221","title":"Manager, Software Engineering (Capacity Modeling)","isIt":true,"track":"eng_leadership","reviewed":true,"note":"stored posting. Manager of software engineering."}
+{"id":"t222","title":"Senior Manager-Data Engineer","isIt":true,"track":"data_engineering","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t223","title":"Staff+ Software Engineer, Platform Acceleration","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t224","title":"OpenStack Engineering Manager","isIt":true,"track":"eng_leadership","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t225","title":"Engineering Manager, Agentic Platform","isIt":true,"track":"eng_leadership","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t226","title":"Senior Product Manager - Medical Grants Management","isIt":true,"track":"product_management","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t227","title":"Shopify Developer","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t228","title":"People Technology Analyst | United Kingdom | Remote","isIt":true,"track":"it_ops","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t229","title":"Staff Software Engineer, Batch Processing Platform","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t230","title":"Azure Data Engineer - freelance","isIt":true,"track":"data_engineering","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t231","title":"Manager, Commercial Sales Engineering","isIt":true,"track":"solutions_engineering","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t232","title":"Sr. Product Manager, Lakeflow","isIt":true,"track":"product_management","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t233","title":"Construction Project Manager (Starship Launch Pad)","isIt":false,"track":null,"reviewed":true,"note":"stored posting. Construction project manager."}
+{"id":"t234","title":"Sr. Forward Deployed Engineer (FDE) - Financial Services","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t235","title":"Security Analyst, Third-Party Ecosystem Risk Management","isIt":true,"track":"security","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t236","title":"Crux - Video and Audio QA - German (Germany)","isIt":false,"track":null,"reviewed":true,"note":"stored posting. HARD: Video/audio QA for a language market = media/linguistic QA, not software QA."}
+{"id":"t237","title":"Product Strategy Lead - AI Developer Platform","isIt":true,"track":"product_management","reviewed":true,"note":"stored posting. HARD: Product strategy lead for a platform = product management."}
+{"id":"t238","title":"Senior Software Engineer, Backend (Continuous Delivery)","isIt":true,"track":"backend","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t239","title":"Senior Software Engineer (TypeScript, Node) - SSC","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t240","title":"Staff Engineer, Atlas Agent Engine","isIt":true,"track":"software_general","reviewed":true,"note":"stored posting. Filter track agrees with a human reading."}
+{"id":"t241","title":"Senior Strategic Finance Specialist","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t242","title":"Contract Operations Strategist","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t243","title":"Global CX Workforce Manager","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t244","title":"Ecosystem Growth Executive - Workday","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t245","title":"Strategist, Agent Development (Flemish speaking)","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. HARD: AI agent 'strategist' (language-specific ops role)."}
+{"id":"t246","title":"3PL Territory Lead - West","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t247","title":"Partner Development Representative | Accounting","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t248","title":"Media Buyer, Paid Social","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t249","title":"Sales Specialist - Poland (They/She/He)","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t250","title":"Product Trainer","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t251","title":"Executive Business Partner, Chief Creator Officer","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t252","title":"Propulsion Engineer, Chamber and Nozzle Manufacturing (Raptor)","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t253","title":"GET HIRED IN ONE DAY - Account Manager SMB - Poland","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t254","title":"Sr. Manager, Procure to Pay","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t255","title":"Career Revolution: Hi-Tech","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t256","title":"Medical Director Scientific Affairs","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t257","title":"Business Development Representative, East","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t258","title":"Support Specialist, Safety","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t259","title":"Senior Customer Activation Manager | Partnerships","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t260","title":"Fire Sprinkler / Fire Alarm Designer (008-01360)","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t261","title":"Associate Account Executive (Top Talent Sales Program - Lunar) BENELUX","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t262","title":"Air Vehicle Systems Verification Lead","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t263","title":"Select Major Account Executive (EST)","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t264","title":"VP Production, Connected Warfare","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t265","title":"Legal Counsel, EU Employment Law (Platform Workers)","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t266","title":"Customer Success Manager, LATAM","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t267","title":"Full-Cycle Recruiter","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t268","title":"Financial Analyst – Revenue & Metrics (Ireland Based)","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t269","title":"Manager, Go-to-Market Enablement Business Partners","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t270","title":"Hardware Reliability Specialist (Starlink Aviation)","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t271","title":"Sr. Technical Recruiter (Starlink)","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t272","title":"Velocity, Sales Director - USA & Europe","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t273","title":"Regional Vice President - Canvas - BizGov","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t274","title":"SOC Analyst","isIt":true,"track":"security","reviewed":true,"note":"rejected by the filter. SOC analyst = security operations; filter misses it (recall)."}
+{"id":"t275","title":"Manager, Analytics, UK","isIt":true,"track":"analytics","reviewed":true,"note":"rejected by the filter. Analytics manager = analytics track; filter misses it."}
+{"id":"t276","title":"Red Team - Cyber","isIt":true,"track":"security","reviewed":true,"note":"rejected by the filter. Red team (cyber) = offensive security; filter misses it."}
+{"id":"t277","title":"Project Sceptrum - Multilingual AI Coding Evaluation Specialist - Dutch","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. HARD: AI coding evaluation contractor (data labeling), not a software role."}
+{"id":"t278","title":"Pessoa Supervisora de Mídia - Performance/E-commerce","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t279","title":"Production Scheduler","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t280","title":"FinOps Engineer III","isIt":true,"track":"devops_sre","reviewed":true,"note":"rejected by the filter. HARD: FinOps engineer = cloud cost engineering, closest to DevOps/platform."}
+{"id":"t281","title":"Account Associate, Japan","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t282","title":"Financial Services Transfer Pricing Strategist","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t283","title":"Director of Brand","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t284","title":"Senior Automation & Process Specialist","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t285","title":"Strategy & Performance Specialist","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t286","title":"Research Manager - Foundation & World Models","isIt":true,"track":"ml_ai","reviewed":true,"note":"rejected by the filter. HARD: Research manager for foundation/world models (ML research)."}
+{"id":"t287","title":"Social Media and E-Commerce Manager","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t288","title":"Deployment Lead, FDE- NYC","isIt":true,"track":"software_general","reviewed":true,"note":"rejected by the filter. HARD: Lead of forward-deployed engineers."}
+{"id":"t289","title":"Senior CX Operations Lead","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t290","title":"Technical Customer Success Manager","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Technical Customer Success Manager is customer success (filter comment excludes it)."}
+{"id":"t291","title":"Senior Business Value Engineer | Germany | Remote","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. HARD: Business value engineer = value consulting for sales."}
+{"id":"t292","title":"Director, PR","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t293","title":"Sales Executive SMB Italy - Milano","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t294","title":"Staff FPGA Engineer, EW","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. FPGA engineering = hardware."}
+{"id":"t295","title":"Strategic Account Executive - Mandarin Speaking","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t296","title":"Content Marketing Manager Indonesia","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t297","title":"Territory Account Executive, Retail - Tallahassee","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t298","title":"Manager, Credit Risk","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t299","title":"GNC Engineer - Embedded Controls, AI Satellites (Starmind)","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}
+{"id":"t300","title":"Senior Project Engineer - Advanced Effects","isIt":false,"track":null,"reviewed":true,"note":"rejected by the filter. Not an IT role (filter rejected it correctly)."}

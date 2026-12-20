@@ -23,6 +23,11 @@ on:
         required: false
         type: boolean
         default: false
+      normalize_limit:
+        description: "Normalize at most this many postings (a trial run). Empty = no limit, as in the daily run."
+        required: false
+        type: string
+        default: ""
 
 # Two runs never overlap; a run that starts while another is going waits for it.
 concurrency:
@@ -89,12 +94,14 @@ jobs:
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           R2_BUCKET: ${{ secrets.R2_BUCKET }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Passed through env, never pasted into the script; normalize rejects anything but a positive whole number.
+          NORMALIZE_LIMIT: ${{ inputs.normalize_limit }}
         run: |
           if [ -z "$ANTHROPIC_API_KEY" ]; then
             echo "::notice title=Normalize skipped::ANTHROPIC_API_KEY is not set, so no postings were normalized."
             exit 0
           fi
-          pnpm --filter @qualifly/jobs start normalize
+          pnpm --filter @qualifly/jobs start normalize ${NORMALIZE_LIMIT:+--limit "$NORMALIZE_LIMIT"}
 
       # Runs even if the crawl or normalize failed (e.g. more than 20 % of boards failed), as long as seed succeeded.
       - name: 4. Retention

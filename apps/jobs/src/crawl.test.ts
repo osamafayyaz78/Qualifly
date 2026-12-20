@@ -171,7 +171,9 @@ describe.skipIf(!url)("crawl command and JobFailure (TEST_DATABASE_URL)", () => 
     }) as unknown as typeof fetch;
     const kind = `crawl-test-${Date.now()}`;
     const summaryFile = join(await mkdtemp(join(tmpdir(), "jobs-")), "summary.md");
-    const result = await runJob(kind, makeCrawlCommand({ crawl: fakeCrawl, fetchImpl }), base(), [], {
+    // A fixed day with no other crawl rows, so the once-a-day guard (D38) never skips this run.
+    const now = () => new Date("2031-03-05T09:20:00Z");
+    const result = await runJob(kind, makeCrawlCommand({ crawl: fakeCrawl, fetchImpl, now }), base(), [], {
       summaryFile,
     });
     expect(seenUserAgent).toBe("QualiflyBot/1.0 (+https://app.qualifly.workers.dev; ops@example.com)");
@@ -188,7 +190,8 @@ describe.skipIf(!url)("crawl command and JobFailure (TEST_DATABASE_URL)", () => 
   it("crawl succeeds at 20 % failed boards or fewer", async () => {
     const fakeCrawl = (async () => ({ stats: stats(4, 1), outcomes: [] })) as unknown as typeof crawlAll;
     const kind = `crawl-ok-test-${Date.now()}`;
-    const result = await runJob(kind, makeCrawlCommand({ crawl: fakeCrawl }), base(), [], {
+    const now = () => new Date("2031-03-06T09:20:00Z"); // see above
+    const result = await runJob(kind, makeCrawlCommand({ crawl: fakeCrawl, now }), base(), [], {
       summaryFile: undefined,
     });
     expect(result).toMatchObject({ ok: true, stats: stats(4, 1) });

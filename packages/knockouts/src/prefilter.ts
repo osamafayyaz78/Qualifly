@@ -102,6 +102,12 @@ export const REQUIREMENT_PATTERNS: ReadonlyArray<{ id: string; pattern: RegExp }
   },
   { id: "graduation", pattern: /\bgraduat/i },
   { id: "countries_list", pattern: /\bfollowing\s+(countries|locations)\b/i },
+  // Added from the consensus labels (D39, 20 Dec 2026): home-office equipment that remote support roles require.
+  {
+    id: "equipment",
+    pattern:
+      /\b(\d+\s*mbps|internet\s+(connection|service|speed)|webcam|headset|\d+\s*gb\s+ram|processor)\b/i,
+  },
   {
     id: "start_date",
     pattern:

@@ -55,9 +55,10 @@ describe("detectLanguage", () => {
     expect(detectLanguage(null)).toBe("en");
   });
 
-  it("looks only at the first 400 words", () => {
-    const long = `${de} `.repeat(20) + en.repeat(30);
-    expect(detectLanguage(long)).toBe("other");
+  it("looks only at the opening (first 100 words, D40)", () => {
+    expect(detectLanguage(`${de} `.repeat(20) + en.repeat(30))).toBe("other");
+    // English boilerplate first, then another language: English (Osama's call on language.jsonl l014–l017).
+    expect(detectLanguage(en.repeat(10) + `${de} `.repeat(40))).toBe("en");
   });
 });
 
@@ -209,6 +210,11 @@ describe("prefilter", () => {
     "we hire in the following locations: Australia, Singapore, Japan",
     "B.S. in Electrical Engineering",
     "BA or BEng in a technical field",
+    // Home-office equipment (consensus labels, D39, 20 Dec 2026).
+    "Main Internet Service Speed: at least 25 Mbps wired connection",
+    "Main and backup computer: at least 1.8 GHz processor with at least 4GB RAM",
+    "USB Headset with Noise Cancellation feature",
+    "Working Webcam",
   ])("keeps %j", (s) => {
     expect(isRequirementCandidate(s)).toBe(true);
   });
