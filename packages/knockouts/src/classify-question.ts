@@ -90,7 +90,8 @@ async function callModel(ctx: DecideContext, q: QuestionRow, tier: "small" | "la
         options: q.options?.map((o) => o.label) ?? null,
       }),
       schema: RawQuestionResult,
-      maxOutputTokens: 600,
+      // 1,200: 600 cut off replies that listed 50 states or every time zone (live eval, 20 Dec 2026).
+      maxOutputTokens: 1200,
       cacheSystem: true,
       ...(ctx.jobRunId ? { jobRunId: ctx.jobRunId } : {}),
     });
