@@ -78,7 +78,7 @@ The eval compares **types** (gate) and these **key fields** (gate): countries/re
 | GPA / SAT / GRE scores (informational) | `isScreening: false` |
 | "Are you located in Cuba, Iran, North Korea, Syria or Russia?" | `location` with `allowedRegions: ["WORLDWIDE"]` and those countries in `excludedCountries` |
 
-Several conditions in one question are fine (at most 4), e.g. "authorized to work in the US without sponsorship" → `work_authorization` + `sponsorship false`.
+Several conditions in one question are fine (at most 4), e.g. "We cannot sponsor; you must be authorized to work in the US without sponsorship" → `work_authorization` + `sponsorship false`. A question that names a country and only asks "Do you have the right to work in Canada without visa sponsorship?", with no statement of the employer's policy, is `work_authorization` alone (Osama, Disputed tab: q231, q233, q327).
 
 ## 4. Descriptions
 

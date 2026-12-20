@@ -42,7 +42,8 @@ export const EVIDENCE_RULES_TEXT = `## Rules
 - Put a state, province or UK nation in "subdivisions", a country in "countries", and a group of countries in "regions". A city or metro area ("Greater London", "Bay Area") is not a state or province: still copy it into "subdivisions" when the text restricts residence to it, add its country only when the text or the answer options name it, and lower your confidence.
 - If the country in a work-authorization question is not named ("the country where this job is located"), use other_required with requiredAnswer "yes".
 - Export-control questions that ask for "U.S. person" status (U.S. citizen or national, lawful permanent resident, refugee or asylee), including a bare "Citizenship Status" question with those options, give work_authorization for the United States plus other_required with requiredAnswer "yes".
-- One item may carry up to 4 conditions when it truly states several (e.g. "authorized to work in the US without sponsorship" is work_authorization plus sponsorship false).
+- One item may carry up to 4 conditions when it truly states several (e.g. "This role cannot offer sponsorship; you must be authorized to work in the US without sponsorship" is work_authorization plus sponsorship false).
+- A question that names a country and asks whether the applicant can work there "without (visa) sponsorship", and says nothing about whether the employer sponsors, gives work_authorization only: no sponsorship condition.
 - confidence is your probability (0 to 1) that the output is exactly right: the right types and the right values. Use low values when the wording is ambiguous.`;
 
 export const CONDITION_SHAPES_TEXT = `## Condition JSON shapes (exactly these keys)
