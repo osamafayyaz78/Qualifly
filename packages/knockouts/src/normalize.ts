@@ -25,7 +25,12 @@ import {
   questions,
   sql,
 } from "@qualifly/db";
-import type { CompleteJsonRequest, LlmClient } from "@qualifly/platform";
+import {
+  type CompleteJsonRequest,
+  isProviderAccountError,
+  isTransportFailure,
+  type LlmClient,
+} from "@qualifly/platform";
 import type { z } from "zod";
 import { classifyQuestion, type DecideContext, decideContext } from "./classify-question";
 import { type ExtractContext, extractDescription } from "./extract-description";
@@ -33,7 +38,17 @@ import { detectLanguage } from "./language";
 import { loadOverrides, type Override, overrideConditions, parseOverrides } from "./overrides";
 import { PROMPT_VERSION as DESCRIPTION_PROMPT_VERSION } from "./prompts/description";
 import { PROMPT_VERSION as QUESTION_PROMPT_VERSION } from "./prompts/question";
-import { type Counters, emptyCounters, isBudgetStop, type NormalizeDeps, type QuestionRow } from "./types";
+import {
+  type Counters,
+  emptyCounters,
+  errorMessage,
+  isBudgetStop,
+  isRunStop,
+  type NormalizeDeps,
+  ProviderStop,
+  type QuestionRow,
+  truncate,
+} from "./types";
 
 /** Failed extraction runs before a posting is `failed` (§7.5 step 6). */
 export const MAX_EXTRACTION_ATTEMPTS = 3;
@@ -58,19 +73,35 @@ export interface NormalizeStats extends Counters {
   llmCalls: number;
   llmCostUsd: number;
   budgetPaused: boolean;
+  /** The run stopped on a provider-wide failure (auth, credit, or 5 transport failures in a row; D36). */
+  providerStopped: boolean;
+  /** Why the run stopped early, for the summary; null when it did not. */
+  stopReason: string | null;
   timeLimitHit: boolean;
   durationMs: number;
-  /** Questions and postings reset by --reclassify (0 otherwise). */
+  /** Questions reset by --reclassify (0 otherwise). */
   questionsReset: number;
+  /** Override rows reset to pending because their entry was removed from overrides.json. */
+  overridesRemoved: number;
 }
 
-/** Wraps a client: injects the job run id, limits calls in flight, counts calls. */
+/** Transport failures in a row (any item) that stop the run (D36). */
+export const MAX_CONSECUTIVE_TRANSPORT_FAILURES = 5;
+
+/**
+ * Wraps a client: injects the job run id, limits calls in flight, counts calls, and turns provider-wide failures
+ * into a ProviderStop (D36): an account error (auth, permission, credit) at once, or the 5th transport failure in a
+ * row. After a stop every further call throws ProviderStop without reaching the provider.
+ */
 export function limitedClient(
   llm: LlmClient,
-  opts: { concurrency: number; jobRunId?: string },
-): LlmClient & { calls: () => number } {
+  opts: { concurrency: number; jobRunId?: string; maxConsecutiveFailures?: number },
+): LlmClient & { calls: () => number; stopped: () => string | null } {
   let active = 0;
   let calls = 0;
+  let streak = 0;
+  let stopped: string | null = null;
+  const maxStreak = opts.maxConsecutiveFailures ?? MAX_CONSECUTIVE_TRANSPORT_FAILURES;
   const waiting: Array<() => void> = [];
   const acquire = async () => {
     if (active >= opts.concurrency) await new Promise<void>((resolve) => waiting.push(resolve));
@@ -82,12 +113,30 @@ export function limitedClient(
   };
   const withMeta = async <S extends z.ZodType>(req: CompleteJsonRequest<S>) => {
     await acquire();
-    calls++;
     try {
-      return await llm.completeJsonWithMeta({
-        ...req,
-        ...(opts.jobRunId ? { jobRunId: opts.jobRunId } : {}),
-      });
+      if (stopped) throw new ProviderStop(stopped);
+      calls++;
+      try {
+        const res = await llm.completeJsonWithMeta({
+          ...req,
+          ...(opts.jobRunId ? { jobRunId: opts.jobRunId } : {}),
+        });
+        streak = 0;
+        return res;
+      } catch (err) {
+        if (isProviderAccountError(err)) {
+          stopped = `provider refused the account: ${truncate(errorMessage(err), 160)}`;
+          throw new ProviderStop(stopped);
+        }
+        if (isTransportFailure(err)) {
+          streak++;
+          if (streak >= maxStreak) {
+            stopped = `${streak} provider failures in a row; last: ${truncate(errorMessage(err), 140)}`;
+            throw new ProviderStop(stopped);
+          }
+        }
+        throw err;
+      }
     } finally {
       release();
     }
@@ -96,26 +145,46 @@ export function limitedClient(
     completeJsonWithMeta: withMeta,
     completeJson: async (req) => (await withMeta(req)).value,
     calls: () => calls,
+    stopped: () => stopped,
   };
 }
 
-/** Re-applies overrides to stored questions whose method is not `override` (§7.8). Returns how many changed. */
-export async function applyOverrides(deps: NormalizeDeps, overrides: Override[]): Promise<number> {
+/** Key-order-independent JSON, to compare stored jsonb with the overrides file. */
+function canonical(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map(canonical).join(",")}]`;
+  if (value && typeof value === "object")
+    return `{${Object.keys(value)
+      .sort()
+      .map((k) => `${JSON.stringify(k)}:${canonical((value as Record<string, unknown>)[k])}`)
+      .join(",")}}`;
+  return JSON.stringify(value) ?? "null";
+}
+
+/**
+ * Keeps stored questions in step with overrides.json (§7.8): applies an entry to rows whose method is not
+ * `override` or whose stored conditions differ from the file (an edited entry), and resets rows decided by an
+ * override whose entry was removed back to `pending` (their postings too, so they are classified again).
+ * `isScreening` has no column; an entry's effect is its conditions. Returns rows changed and rows reset.
+ */
+export async function applyOverrides(
+  deps: NormalizeDeps,
+  overrides: Override[],
+): Promise<{ applied: number; removed: number }> {
   const now = deps.now?.() ?? new Date();
-  let changed = 0;
+  let applied = 0;
   for (const o of overrides) {
     const rows = await deps.db
-      .select({ id: questions.id, text: questions.text })
+      .select({
+        id: questions.id,
+        text: questions.text,
+        method: questions.method,
+        conditions: questions.conditions,
+      })
       .from(questions)
-      .where(
-        and(
-          eq(questions.textHash, o.textHash),
-          eq(questions.source, o.source),
-          or(isNull(questions.method), ne(questions.method, "override")),
-        ),
-      );
+      .where(and(eq(questions.textHash, o.textHash), eq(questions.source, o.source)));
     for (const r of rows) {
       const conditions: Condition[] = overrideConditions(o, r.text);
+      if (r.method === "override" && canonical(r.conditions) === canonical(conditions)) continue;
       await deps.db
         .update(questions)
         .set({
@@ -127,24 +196,69 @@ export async function applyOverrides(deps: NormalizeDeps, overrides: Override[])
           model: null,
           promptVersion: null,
           classifiedAt: now,
+          attempts: 0,
           lastError: null,
         })
         .where(eq(questions.id, r.id));
-      changed++;
+      applied++;
     }
   }
-  return changed;
+
+  const keys = new Set(overrides.map((o) => `${o.source}:${o.textHash}`));
+  const decided = await deps.db
+    .select({ id: questions.id, textHash: questions.textHash, source: questions.source })
+    .from(questions)
+    .where(eq(questions.method, "override"));
+  const orphans = decided.filter((r) => !keys.has(`${r.source}:${r.textHash}`)).map((r) => r.id);
+  for (let i = 0; i < orphans.length; i += 1000) {
+    const chunk = orphans.slice(i, i + 1000);
+    await deps.db
+      .update(questions)
+      .set({
+        status: "pending",
+        method: null,
+        conditions: null,
+        knockoutType: null,
+        confidence: null,
+        attempts: 0,
+      })
+      .where(inArray(questions.id, chunk));
+    await requeuePostingsOf(deps, chunk);
+  }
+  return { applied, removed: orphans.length };
+}
+
+/** Postings linked to these questions go back to `pending` with their attempts reset (never `skipped` ones). */
+async function requeuePostingsOf(deps: NormalizeDeps, questionIds: string[]): Promise<void> {
+  if (questionIds.length === 0) return;
+  await deps.db
+    .update(postings)
+    .set({ normalizationStatus: "pending", normalizationAttempts: 0 })
+    .where(
+      and(
+        ne(postings.normalizationStatus, "skipped"),
+        inArray(
+          postings.id,
+          deps.db
+            .select({ id: postingQuestions.postingId })
+            .from(postingQuestions)
+            .where(inArray(postingQuestions.questionId, questionIds)),
+        ),
+      ),
+    );
 }
 
 /**
- * --reclassify (§7.10): LLM-classified questions with an older prompt version go back to `pending`, and the
- * postings linked to them back to `pending`. Returns the number of questions reset.
+ * --reclassify (§7.10): LLM-classified questions with an older prompt version, and questions sent to review by 3
+ * failed runs (`failed_attempts`), go back to `pending`, with the postings linked to them; `failed` postings get
+ * their attempts reset and become selectable again. Returns the number of questions reset.
  */
 export async function resetForReclassify(deps: NormalizeDeps): Promise<number> {
   const reset = await deps.db
     .update(questions)
     .set({
       status: "pending",
+      method: null,
       attempts: 0,
       lastError: null,
       conditions: null,
@@ -152,40 +266,30 @@ export async function resetForReclassify(deps: NormalizeDeps): Promise<number> {
       confidence: null,
     })
     .where(
-      and(
-        inArray(questions.method, ["llm_small", "llm_large"]),
-        or(
-          and(
-            eq(questions.source, "form"),
-            sql`${questions.promptVersion} is distinct from ${QUESTION_PROMPT_VERSION}`,
-          ),
-          and(
-            eq(questions.source, "description"),
-            sql`${questions.promptVersion} is distinct from ${DESCRIPTION_PROMPT_VERSION}`,
+      or(
+        eq(questions.method, "failed_attempts"),
+        and(
+          inArray(questions.method, ["llm_small", "llm_large"]),
+          or(
+            and(
+              eq(questions.source, "form"),
+              sql`${questions.promptVersion} is distinct from ${QUESTION_PROMPT_VERSION}`,
+            ),
+            and(
+              eq(questions.source, "description"),
+              sql`${questions.promptVersion} is distinct from ${DESCRIPTION_PROMPT_VERSION}`,
+            ),
           ),
         ),
       ),
     )
     .returning({ id: questions.id });
   const ids = reset.map((r) => r.id);
-  for (let i = 0; i < ids.length; i += 1000) {
-    const chunk = ids.slice(i, i + 1000);
-    await deps.db
-      .update(postings)
-      .set({ normalizationStatus: "pending", normalizationAttempts: 0 })
-      .where(
-        and(
-          ne(postings.normalizationStatus, "skipped"),
-          inArray(
-            postings.id,
-            deps.db
-              .select({ id: postingQuestions.postingId })
-              .from(postingQuestions)
-              .where(inArray(postingQuestions.questionId, chunk)),
-          ),
-        ),
-      );
-  }
+  for (let i = 0; i < ids.length; i += 1000) await requeuePostingsOf(deps, ids.slice(i, i + 1000));
+  await deps.db
+    .update(postings)
+    .set({ normalizationStatus: "pending", normalizationAttempts: 0, normalizationAttemptedAt: null })
+    .where(eq(postings.normalizationStatus, "failed"));
   return ids.length;
 }
 
@@ -196,7 +300,16 @@ export async function detectLanguages(deps: NormalizeDeps, postingId?: string): 
     const batch = await deps.db
       .select({ id: postings.id, text: postings.descriptionText, status: postings.normalizationStatus })
       .from(postings)
-      .where(and(isNull(postings.language), postingId ? eq(postings.id, postingId) : undefined))
+      .where(
+        and(
+          // Language unknown, or a posting Spec 01 re-queued after it was skipped (its text changed): detect again.
+          or(
+            isNull(postings.language),
+            and(eq(postings.language, "other"), eq(postings.normalizationStatus, "pending")),
+          ),
+          postingId ? eq(postings.id, postingId) : undefined,
+        ),
+      )
       .orderBy(asc(postings.id))
       .limit(500);
     if (batch.length === 0) return skipped;
@@ -316,11 +429,14 @@ export async function normalizeAll(
   const ectx: ExtractContext = { llm, threshold, ...(deps.jobRunId ? { jobRunId: deps.jobRunId } : {}) };
 
   const questionsReset = opts.reclassify ? await resetForReclassify(run) : 0;
-  counters.questionsOverride += await applyOverrides(run, overrides);
+  const ov = await applyOverrides(run, overrides);
+  counters.questionsOverride += ov.applied;
   const postingsSkippedLanguage = await detectLanguages(run, opts.postingId);
   const selected = await selectPostings(run, opts);
 
   let budgetPaused = false;
+  let providerStopped = false;
+  let stopReason: string | null = null;
   let timeLimitHit = false;
   let postingsDone = 0;
   let postingsFailed = 0;
@@ -348,6 +464,8 @@ export async function normalizeAll(
         id: postings.id,
         descriptionText: postings.descriptionText,
         attempts: postings.normalizationAttempts,
+        attemptedAt: postings.normalizationAttemptedAt,
+        lastChangedAt: postings.lastChangedAt,
       })
       .from(postings)
       .where(eq(postings.id, postingId));
@@ -355,17 +473,27 @@ export async function normalizeAll(
     const d = await extractDescription(run, p, { context: ectx, counters });
     const stillPending = (await countPendingFormQuestions(run, postingId)) > 0;
     if (d.kind === "failed") {
-      const attempts = p.attempts + 1;
+      // Failures counted before Spec 01 last changed the posting belong to the old content: start again (§14).
+      const stale = p.attemptedAt === null || p.lastChangedAt.getTime() > p.attemptedAt.getTime();
+      const attempts = (stale ? 0 : p.attempts) + 1;
       const failed = attempts >= MAX_EXTRACTION_ATTEMPTS;
       await run.db
         .update(postings)
-        .set({ normalizationAttempts: attempts, normalizationStatus: failed ? "failed" : "pending" })
+        .set({
+          normalizationAttempts: attempts,
+          normalizationAttemptedAt: new Date(clock()),
+          normalizationStatus: failed ? "failed" : "pending",
+        })
         .where(eq(postings.id, postingId));
       if (failed) postingsFailed++;
     } else {
       await run.db
         .update(postings)
-        .set({ normalizationAttempts: 0, normalizationStatus: stillPending ? "pending" : "done" })
+        .set({
+          normalizationAttempts: 0,
+          normalizationAttemptedAt: null,
+          normalizationStatus: stillPending ? "pending" : "done",
+        })
         .where(eq(postings.id, postingId));
       if (!stillPending) postingsDone++;
     }
@@ -385,8 +513,16 @@ export async function normalizeAll(
       try {
         await processPosting(id);
       } catch (err) {
-        if (err instanceof BudgetStop || isBudgetStop(err)) {
-          if (!budgetPaused) deps.log.warn("LLM budget exhausted or paused; pausing the rest of the run");
+        if (err instanceof BudgetStop) return;
+        if (isRunStop(err)) {
+          if (!budgetPaused) {
+            if (isBudgetStop(err)) stopReason = `LLM budget: ${truncate(errorMessage(err), 160)}`;
+            else {
+              providerStopped = true;
+              stopReason = `LLM provider: ${llm.stopped() ?? truncate(errorMessage(err), 160)}`;
+            }
+            deps.log.warn("normalize stopped early; pausing the rest of the run", { reason: stopReason });
+          }
           budgetPaused = true;
           return;
         }
@@ -426,9 +562,12 @@ export async function normalizeAll(
     llmCalls,
     llmCostUsd: Math.round(llmCostUsd * 1e6) / 1e6,
     budgetPaused,
+    providerStopped,
+    stopReason: stopReason ?? (timeLimitHit ? `time limit of ${maxMinutes} minutes reached` : null),
     timeLimitHit,
     durationMs: clock() - started,
     questionsReset,
+    overridesRemoved: ov.removed,
   };
 }
 

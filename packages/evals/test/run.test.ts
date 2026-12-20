@@ -84,7 +84,7 @@ function fakeLive(opts: { wrong?: boolean } = {}) {
           requirements.push({
             quote: "You must be authorized to work in the United States.",
             strength: "required",
-            conditions: [{ type: "work_authorization", countries: ["US"], mode: "any" }],
+            conditions: [{ type: "work_authorization", countries: ["United States"], mode: "any" }],
             confidence: 0.9,
           });
         if (p.includes("5+ years"))
@@ -184,6 +184,7 @@ describe("runEval", () => {
     expect(r1.scores?.questions).toMatchObject({ n: 6, correct: 6, accuracy: 1 });
     expect(r1.scores?.descriptions).toMatchObject({ recall: 1, precision: 1 });
     expect(r1.calibration?.threshold).toBe(0.85);
+    expect(r1.calibration?.accepted).toBe(5); // Haiku first-pass answers of the five LLM-classified questions
     // LinkedIn is skipped by code; d2 has no candidate sentence: neither reaches the model.
     expect(live.calls).toHaveLength(5 + 1);
     expect(readFileSync(reportPath, "utf8")).toContain("✅ **Gate passed**");
@@ -211,6 +212,45 @@ describe("runEval", () => {
     const r3 = await runEval(base({ recordedDir }));
     expect(r3.exitCode).toBe(1);
     expect(r3.message).toMatch(/recording\(s\) missing/);
+  });
+
+  it("calibrates on Haiku's first-pass answers, not on Sonnet's", async () => {
+    const calls: Array<{ model: string }> = [];
+    const transport: LlmTransport = {
+      async complete(req) {
+        calls.push({ model: req.model });
+        const haiku = req.model.includes("haiku");
+        const out = req.system.includes("job application form questions")
+          ? req.prompt.includes("sponsorship")
+            ? // Haiku is unsure and wrong; Sonnet is sure and right.
+              haiku
+              ? {
+                  isScreening: true,
+                  conditions: [{ type: "other_required", requiredAnswer: "yes" }],
+                  confidence: 0.3,
+                  note: null,
+                }
+              : {
+                  isScreening: true,
+                  conditions: [{ type: "sponsorship", sponsorshipAvailable: null }],
+                  confidence: 0.99,
+                  note: null,
+                }
+            : { isScreening: false, conditions: [], confidence: 0.9, note: null }
+          : { requirements: [] };
+        return { text: JSON.stringify(out), inputTokens: 1, outputTokens: 1, model: req.model };
+      },
+    };
+    const client = createGuardedLlmClient({
+      transport,
+      usage: createFakeUsageStore(),
+      settings: createFakeSettings(),
+    });
+    const r = await runEval(base({ mode: "live", liveClient: async () => ({ client }) }));
+    const low = r.calibration?.curve.find((c) => c.threshold === 0.3);
+    expect(low).toBeDefined();
+    expect(r.calibration?.curve.some((c) => c.threshold === 0.99)).toBe(false);
+    expect(calls.some((c) => c.model.includes("sonnet"))).toBe(true);
   });
 
   it("does not write PASSED while rows are unreviewed, and does not block", async () => {

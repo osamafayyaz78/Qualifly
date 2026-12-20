@@ -190,6 +190,26 @@ describe("descriptions, pre-filter, language, titles, skip list", () => {
     expect(r.missed).toEqual([{ id: "d1", sentence: "We like a person who smiles at people." }]);
   });
 
+  it("counts a gold sentence as kept only when a kept sentence contains all of it", () => {
+    const g = {
+      ...desc,
+      id: "d2",
+      // The pre-filter splits this line into two sentences; only the second matches a pattern.
+      descriptionText: "We are growing fast. Remote within the US only.",
+      requirements: [
+        {
+          sentence: "We are growing fast. Remote within the US only.",
+          conditions: [{ type: "other_required" as const, requiredAnswer: "yes" as const }],
+        },
+        {
+          sentence: "Remote within the US only.",
+          conditions: [{ type: "other_required" as const, requiredAnswer: "yes" as const }],
+        },
+      ],
+    };
+    expect(prefilterRecall([g])).toMatchObject({ sentences: 2, kept: 1 });
+  });
+
   it("scores language detection", () => {
     const en = "We are a small team and we are hiring engineers to work with us in the cloud. ".repeat(6);
     const de = "Wir suchen eine erfahrene Entwicklerin für unser Team in Berlin und bieten viel. ".repeat(6);

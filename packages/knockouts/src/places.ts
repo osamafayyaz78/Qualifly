@@ -145,8 +145,16 @@ const COUNTRY_INDEX = (() => {
   return buildIndex(all);
 })();
 
-/** Country name, alias, native name, or exact ISO code ("US", "UK", "USA") → ISO 3166-1 alpha-2. */
+/**
+ * Country name, alias, native name, or exact ISO code ("US", "UK", "USA") → ISO 3166-1 alpha-2.
+ * Ambiguous tokens (see isAmbiguousPlace: "CA", "IN", "DE", "Georgia", …) return null: never a silent guess.
+ */
 export function countryCode(text: string): string | null {
+  if (isAmbiguousPlace(text)) return null;
+  return countryCodeUnchecked(text);
+}
+
+function countryCodeUnchecked(text: string): string | null {
   const raw = text.trim();
   if (/^[A-Z]{2}$/.test(raw)) {
     if (raw === "UK") return "GB";
@@ -335,6 +343,36 @@ export function subdivisionCode(text: string): string | null {
 /** "US-CA" → "US". */
 export function subdivisionCountry(code: string): string {
   return code.slice(0, 2);
+}
+
+/** Two-letter tokens that are both an ISO country code and a US state or Canadian province code. */
+export const AMBIGUOUS_CODES: ReadonlySet<string> = new Set(
+  [...US_CODES, ...CA_CODES].filter(
+    (c) =>
+      ASSIGNED_COUNTRIES.has(c) &&
+      c !== "PR" &&
+      c !== "GU" &&
+      c !== "AS" &&
+      c !== "VI" &&
+      c !== "MP" &&
+      c !== "UM",
+  ),
+);
+
+/**
+ * True for a token that names two different places (Spec 02 review, item 8): an upper-case two-letter code that is
+ * both a country and a US/CA subdivision ("CA" Canada/California, "IN" India/Indiana, "DE" Germany/Delaware), or a
+ * name that is both a country and a state of another country ("Georgia"). US territories ("Puerto Rico", "PR") are
+ * the same place either way and are not ambiguous. UK nations map to GB either way.
+ */
+export function isAmbiguousPlace(text: string): boolean {
+  const raw = text.trim().replace(/\./g, "");
+  if (/^[A-Z]{2}$/.test(raw)) return AMBIGUOUS_CODES.has(raw);
+  const key = placeKey(text);
+  const country = COUNTRY_INDEX.get(key);
+  const sub = SUBDIVISION_INDEX.get(key);
+  if (!country || !sub) return false;
+  return subdivisionCountry(sub) !== country && sub.slice(3) !== country;
 }
 
 // ---------------------------------------------------------------------------------------------------------------

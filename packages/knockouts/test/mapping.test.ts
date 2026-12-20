@@ -5,11 +5,13 @@ import { mapConditions, mapQuestionResult } from "../src/map-conditions";
 import {
   countryCode,
   currencyCode,
+  isAmbiguousPlace,
   languageCode,
   regionCode,
   subdivisionCode,
   timezoneNames,
 } from "../src/places";
+import { formCoversDescription } from "../src/posting-conditions";
 import type { RawCondition } from "../src/raw-schema";
 
 // Pulumi's "Where do you currently reside?" options (Greenhouse job 7984527003), without the last "not in US" one.
@@ -325,5 +327,187 @@ describe("mapConditions", () => {
         { sourceText: "Q", threshold: 0.7 },
       ),
     ).toMatchObject({ ok: true, conditions: [], confidence: 0.8 });
+  });
+});
+
+describe("review fixes: work-authorization mode and ambiguous places", () => {
+  it("forces mode any when a region expands, and fails 'all' over a region plus other places", () => {
+    expect(ok({ type: "work_authorization", countries: ["EU"], mode: "all" })).toMatchObject({ mode: "any" });
+    expect(ok({ type: "work_authorization", countries: ["EEA"], mode: "any" })).toMatchObject({
+      mode: "any",
+    });
+    expect(one({ type: "work_authorization", countries: ["EU", "United States"], mode: "all" }).ok).toBe(
+      false,
+    );
+    expect(one({ type: "work_authorization", countries: ["EU", "EEA"], mode: "all" }).ok).toBe(false);
+    expect(ok({ type: "work_authorization", countries: ["US", "Canada"], mode: "all" })).toMatchObject({
+      mode: "all",
+    });
+  });
+
+  it.each([
+    "CA",
+    "IN",
+    "DE",
+    "GA",
+    "PA",
+    "AL",
+    "AR",
+    "CO",
+    "ID",
+    "LA",
+    "MA",
+    "MD",
+    "ME",
+    "MN",
+    "MO",
+    "MT",
+    "NC",
+    "NE",
+    "SC",
+    "SD",
+    "VA",
+    "Georgia",
+  ])("%s is ambiguous: never a country by itself", (token) => {
+    expect(isAmbiguousPlace(token)).toBe(true);
+    expect(countryCode(token)).toBeNull();
+    expect(
+      one({
+        type: "location",
+        allowed: { countries: [token], regions: [], subdivisions: [] },
+        excludedCountries: [],
+      }).ok,
+    ).toBe(false);
+    expect(one({ type: "work_authorization", countries: [token], mode: "any" }).ok).toBe(false);
+  });
+
+  it("does not treat unambiguous codes, US territories or UK nations as ambiguous", () => {
+    for (const t of ["US", "GB", "PK", "FR", "PR", "Puerto Rico", "England", "Canada", "India", "Germany"])
+      expect(isAmbiguousPlace(t), t).toBe(false);
+  });
+
+  it("accepts Georgia as a subdivision only next to other US states", () => {
+    const loc = (subdivisions: string[]): RawCondition => ({
+      type: "location",
+      allowed: { countries: [], regions: [], subdivisions },
+      excludedCountries: [],
+    });
+    expect(one(loc(["Georgia"])).ok).toBe(false);
+    expect(ok(loc(["Georgia", "Florida"]))).toMatchObject({ allowedSubdivisions: ["US-GA", "US-FL"] });
+    expect(ok(loc(["GA"]))).toMatchObject({ allowedSubdivisions: ["US-GA"] });
+  });
+});
+
+describe("formCoversDescription (D37)", () => {
+  const m = { source: "form", sourceText: "x", confidence: 0.9 } as const;
+  const d = { ...m, source: "description" } as const;
+  const loc = (
+    countries: string[],
+    subdivisions: string[] = [],
+    regions: Array<"EU" | "UK"> = [],
+    excluded: string[] = [],
+  ) =>
+    ({
+      type: "location",
+      allowedCountries: countries,
+      allowedRegions: regions,
+      allowedSubdivisions: subdivisions,
+      excludedCountries: excluded,
+    }) as const;
+
+  it.each<[string, Condition, Condition, boolean]>([
+    [
+      "sponsorship: form only asks, description says no",
+      { ...m, type: "sponsorship", sponsorshipAvailable: null },
+      { ...d, type: "sponsorship", sponsorshipAvailable: false },
+      false,
+    ],
+    [
+      "sponsorship: form states it",
+      { ...m, type: "sponsorship", sponsorshipAvailable: false },
+      { ...d, type: "sponsorship", sponsorshipAvailable: false },
+      true,
+    ],
+    [
+      "sponsorship: both unstated",
+      { ...m, type: "sponsorship", sponsorshipAvailable: null },
+      { ...d, type: "sponsorship", sponsorshipAvailable: null },
+      true,
+    ],
+    [
+      "location: form US, description CA/TX/NY",
+      { ...m, ...loc(["US"]) },
+      { ...d, ...loc(["US"], ["US-CA", "US-TX", "US-NY"]) },
+      false,
+    ],
+    ["location: form US, description US", { ...m, ...loc(["US"]) }, { ...d, ...loc(["US"]) }, true],
+    [
+      "location: form US, description US or Canada",
+      { ...m, ...loc(["US"]) },
+      { ...d, ...loc(["US", "CA"]) },
+      false,
+    ],
+    [
+      "location: form EU region, description EU",
+      { ...m, ...loc([], [], ["EU"]) },
+      { ...d, ...loc([], [], ["EU"]) },
+      true,
+    ],
+    [
+      "location: description excludes a country",
+      { ...m, ...loc(["US"]) },
+      { ...d, ...loc(["US"], [], [], ["CU"]) },
+      false,
+    ],
+    [
+      "location: form already lists the states",
+      { ...m, ...loc(["US"], ["US-CA", "US-NY"]) },
+      { ...d, ...loc(["US"], ["US-CA"]) },
+      true,
+    ],
+    [
+      "experience: description asks more years",
+      { ...m, type: "min_experience", years: 3, skill: null },
+      { ...d, type: "min_experience", years: 5, skill: null },
+      false,
+    ],
+    [
+      "experience: description asks fewer years",
+      { ...m, type: "min_experience", years: 5, skill: null },
+      { ...d, type: "min_experience", years: 3, skill: null },
+      true,
+    ],
+    [
+      "work authorization: description adds a country",
+      { ...m, type: "work_authorization", countries: ["US"], mode: "any" },
+      { ...d, type: "work_authorization", countries: ["US", "CA"], mode: "any" },
+      false,
+    ],
+    [
+      "language: form without level, description C1",
+      { ...m, type: "language", language: "de", minLevel: null },
+      { ...d, type: "language", language: "de", minLevel: "C1" },
+      false,
+    ],
+    [
+      "salary: form asks expectations, description has a range",
+      { ...m, type: "salary", range: null },
+      { ...d, type: "salary", range: { min: 1, max: 2, currency: "USD", period: "year" } },
+      false,
+    ],
+    [
+      "onsite: the form wins",
+      { ...m, type: "onsite", mode: "hybrid", locations: [] },
+      { ...d, type: "onsite", mode: "onsite", locations: ["NYC"] },
+      true,
+    ],
+    [
+      "different types never",
+      { ...m, type: "sponsorship", sponsorshipAvailable: false },
+      { ...d, type: "min_experience", years: 1, skill: null },
+      false,
+    ],
+  ])("%s → superseded %s", (_n, form, desc, expected) => {
+    expect(formCoversDescription(form, desc)).toBe(expected);
   });
 });

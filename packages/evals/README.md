@@ -36,11 +36,11 @@ The format is in [LABELING_GUIDE.md](LABELING_GUIDE.md). Blank lines and lines s
 |---|---|
 | Type accuracy: the item's set of condition types equals the gold set (both empty is correct; a failed item is wrong; the stored best guess counts for `needs_review`) | ≥ 90 % overall; ≥ 80 % per type with ≥ 15 gold items |
 | Key fields of type-matched items (countries/regions/subdivisions as sets, work-authorization mode, `sponsorshipAvailable`, years, degree level, language and level, clearance country, onsite mode, `requiredAnswer`) | ≥ 85 % |
-| Pre-filter recall: gold requirement sentences that survive the code pre-filter | ≥ 95 % |
+| Pre-filter recall: gold requirement sentences that one kept sentence contains in full | ≥ 95 % |
 | Language detection on `language.jsonl` | ≥ 95 % |
 | Gold items with a condition that the skip list would skip | 0 |
 | Description recall and precision by type per posting; IT title precision/recall/track accuracy | reported |
-| Calibration: lowest threshold at which accepted items are ≥ 95 % type-correct | printed |
+| Calibration on Haiku's first-pass answers: lowest threshold at which accepted items are ≥ 95 % type-correct | printed |
 
 Scores are computed on every row; the gate **binds** only when every row of every set is reviewed and each set has its spec size (300 / 40 / 300 / 25). Until then the result is provisional and never blocks.
 
@@ -50,4 +50,4 @@ Scores are computed on every row; the gate **binds** only when every row of ever
 
 `.github/workflows/evals.yml` runs `--live` on pull requests touching `packages/knockouts/**` or `packages/evals/**` (skips with a notice without the secret), posts `report.md` to the job summary, and uploads `recorded/` and the report as the `eval-recordings` artifact. Commit the refreshed recordings (and `PASSED`) from that artifact, or run `--live` locally with the key and commit them.
 
-`--live` without `DATABASE_URL` caps the run at `EVAL_MAX_USD` (default $1) with an in-memory usage store; with `DATABASE_URL` it uses the production settings and records spend in `llm_usage` under the monthly cap.
+`--live` without `DATABASE_URL` caps the run at `EVAL_MAX_USD` (default $1) with an in-memory usage store, so that spend is not in `llm_usage` (the production cap is $8 of the $10 credit for this reason, D36); with `DATABASE_URL` it uses the production settings and records spend in `llm_usage` under the monthly cap.

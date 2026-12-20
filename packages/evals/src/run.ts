@@ -211,6 +211,7 @@ export async function runEval(opts: RunOptions): Promise<RunResult> {
             status: d.status,
             method: d.method,
             error: d.error,
+            firstPass: d.firstPass,
           });
         } catch (err) {
           if (err instanceof MissingRecordingError) missing.push(err.message);
@@ -265,16 +266,12 @@ export async function runEval(opts: RunOptions): Promise<RunResult> {
     titles: gold.titles.rows.length ? titleScores(gold.titles.rows) : null,
     skipConflicts: skipListConflicts(gold.questions.rows),
   };
+  // Calibrated on Haiku's first-pass answers only: the threshold decides whether that answer is accepted (§8.2).
   const calibrationItems = questionPreds
-    .filter(
-      (p) =>
-        p.conditions !== null &&
-        p.confidence !== null &&
-        (p.method === "llm_small" || p.method === "llm_large"),
-    )
+    .filter((p) => p.firstPass)
     .map((p) => ({
-      confidence: p.confidence as number,
-      correct: typeSet(p.conditions).join() === typeSet(p.gold.conditions).join(),
+      confidence: (p.firstPass as { confidence: number }).confidence,
+      correct: typeSet(p.firstPass?.conditions).join() === typeSet(p.gold.conditions).join(),
     }));
   const calibration = calibrationItems.length ? calibrate(calibrationItems) : null;
   const gate = evaluateGate(scores, provisionalReasons);

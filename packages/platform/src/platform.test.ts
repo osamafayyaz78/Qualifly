@@ -19,6 +19,8 @@ import {
   DEFAULT_PRICES,
   EnvParts,
   gunzip,
+  isProviderAccountError,
+  isTransportFailure,
   loadEnv,
   type R2BucketLike,
   readAnthropicResponse,
@@ -132,7 +134,7 @@ describe("settings", () => {
     } as never;
     const lines: string[] = [];
     const s = createDbSettings(fakeDb, { log: createLogger({ write: (l) => lines.push(l) }) });
-    expect(await s.get("llm.monthly_cap_usd")).toBe(10);
+    expect(await s.get("llm.monthly_cap_usd")).toBe(8); // D36 default
     expect(await s.get("llm.paused")).toBe(false);
     expect(await s.get("llm.confidence_threshold")).toBe(0.7);
     expect(lines.join("")).toContain("llm.monthly_cap_usd");
@@ -218,6 +220,48 @@ describe("LlmClient budget guard", () => {
     const client = createGuardedLlmClient({ transport, usage, settings: createFakeSettings() });
     await expect(client.completeJson(req)).rejects.toMatchObject({ code: "LLM_FAILED" });
     expect(usage.records).toEqual([expect.objectContaining({ ok: false, costUsd: 0 })]);
+  });
+
+  it("marks transport failures with the provider status, and recognises account errors", async () => {
+    const fail = async (err: Error) => {
+      const { transport } = createFakeTransport([err]);
+      const client = createGuardedLlmClient({
+        transport,
+        usage: createFakeUsageStore(),
+        settings: createFakeSettings(),
+      });
+      return client.completeJson(req).catch((e) => e);
+    };
+    const auth = await fail(Object.assign(new Error("invalid x-api-key"), { status: 401 }));
+    expect(auth).toMatchObject({ code: "LLM_FAILED", details: { transport: true, status: 401 } });
+    expect(isProviderAccountError(auth)).toBe(true);
+    expect(isProviderAccountError(await fail(Object.assign(new Error("forbidden"), { status: 403 })))).toBe(
+      true,
+    );
+    const credit = await fail(
+      Object.assign(new Error("Your credit balance is too low to access the Anthropic API"), { status: 400 }),
+    );
+    expect(isProviderAccountError(credit)).toBe(true);
+    expect(
+      isProviderAccountError(await fail(Object.assign(new Error("billing issue"), { status: 402 }))),
+    ).toBe(true);
+    const overloaded = await fail(Object.assign(new Error("overloaded"), { status: 529 }));
+    expect(isProviderAccountError(overloaded)).toBe(false);
+    expect(isTransportFailure(overloaded)).toBe(true);
+    expect(isProviderAccountError(await fail(Object.assign(new Error("bad request"), { status: 400 })))).toBe(
+      false,
+    );
+    expect(isTransportFailure(await fail(new Error("socket hang up")))).toBe(true);
+
+    const { transport } = createFakeTransport(["nope", "still nope"]);
+    const client = createGuardedLlmClient({
+      transport,
+      usage: createFakeUsageStore(),
+      settings: createFakeSettings(),
+    });
+    const invalid = await client.completeJson(req).catch((e) => e);
+    expect(isTransportFailure(invalid)).toBe(false);
+    expect(isProviderAccountError(invalid)).toBe(false);
   });
 
   it("refuses to start with an unpriced model", () => {

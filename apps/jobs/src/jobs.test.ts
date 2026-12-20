@@ -38,7 +38,7 @@ describe.skipIf(!url)("runJob + healthcheck (TEST_DATABASE_URL)", () => {
     );
     expect(result).toMatchObject({
       ok: true,
-      stats: { database: "ok", storage: "ok", llmMonthlyCapUsd: 10 },
+      stats: { database: "ok", storage: "ok", llmMonthlyCapUsd: 8 },
     });
     expect(blobs.keys()).toEqual([]); // the test object was cleaned up
     expect(await readFile(summaryFile, "utf8")).toContain("✅ `healthcheck` succeeded");

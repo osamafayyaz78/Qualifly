@@ -11,6 +11,7 @@ import {
   currencyCode,
   EEA_COUNTRIES,
   EU_COUNTRIES,
+  isAmbiguousPlace,
   languageCode,
   regionCode,
   subdivisionCode,
@@ -58,6 +59,7 @@ function requireCountry(text: string, what: string): string {
 function placeAsCountryOrRegion(
   text: string,
 ): { country?: string; region?: Region; subdivision?: string } | null {
+  if (isAmbiguousPlace(text)) fail(`ambiguous place "${text}" (country or state?)`);
   const c = countryCode(text);
   if (c) return { country: c };
   const r = regionCode(text);
@@ -75,19 +77,34 @@ function mapOne(
   switch (raw.type) {
     case "work_authorization": {
       const countries: string[] = [];
+      let blocs = 0;
+      let others = 0;
       for (const text of raw.countries) {
         const c = countryCode(text);
         if (c) {
           countries.push(c);
+          others++;
           continue;
         }
+        if (isAmbiguousPlace(text)) fail(`ambiguous country "${text}"`);
         const r = regionCode(text);
-        if (r === "EU") countries.push(...EU_COUNTRIES);
-        else if (r === "EEA") countries.push(...EEA_COUNTRIES);
-        else if (r === "UK") countries.push("GB");
-        else fail(`unknown work-authorization country "${text}"`);
+        if (r === "EU" || r === "EEA") {
+          countries.push(...(r === "EU" ? EU_COUNTRIES : EEA_COUNTRIES));
+          blocs++;
+        } else if (r === "UK") {
+          countries.push("GB");
+          others++;
+        } else fail(`unknown work-authorization country "${text}"`);
       }
-      return { ...base, type: "work_authorization", countries: uniq(countries), mode: raw.mode };
+      // A bloc means "any member state". "all" with a bloc plus anything else can't be expressed: never guessed.
+      if (blocs > 0 && raw.mode === "all" && (others > 0 || blocs > 1))
+        fail('work authorization "all" over a region and other places');
+      return {
+        ...base,
+        type: "work_authorization",
+        countries: uniq(countries),
+        mode: blocs > 0 ? "any" : raw.mode,
+      };
     }
     case "sponsorship":
       return { ...base, type: "sponsorship", sponsorshipAvailable: raw.sponsorshipAvailable };
@@ -107,11 +124,19 @@ function mapOne(
         if (r) regions.push(r);
         else add(placeAsCountryOrRegion(text) ?? fail(`unknown region "${text}"`));
       }
+      const ambiguousNames: string[] = [];
       for (const text of raw.allowed.subdivisions) {
         const s = subdivisionCode(text);
         if (s) subdivisions.push(s);
         else unknownSubdivisions.push(text);
+        if (s && !/^[A-Z]{2}$/.test(text.trim()) && isAmbiguousPlace(text)) ambiguousNames.push(text);
       }
+      // "Georgia" is the US state only next to other US states; alone it could be the country.
+      if (
+        ambiguousNames.length > 0 &&
+        subdivisions.filter((x) => x.startsWith("US-")).length <= ambiguousNames.length
+      )
+        fail(`ambiguous subdivision "${ambiguousNames[0]}" (state or country?)`);
       // A subdivision implies its country.
       for (const s of subdivisions) countries.push(subdivisionCountry(s));
       const excluded = raw.excludedCountries.map((t) => requireCountry(t, "excluded country"));

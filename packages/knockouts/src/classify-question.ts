@@ -39,6 +39,8 @@ export interface QuestionDecision extends ItemDecision {
   escalated: boolean;
   mappingFailure: boolean;
   llmCalls: number;
+  /** Haiku's mapped answer, whatever happened next; the evals calibrate the threshold on it (§8.2). */
+  firstPass: { confidence: number; conditions: Condition[] } | null;
 }
 
 export interface QuestionOutcome extends QuestionDecision {
@@ -60,6 +62,7 @@ const base = (): Omit<QuestionDecision, "status"> => ({
   escalated: false,
   mappingFailure: false,
   llmCalls: 0,
+  firstPass: null,
 });
 
 type Attempt =
@@ -144,6 +147,7 @@ export async function decideQuestion(ctx: DecideContext, q: QuestionRow): Promis
   out.llmCalls++;
   const small = await callModel(ctx, q, "small");
   if (!small.ok) return { ...out, error: small.error, mappingFailure: small.mapping };
+  out.firstPass = { confidence: small.confidence, conditions: small.conditions };
   if (small.confidence >= ctx.threshold) {
     return { ...out, ...accepted(small), status: "classified", method: "llm_small" };
   }
@@ -214,11 +218,15 @@ export async function classifyQuestion(
   const now = deps.now?.() ?? new Date();
   let attempts = q.attempts;
   let status = d.status;
+  let method = d.method;
   if (d.error) {
     attempts += 1;
-    if (attempts >= MAX_ATTEMPTS) status = "needs_review";
+    if (attempts >= MAX_ATTEMPTS) {
+      status = "needs_review";
+      method = "failed_attempts";
+    }
   }
-  const outcome: QuestionOutcome = { ...d, status, questionId: q.id, attempts };
+  const outcome: QuestionOutcome = { ...d, status, method, questionId: q.id, attempts };
 
   await deps.db
     .update(questions)
@@ -228,7 +236,9 @@ export async function classifyQuestion(
             status,
             attempts,
             lastError: d.error,
-            ...(status === "needs_review" ? { classifiedAt: now, promptVersion: d.promptVersion } : {}),
+            ...(status === "needs_review"
+              ? { classifiedAt: now, promptVersion: d.promptVersion, method }
+              : {}),
           }
         : {
             status,

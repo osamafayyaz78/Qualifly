@@ -1,22 +1,23 @@
 /**
  * Extracting hard requirements from a description (Spec 02 §7.5, Q3, Q4, Q8): code pre-filter → Haiku on the kept
- * sentences → exact-quote, strength and mapping checks → low-confidence requirements re-sent one sentence at a time
- * to Sonnet → stored as de-duplicated `questions` rows with source `description`, linked to the posting.
+ * sentences → exact-quote, strength, place-in-sentence and mapping checks → low-confidence sentences re-sent one at a
+ * time to Sonnet → stored as de-duplicated `questions` rows with source `description`, keyed by the whole kept
+ * sentence (D35) so a short quote ("This role is remote") can never carry another posting's conditions.
  *
  * `decideDescription` needs no database (the evals replay it); `extractDescription` stores the result.
  */
-import { KNOCKOUT_TAXONOMY_VERSION, newId } from "@qualifly/core";
+import { type Condition, KNOCKOUT_TAXONOMY_VERSION, newId } from "@qualifly/core";
 import { and, eq, inArray, postingQuestions, questions, sql } from "@qualifly/db";
 import type { LlmClient } from "@qualifly/platform";
 import { mapConditions } from "./map-conditions";
-import { collapseWhitespace, findQuote, prefilter } from "./prefilter";
+import { collapseWhitespace, findQuote, normalizeQuote, prefilter } from "./prefilter";
 import {
   DESCRIPTION_SYSTEM_PROMPT,
   PROMPT_VERSION,
   renderDescriptionPrompt,
   renderSentencePrompt,
 } from "./prompts/description";
-import { RawDescriptionResult, type RawRequirement } from "./raw-schema";
+import { type RawCondition, RawDescriptionResult, type RawRequirement } from "./raw-schema";
 import {
   type Counters,
   errorMessage,
@@ -35,9 +36,9 @@ export interface ExtractContext {
 }
 
 export interface RequirementDecision extends ItemDecision {
-  /** The quote as stored (whitespace collapsed). */
+  /** The row's text and key: the whole kept sentence containing the quote, whitespace-collapsed (D35). */
   text: string;
-  /** The kept sentence that contains the quote. */
+  /** The kept sentence as split by the pre-filter. */
   sentence: string;
   status: "classified" | "needs_review";
   escalated: boolean;
@@ -92,18 +93,48 @@ async function call(ctx: ExtractContext, tier: "small" | "large", prompt: string
 type Checked =
   | {
       kind: "ok";
+      /** The whole kept sentence, whitespace-collapsed: the row's text and key (D35). */
       text: string;
       sentence: string;
-      decision: Omit<RequirementDecision, "text" | "sentence" | "status" | "escalated">;
+      conditions: Condition[];
+      confidence: number;
     }
-  | { kind: "quote_rejected" | "preferred" }
+  | { kind: "quote_rejected" | "preferred" | "place_not_in_sentence" }
   | { kind: "mapping"; error: string };
 
-function check(r: RawRequirement, kept: string[], ctx: ExtractContext, model: string): Checked {
+/** Place strings the model wrote; each must appear in the sentence (D35), so a quote can't carry another's places. */
+function placeStrings(raw: RawCondition[]): string[] {
+  const out: string[] = [];
+  for (const c of raw) {
+    if (c.type === "work_authorization") out.push(...c.countries);
+    else if (c.type === "location")
+      out.push(
+        ...c.allowed.countries,
+        ...c.allowed.regions,
+        ...c.allowed.subdivisions,
+        ...c.excludedCountries,
+      );
+    else if (c.type === "clearance") out.push(c.country);
+  }
+  return out;
+}
+
+/** Case-insensitive match of `needle` as whole words ("US" is not found in "must"). */
+function containsWord(haystack: string, needle: string): boolean {
+  const n = normalizeQuote(needle).toLowerCase();
+  if (!n) return false;
+  const h = normalizeQuote(haystack).toLowerCase();
+  const escaped = n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(?:^|[^\\p{L}\\p{N}])${escaped}(?:$|[^\\p{L}\\p{N}])`, "u").test(h);
+}
+
+function check(r: RawRequirement, kept: string[], ctx: ExtractContext): Checked {
   const sentence = findQuote(r.quote, kept);
   if (!sentence) return { kind: "quote_rejected" };
   if (r.strength === "preferred") return { kind: "preferred" };
-  const text = collapseWhitespace(r.quote);
+  const text = collapseWhitespace(sentence);
+  if (placeStrings(r.conditions).some((p) => !containsWord(text, p)))
+    return { kind: "place_not_in_sentence" };
   const mapped = mapConditions(r.conditions, {
     source: "description",
     sourceText: text,
@@ -111,24 +142,60 @@ function check(r: RawRequirement, kept: string[], ctx: ExtractContext, model: st
     threshold: ctx.threshold,
   });
   if (!mapped.ok) return { kind: "mapping", error: mapped.error };
+  return { kind: "ok", text, sentence, conditions: mapped.conditions, confidence: mapped.confidence };
+}
+
+function tally(out: DescriptionDecision, c: Checked): void {
+  if (c.kind === "quote_rejected" || c.kind === "place_not_in_sentence") out.quoteRejected++;
+  else if (c.kind === "preferred") out.droppedPreferred++;
+  else if (c.kind === "mapping") out.mappingFailures++;
+}
+
+/** Conditions of several valid items of one sentence, without exact duplicates; the lowest confidence wins. */
+function merge(items: Array<Extract<Checked, { kind: "ok" }>>): {
+  conditions: Condition[];
+  confidence: number;
+} {
+  const confidence = Math.min(...items.map((i) => i.confidence));
+  const seen = new Set<string>();
+  const conditions: Condition[] = [];
+  for (const c of items.flatMap((i) => i.conditions)) {
+    const withConf = { ...c, confidence };
+    const key = JSON.stringify({ ...withConf, confidence: 0 });
+    if (seen.has(key)) continue;
+    seen.add(key);
+    conditions.push(withConf);
+  }
+  return { conditions, confidence };
+}
+
+function requirement(
+  text: string,
+  sentence: string,
+  merged: { conditions: Condition[]; confidence: number },
+  model: string,
+  status: RequirementDecision["status"],
+  method: "llm_small" | "llm_large",
+  escalated: boolean,
+  note: string | null = null,
+): RequirementDecision {
   return {
-    kind: "ok",
     text,
     sentence,
-    decision: {
-      method: null,
-      isScreening: true,
-      conditions: mapped.conditions,
-      confidence: mapped.confidence,
-      model,
-      promptVersion: PROMPT_VERSION,
-      error: null,
-      note: null,
-    },
+    status,
+    method,
+    escalated,
+    isScreening: true,
+    conditions: merged.conditions,
+    confidence: merged.confidence,
+    model,
+    promptVersion: PROMPT_VERSION,
+    error: null,
+    note,
   };
 }
 
-/** The extraction decision for one description. Throws only budget stops and unexpected errors. */
+/** The extraction decision for one description. Throws only budget/run stops and unexpected errors. */
 export async function decideDescription(
   ctx: ExtractContext,
   descriptionText: string | null,
@@ -152,87 +219,82 @@ export async function decideDescription(
   if (!first.ok) return { ...out, kind: "failed", error: first.error };
   out.kind = "extracted";
 
-  const seen = new Set<string>();
+  // Group valid items by their whole sentence (D35): one row per sentence, in the order the model returned them.
+  const bySentence = new Map<string, Array<Extract<Checked, { kind: "ok" }>>>();
   for (const r of first.value.requirements) {
-    const c = check(r, sentences, ctx, first.model);
-    if (c.kind === "quote_rejected") out.quoteRejected++;
-    else if (c.kind === "preferred") out.droppedPreferred++;
-    else if (c.kind === "mapping") out.mappingFailures++;
+    const c = check(r, sentences, ctx);
+    tally(out, c);
     if (c.kind !== "ok") continue;
-    const key = c.text.toLowerCase();
-    if (seen.has(key)) continue;
-    seen.add(key);
+    const group = bySentence.get(c.text) ?? [];
+    group.push(c);
+    bySentence.set(c.text, group);
+  }
 
-    if ((c.decision.confidence ?? 0) >= ctx.threshold) {
-      out.requirements.push({
-        ...c.decision,
-        text: c.text,
-        sentence: c.sentence,
-        status: "classified",
-        method: "llm_small",
-        escalated: false,
-      });
+  for (const [text, items] of bySentence) {
+    const sentence = (items[0] as Extract<Checked, { kind: "ok" }>).sentence;
+    const merged = merge(items);
+    if (merged.confidence >= ctx.threshold) {
+      out.requirements.push(
+        requirement(text, sentence, merged, first.model, "classified", "llm_small", false),
+      );
       continue;
     }
-
-    // Step 4: re-send this one sentence to Sonnet.
+    // Step 4: re-send this one sentence to Sonnet; every valid item it returns for the sentence is kept.
     out.escalated++;
     out.llmCalls++;
-    const lowGuess: RequirementDecision = {
-      ...c.decision,
-      text: c.text,
-      sentence: c.sentence,
-      status: "needs_review",
-      method: "llm_small",
-      escalated: true,
-    };
-    const second = await call(ctx, "large", renderSentencePrompt(c.sentence));
+    const second = await call(ctx, "large", renderSentencePrompt(sentence));
     if (!second.ok) {
-      out.requirements.push({ ...lowGuess, note: truncate(`escalation failed: ${second.error}`) });
+      out.requirements.push(
+        requirement(
+          text,
+          sentence,
+          merged,
+          first.model,
+          "needs_review",
+          "llm_small",
+          true,
+          truncate(`escalation failed: ${second.error}`),
+        ),
+      );
       continue;
     }
-    let best: Extract<Checked, { kind: "ok" }> | null = null;
+    const valid: Array<Extract<Checked, { kind: "ok" }>> = [];
     let sawPreferred = false;
     for (const r2 of second.value.requirements) {
-      const c2 = check(r2, [c.sentence], ctx, second.model);
-      if (c2.kind === "ok") {
-        best = c2;
-        break;
+      const c2 = check(r2, [sentence], ctx);
+      if (c2.kind === "ok") valid.push(c2);
+      else {
+        if (c2.kind === "preferred") sawPreferred = true;
+        tally(out, c2);
       }
-      if (c2.kind === "preferred") sawPreferred = true;
-      if (c2.kind === "mapping") out.mappingFailures++;
-      if (c2.kind === "quote_rejected") out.quoteRejected++;
     }
-    if (!best) {
-      // Sonnet found no required item in the sentence: it is not stored.
-      if (sawPreferred || second.value.requirements.length === 0) {
-        if (sawPreferred) out.droppedPreferred++;
-        continue;
-      }
-      out.requirements.push(lowGuess);
+    if (valid.length === 0) {
+      // Sonnet found no required item in the sentence (or only a preferred one): it is not stored.
+      if (sawPreferred || second.value.requirements.length === 0) continue;
+      out.requirements.push(
+        requirement(text, sentence, merged, first.model, "needs_review", "llm_small", true),
+      );
       continue;
     }
-    // Stored under the first pass's quote, so the same sentence is one row however it was escalated.
-    out.requirements.push({
-      ...best.decision,
-      text: c.text,
-      sentence: c.sentence,
-      status: (best.decision.confidence ?? 0) >= ctx.threshold ? "classified" : "needs_review",
-      method: "llm_large",
-      conditions: (best.decision.conditions ?? []).map((cond) =>
-        cond.type === "other_required"
-          ? { ...cond, sourceText: c.text, questionText: c.text }
-          : { ...cond, sourceText: c.text },
+    const m2 = merge(valid);
+    out.requirements.push(
+      requirement(
+        text,
+        sentence,
+        m2,
+        second.model,
+        m2.confidence >= ctx.threshold ? "classified" : "needs_review",
+        "llm_large",
+        true,
       ),
-      escalated: true,
-    });
+    );
   }
   return out;
 }
 
-/** sha256 hex of "description\n" + lower-cased, whitespace-collapsed quote (§6.3). */
-export function descriptionTextHash(quote: string): Promise<string> {
-  return sha256Hex(`description\n${collapseWhitespace(quote).toLowerCase()}`);
+/** sha256 hex of "description\n" + the lower-cased, whitespace-collapsed sentence (§6.3, D35). */
+export function descriptionTextHash(sentence: string): Promise<string> {
+  return sha256Hex(`description\n${collapseWhitespace(sentence).toLowerCase()}`);
 }
 
 /** Inserts or reuses the requirement's row; returns its id. */
@@ -318,6 +380,7 @@ export function countDescription(c: Counters, d: DescriptionDecision, stored: nu
   if (d.kind === "extracted") c.descriptionsExtracted++;
   c.requirementsStored += stored;
   c.requirementsDroppedPreferred += d.droppedPreferred;
+  c.requirementsEscalated += d.escalated;
   c.quoteRejected += d.quoteRejected;
   c.mappingFailures += d.mappingFailures;
 }

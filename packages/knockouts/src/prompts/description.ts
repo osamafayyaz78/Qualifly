@@ -4,7 +4,7 @@
  */
 import { CONDITION_SHAPES_TEXT, EVIDENCE_RULES_TEXT, KNOCKOUT_TYPES_TEXT } from "./shared";
 
-export const PROMPT_VERSION = "description-2026-12-19.1";
+export const PROMPT_VERSION = "description-2026-12-20.1";
 
 export const DESCRIPTION_SYSTEM_PROMPT = `You structure job descriptions for Qualifly, a site that tells job seekers which requirement is likely to reject them before they apply. You never decide whether a person passes. You only find the hard requirements a description states and turn each into structured conditions; code makes every decision from them.
 
@@ -12,10 +12,10 @@ You receive numbered sentences taken from one job description (only sentences th
 
 ## What to return
 
-- Quote exactly. "quote" must be copied character for character from one numbered sentence (without its number). Do not paraphrase, fix typos, join sentences or add words. Quoting part of a sentence is fine when the rest is unrelated.
-- One requirement per sentence. If a sentence states several conditions, put them all in that requirement's "conditions" (at most 4).
+- Quote the whole sentence exactly. "quote" must be one numbered sentence copied character for character, complete, without its number. Do not shorten it, paraphrase, fix typos, join sentences or add words.
+- One requirement per sentence. If a sentence states several conditions, put them all in that requirement's "conditions" (at most 4). Every place you write in a condition must appear in that sentence.
 - At most 20 requirements. If there are more, keep the strongest knockouts: work authorization, sponsorship, location, clearance, on-site, time zone, experience, degree.
-- strength is "required" for must-haves and "preferred" for nice-to-haves ("preferred", "a plus", "bonus", "ideally", "nice to have"). When one sentence says "5+ years required, 7 preferred", return the required part only: years 5, strength "required".
+- strength is "required" for must-haves and "preferred" for nice-to-haves ("preferred", "a plus", "bonus", "ideally", "nice to have"). When one sentence says "5+ years required, 7 preferred", return the whole sentence with the required part only: years 5, strength "required".
 - Skills and duties ("experience with React", "you will design APIs") are not requirements unless they state a number of years, a degree, a certification, or a language.
 - Benefits, perks, equal-opportunity statements and company facts are not requirements. A salary range is returned as a salary condition with strength "required" (it is informational).
 - A statement that sponsorship is or is not offered is a sponsorship condition with true or false.
@@ -40,7 +40,7 @@ Example input:
 3. Experience with Terraform is a plus.
 
 Example output:
-{"requirements":[{"quote":"You must be authorized to work in the United States; we are unable to sponsor visas.","strength":"required","conditions":[{"type":"work_authorization","countries":["United States"],"mode":"any"},{"type":"sponsorship","sponsorshipAvailable":false}],"confidence":0.95},{"quote":"5+ years of backend experience required","strength":"required","conditions":[{"type":"min_experience","years":5,"skill":"backend"}],"confidence":0.9}]}`;
+{"requirements":[{"quote":"You must be authorized to work in the United States; we are unable to sponsor visas.","strength":"required","conditions":[{"type":"work_authorization","countries":["United States"],"mode":"any"},{"type":"sponsorship","sponsorshipAvailable":false}],"confidence":0.95},{"quote":"5+ years of backend experience required, 7+ preferred.","strength":"required","conditions":[{"type":"min_experience","years":5,"skill":"backend"}],"confidence":0.9}]}`;
 
 /** The user message for the first pass: kept sentences, numbered from 1. */
 export function renderDescriptionPrompt(sentences: string[]): string {

@@ -112,6 +112,24 @@ describe.skipIf(!url)("normalize command (TEST_DATABASE_URL)", () => {
     expect(ran).toBe(false);
   });
 
+  it("adds a summary line when the run stopped early", async () => {
+    const summaryFile = join(await mkdtemp(join(tmpdir(), "jobs-")), "summary.md");
+    const cmd = makeNormalizeCommand({
+      llm: createFakeLlmClient([], { settings: createFakeSettings() }).client,
+      normalize: (async () =>
+        ({
+          budgetPaused: true,
+          providerStopped: true,
+          stopReason: "LLM provider: provider refused the account: invalid x-api-key",
+        }) as NormalizeStats) as never,
+    });
+    const result = await runJob("normalize-stop-test", cmd, base(), [], { summaryFile });
+    expect(result).toMatchObject({ ok: true, stats: { providerStopped: true } });
+    const md = await readFile(summaryFile, "utf8");
+    expect(md).toContain("⚠️ **Normalize stopped early:** LLM provider: provider refused the account");
+    expect(md).toContain("`budget_paused`");
+  });
+
   it("normalizes one posting end to end, records the 7.9 stats and lists needs-review questions in the summary", async () => {
     const companyId = newId();
     await db()
@@ -206,6 +224,10 @@ describe.skipIf(!url)("normalize command (TEST_DATABASE_URL)", () => {
       "budgetPaused",
       "timeLimitHit",
       "durationMs",
+      "requirementsEscalated",
+      "providerStopped",
+      "stopReason",
+      "overridesRemoved",
     ])
       expect(result.stats, key).toHaveProperty(key);
     const [row] = await db().select().from(jobRuns).where(eq(jobRuns.kind, kind));

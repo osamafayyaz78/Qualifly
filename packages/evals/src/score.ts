@@ -40,6 +40,8 @@ export interface QuestionPrediction {
   status: "classified" | "needs_review" | "pending";
   method: string | null;
   error?: string | null;
+  /** Haiku's first-pass answer (LLM items only), for calibration. */
+  firstPass?: { confidence: number; conditions: Condition[] } | null;
 }
 
 /** Key fields compared for one pair of conditions of the same type (§8.2). */
@@ -244,7 +246,8 @@ export function prefilterRecall(golds: Array<GoldDescription & { id: string }>):
     for (const r of g.requirements) {
       sentences++;
       const s = normalizeQuote(r.sentence);
-      if (keptSentences.some((k) => k.includes(s) || s.includes(k))) kept++;
+      // Kept only when one kept sentence contains the whole gold sentence (a short fragment inside it is not enough).
+      if (keptSentences.some((k) => k.includes(s))) kept++;
       else missed.push({ id: g.id, sentence: r.sentence });
     }
   }

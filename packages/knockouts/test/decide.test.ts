@@ -255,7 +255,7 @@ describe("decideQuestion (§7.4)", () => {
 const AUTH = "You must be authorized to work in the United States.";
 const YEARS = "5+ years of backend experience required, 7 preferred.";
 const NICE = "Experience with Terraform is a plus and a certification is nice to have.";
-const LONDON = "This role requires you to be based in Greater London or within commuting distance.";
+const LONDON = "This role requires you to be based in Greater London, UK or within commuting distance.";
 
 describe("decideDescription (§7.5)", () => {
   const description = englishDescription(AUTH, YEARS, NICE);
@@ -292,13 +292,13 @@ describe("decideDescription (§7.5)", () => {
     });
     expect(d.requirements.map((r) => [r.text, r.status, r.method])).toEqual([
       [AUTH, "classified", "llm_small"],
-      ["5+ years of backend experience required", "classified", "llm_small"],
+      [YEARS, "classified", "llm_small"],
     ]);
     expect(d.requirements[1]?.conditions?.[0]).toMatchObject({
       type: "min_experience",
       years: 5,
       source: "description",
-      sourceText: "5+ years of backend experience required",
+      sourceText: YEARS,
     });
     expect(calls).toEqual([
       expect.objectContaining({
@@ -322,13 +322,19 @@ describe("decideDescription (§7.5)", () => {
     const { ctx, calls } = setup((c) => {
       if (c.tier === "small")
         return {
-          requirements: [
-            req(AUTH, [{ ...WA_US, countries: ["US"] }], 0.5),
-            req("based in Greater London", [londonCond], 0.9),
-          ],
+          requirements: [req(AUTH, [WA_US], 0.5), req("based in Greater London", [londonCond], 0.9)],
         };
       if (c.prompt.includes("authorized")) return { requirements: [req(AUTH, [WA_US], 0.92)] };
-      return { requirements: [req(LONDON, [londonCond], 0.95)] };
+      return {
+        requirements: [
+          req(LONDON, [londonCond], 0.95),
+          req(
+            "within commuting distance",
+            [{ type: "onsite", mode: "hybrid", locations: ["Greater London"] }],
+            0.9,
+          ),
+        ],
+      };
     });
     const d = await decideDescription(ctx, englishDescription(AUTH, LONDON));
     expect(calls.map((c) => [c.tier, c.prompt])).toEqual([
@@ -340,12 +346,53 @@ describe("decideDescription (§7.5)", () => {
     expect(d.escalated).toBe(2);
     expect(d.requirements.map((r) => [r.text, r.status, r.method])).toEqual([
       [AUTH, "classified", "llm_large"],
-      ["based in Greater London", "needs_review", "llm_large"],
+      [LONDON, "needs_review", "llm_large"],
     ]);
-    expect(d.requirements[1]?.conditions?.[0]).toMatchObject({
-      sourceText: "based in Greater London",
-      allowedCountries: ["GB"],
+    // Stored by the whole sentence (D35), with every valid item Sonnet returned for it.
+    expect(d.requirements[1]?.conditions).toEqual([
+      expect.objectContaining({
+        type: "location",
+        sourceText: LONDON,
+        allowedCountries: ["GB"],
+        confidence: 0.69,
+      }),
+      expect.objectContaining({ type: "onsite", sourceText: LONDON, confidence: 0.69 }),
+    ]);
+  });
+
+  it("stores the whole sentence for a partial quote and rejects places the sentence does not contain (D35)", async () => {
+    const EU = "This role is remote within the EU or UK.";
+    const remoteEu = {
+      type: "location",
+      allowed: { countries: [], regions: ["EU", "UK"], subdivisions: [] },
+      excludedCountries: [],
+    };
+    const { ctx } = setup(() => ({
+      requirements: [
+        req("This role is remote", [remoteEu], 0.9),
+        req(AUTH, [{ ...WA_US, countries: ["US"] }], 0.9),
+      ],
+    }));
+    const d = await decideDescription(ctx, englishDescription(EU, AUTH));
+    expect(d.requirements.map((r) => r.text)).toEqual([EU]);
+    expect(d.requirements[0]?.conditions?.[0]).toMatchObject({
+      sourceText: EU,
+      allowedRegions: ["EU", "UK"],
     });
+    expect(d.quoteRejected).toBe(1); // "US" is not in the authorization sentence ("must" does not count)
+  });
+
+  it("merges several first-pass items of one sentence into one row", async () => {
+    const { ctx } = setup(() => ({
+      requirements: [
+        req("You must be authorized to work in the United States", [WA_US], 0.9),
+        req(AUTH, [{ type: "sponsorship", sponsorshipAvailable: false }], 0.8),
+      ],
+    }));
+    const d = await decideDescription(ctx, englishDescription(AUTH));
+    expect(d.requirements).toHaveLength(1);
+    expect(d.requirements[0]).toMatchObject({ text: AUTH, confidence: 0.8, status: "classified" });
+    expect(d.requirements[0]?.conditions?.map((c) => c.type)).toEqual(["work_authorization", "sponsorship"]);
   });
 
   it("drops a requirement Sonnet calls preferred, and keeps the first guess for review when Sonnet fails", async () => {

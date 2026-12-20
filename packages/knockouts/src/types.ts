@@ -1,6 +1,6 @@
 import type { Condition } from "@qualifly/core";
 import type { ClassificationMethod, Db, QuestionOption, QuestionStatus } from "@qualifly/db";
-import type { LlmClient, Logger, Settings } from "@qualifly/platform";
+import { isProviderAccountError, type LlmClient, type Logger, type Settings } from "@qualifly/platform";
 import type { Override } from "./overrides";
 
 /** Everything classification needs (Spec 02 §5.4). */
@@ -57,6 +57,8 @@ export interface Counters {
   descriptionsNoCandidates: number;
   requirementsStored: number;
   requirementsDroppedPreferred: number;
+  /** Description sentences re-sent to Sonnet (§7.5 step 4). */
+  requirementsEscalated: number;
   quoteRejected: number;
   mappingFailures: number;
 }
@@ -73,6 +75,7 @@ export function emptyCounters(): Counters {
     descriptionsNoCandidates: 0,
     requirementsStored: 0,
     requirementsDroppedPreferred: 0,
+    requirementsEscalated: 0,
     quoteRejected: 0,
     mappingFailures: 0,
   };
@@ -94,8 +97,28 @@ export function isBudgetStop(err: unknown): boolean {
   return code === "LLM_BUDGET_EXHAUSTED" || code === "LLM_PAUSED";
 }
 
-/** Failures of one call that are retried on a later run (§7.4 step 7). Anything else (e.g. the database) throws. */
+/**
+ * A provider-wide failure that stops the run like a budget pause (D36): an authentication, permission or credit
+ * error, or the 5th transport failure in a row in one run. No item is charged an attempt for it.
+ */
+export class ProviderStop extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "ProviderStop";
+  }
+}
+
+/** Budget stops and provider-wide stops: the run stops starting work and pauses the rest. */
+export function isRunStop(err: unknown): boolean {
+  return isBudgetStop(err) || err instanceof ProviderStop || isProviderAccountError(err);
+}
+
+/**
+ * Failures of one call that are retried on a later run (§7.4 step 7). Anything else (the database, a run stop)
+ * throws.
+ */
 export function isCallFailure(err: unknown): boolean {
+  if (isRunStop(err)) return false;
   const code = (err as { code?: unknown } | null)?.code;
   return code === "LLM_FAILED" || code === "UPSTREAM_FAILED" || code === "RATE_LIMITED";
 }

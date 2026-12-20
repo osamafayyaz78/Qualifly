@@ -40,8 +40,8 @@ const updatedAt = () => ts("updated_at").notNull().defaultNow();
 export type NormalizationStatus = "pending" | "done" | "failed" | "budget_paused" | "skipped";
 /** Detected posting language (Spec 02 §7.1); null until detected. */
 export type PostingLanguage = "en" | "other";
-/** How a question's conditions were decided (Spec 02 §6.1); null while pending. */
-export type ClassificationMethod = "skip_rule" | "override" | "llm_small" | "llm_large";
+/** How a question's conditions were decided (Spec 02 §6.1); null while pending. `failed_attempts`: review after 3 failed runs. */
+export type ClassificationMethod = "skip_rule" | "override" | "llm_small" | "llm_large" | "failed_attempts";
 export type PostingEventType = "opened" | "edited" | "closed" | "reopened" | "reposted";
 export type QuestionStatus = "pending" | "classified" | "needs_review";
 export type InboundEmailKind = "confirmation" | "rejection" | "other";
@@ -108,6 +108,8 @@ export const postings = pgTable(
     language: text("language").$type<PostingLanguage>(),
     /** Spec 02 §7.5: failed description-extraction runs in a row; `failed` after 3. */
     normalizationAttempts: integer("normalization_attempts").notNull().default(0),
+    /** When the last failed extraction was counted; attempts older than last_changed_at no longer count. */
+    normalizationAttemptedAt: ts("normalization_attempted_at"),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
   },

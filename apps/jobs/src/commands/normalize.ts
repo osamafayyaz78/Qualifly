@@ -95,6 +95,12 @@ export function makeNormalizeCommand(
       { db: ctx.db, llm, settings: ctx.settings, log: ctx.log, jobRunId: ctx.jobRunId },
       opts,
     );
+    if (stats.stopReason) {
+      const rest = stats.budgetPaused
+        ? " The remaining postings are `budget_paused` and continue on the next run."
+        : "";
+      ctx.addSummary(`> ⚠️ **Normalize stopped early:** ${cell(stats.stopReason)}.${rest}\n`);
+    }
     const [count] = await ctx.db
       .select({ n: sql<number>`count(*)::int` })
       .from(questions)

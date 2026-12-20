@@ -24,7 +24,8 @@ export const SETTING_DEFAULTS: SettingValues = {
   "sources.ashby.enabled": true,
   "sources.workable.enabled": true,
   "llm.paused": false,
-  "llm.monthly_cap_usd": 10,
+  // D36: $8 of the $10 prepaid credit, leaving room for live evals (their spend is not in llm_usage).
+  "llm.monthly_cap_usd": 8,
   "llm.confidence_threshold": 0.7,
   "llm.concurrency": 8,
   "normalize.max_minutes": 45,

@@ -15,9 +15,14 @@ import { englishDescription } from "./helpers";
 
 describe("detectLanguage", () => {
   it("treats a posting that announces an English version as English", () => {
-    const french = Array.from({ length: 450 }, () => "nous cherchons une personne passionnée par le développement").join(" ");
+    const french = Array.from(
+      { length: 450 },
+      () => "nous cherchons une personne passionnée par le développement",
+    ).join(" ");
     expect(detectLanguage(french)).toBe("other");
-    expect(detectLanguage(`**English version below** ${french} English version: we are looking for you`)).toBe("en");
+    expect(
+      detectLanguage(`**English version below** ${french} English version: we are looking for you`),
+    ).toBe("en");
   });
 
   const en = englishDescription("You must be authorized to work in the United States.");

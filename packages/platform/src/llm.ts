@@ -278,6 +278,7 @@ export function createGuardedLlmClient(opts: {
           "LLM_FAILED",
           `LLM request failed: ${err instanceof Error ? err.message : err}`,
           502,
+          transportFailureDetails(err),
         );
       }
 
@@ -314,6 +315,43 @@ export function createGuardedLlmClient(opts: {
       return (await completeJsonWithMeta(req)).value;
     },
   };
+}
+
+/** `details` of an LLM_FAILED raised by the transport (not by validation): the provider's HTTP status, if any. */
+export interface TransportFailureDetails {
+  transport: true;
+  status: number | null;
+}
+
+function transportFailureDetails(err: unknown): TransportFailureDetails {
+  const status = (err as { status?: unknown } | null)?.status;
+  return { transport: true, status: typeof status === "number" ? status : null };
+}
+
+/**
+ * True for provider errors that no retry of another item can fix: authentication or permission (401/403), or an
+ * exhausted credit balance / billing problem (400/402 whose message mentions credit or billing). Spec 02 stops the
+ * whole run on these instead of counting them against items.
+ */
+export function isProviderAccountError(err: unknown): boolean {
+  const e = err as { code?: unknown; details?: unknown; message?: unknown } | null;
+  if (e?.code !== "LLM_FAILED") return false;
+  const d = e.details as Partial<TransportFailureDetails> | undefined;
+  if (!d?.transport) return false;
+  const message = typeof e.message === "string" ? e.message : "";
+  if (d.status === 401 || d.status === 403) return true;
+  if ((d.status === 400 || d.status === 402 || d.status === null) && /credit balance|billing/i.test(message))
+    return true;
+  return false;
+}
+
+/** True for an LLM_FAILED raised by the transport (network, provider error), not by JSON validation. */
+export function isTransportFailure(err: unknown): boolean {
+  const e = err as { code?: unknown; details?: unknown } | null;
+  return (
+    e?.code === "LLM_FAILED" &&
+    Boolean((e.details as Partial<TransportFailureDetails> | undefined)?.transport)
+  );
 }
 
 function parseJson(text: string): { ok: true; value: unknown } | { ok: false } {

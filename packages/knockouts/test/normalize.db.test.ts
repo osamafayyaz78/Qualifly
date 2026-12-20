@@ -204,6 +204,10 @@ describe.skipIf(!testDbUrl)("normalizeAll (TEST_DATABASE_URL)", () => {
       descriptionsNoCandidates: 0,
       requirementsStored: 4,
       requirementsDroppedPreferred: 0,
+      requirementsEscalated: 0,
+      providerStopped: false,
+      stopReason: null,
+      overridesRemoved: 0,
       quoteRejected: 0,
       mappingFailures: 0,
       budgetPaused: false,
@@ -220,7 +224,8 @@ describe.skipIf(!testDbUrl)("normalizeAll (TEST_DATABASE_URL)", () => {
     const cached = await db.select().from(llmUsage).where(eq(llmUsage.jobRunId, jobRunId));
     expect(cached.every((u) => u.cacheReadTokens === 900)).toBe(true);
 
-    // Precedence (§7.7): B's description sponsorship is superseded by its classified form question.
+    // Precedence (§7.7, D37): B's form only asks about sponsorship (null), so the description's "we do not sponsor"
+    // is stricter and is NOT superseded.
     const pc = (await loadPostingConditions(db, [a, b, de])).get(b);
     expect(pc).toMatchObject({ postingId: b, status: "done", language: "en" });
     const items = pc?.items ?? [];
@@ -228,7 +233,7 @@ describe.skipIf(!testDbUrl)("normalizeAll (TEST_DATABASE_URL)", () => {
       ["form", "sponsorship", false],
       ["form", "location", false],
       ["description", "work_authorization", false],
-      ["description", "sponsorship", true],
+      ["description", "sponsorship", false],
     ]);
     expect(items[3]).toMatchObject({ required: true, sourceText: NO_SPONSOR, questionStatus: "classified" });
     const pa = (await loadPostingConditions(db, [a])).get(a);
@@ -285,7 +290,11 @@ describe.skipIf(!testDbUrl)("normalizeAll (TEST_DATABASE_URL)", () => {
     expect(await question(q)).toMatchObject({ status: "pending", attempts: 2 });
 
     const r3 = await normalizeAll(d);
-    expect(await question(q)).toMatchObject({ status: "needs_review", attempts: 3 });
+    expect(await question(q)).toMatchObject({
+      status: "needs_review",
+      attempts: 3,
+      method: "failed_attempts",
+    });
     expect(await posting(p)).toMatchObject({ normalizationStatus: "failed", normalizationAttempts: 3 });
     expect(r3).toMatchObject({ questionsNeedsReview: 1, postingsFailed: 1 });
     expect((await listNeedsReview({ db })).map((i) => i.questionId)).toContain(q);
@@ -417,6 +426,8 @@ describe.skipIf(!testDbUrl)("normalizeAll (TEST_DATABASE_URL)", () => {
   });
 
   it("--reclassify resets questions classified with an older prompt and their postings", async () => {
+    // Earlier tests left failed_attempts questions, which --reclassify also resets; keep this test to its own rows.
+    await db.update(questions).set({ method: "skip_rule" }).where(eq(questions.method, "failed_attempts"));
     const p = await addPosting(db, company, { description: null, status: "done", language: "en" });
     const old = await addFormQuestion(db, "Do you require sponsorship to work in the US?");
     const current = await addFormQuestion(db, "Another sponsorship question?");
@@ -486,5 +497,175 @@ describe.skipIf(!testDbUrl)("normalizeAll (TEST_DATABASE_URL)", () => {
     expect(links.map((l) => `${l.source}:${l.text}`).sort()).toEqual(
       [`description:${YEARS}`, "form:Do you now require visa sponsorship?"].sort(),
     );
+  });
+
+  it("keeps separate rows for one partial quote in two different sentences (D35)", async () => {
+    const EU = "This role is remote within the EU or UK.";
+    const US = "This role is remote within the US only.";
+    const pe = await addPosting(db, company, { description: englishDescription(EU) });
+    const pu = await addPosting(db, company, { description: englishDescription(US) });
+    const place = (regions: string[], countries: string[]) => ({
+      type: "location",
+      allowed: { countries, regions, subdivisions: [] },
+      excludedCountries: [],
+    });
+    const { deps: d } = deps((c) =>
+      c.kind === "question"
+        ? qResult([], 0.9, true)
+        : {
+            requirements: [
+              req("This role is remote", [
+                c.prompt.includes("EU") ? place(["EU", "UK"], []) : place([], ["US"]),
+              ]),
+            ],
+          },
+    );
+    expect(await normalizeAll(d)).toMatchObject({ requirementsStored: 2, postingsDone: 2 });
+    const all = await loadPostingConditions(db, [pe, pu]);
+    const eu = all.get(pe)?.items.filter((i) => i.source === "description") ?? [];
+    const us = all.get(pu)?.items.filter((i) => i.source === "description") ?? [];
+    expect(eu).toEqual([expect.objectContaining({ sourceText: EU })]);
+    expect(us).toEqual([expect.objectContaining({ sourceText: US })]);
+    expect(eu[0]?.condition).toMatchObject({ allowedRegions: ["EU", "UK"], allowedCountries: [] });
+    expect(us[0]?.condition).toMatchObject({ allowedCountries: ["US"], allowedRegions: [] });
+    expect(eu[0]?.questionId).not.toBe(us[0]?.questionId);
+  });
+
+  it("stops the run after 5 transport failures in a row, without charging the stop to an item", async () => {
+    await db.update(questions).set({ method: "skip_rule" }).where(eq(questions.method, "failed_attempts"));
+    const ids: string[] = [];
+    for (let i = 0; i < 7; i++)
+      ids.push(await addPosting(db, company, { description: englishDescription(YEARS) }));
+    const settings = createFakeSettings({ "llm.concurrency": 1 });
+    const { deps: d, calls } = deps(() => Object.assign(new Error("503 overloaded"), { status: 503 }), {
+      settings,
+    });
+    const r = await normalizeAll(d);
+    expect(calls).toHaveLength(5);
+    expect(r).toMatchObject({ providerStopped: true, budgetPaused: true, postingsDone: 0 });
+    expect(r.stopReason).toMatch(/5 provider failures in a row/);
+    const rows = await Promise.all(ids.map(posting));
+    expect(rows.filter((p) => p?.normalizationAttempts === 1)).toHaveLength(4);
+    expect(rows.filter((p) => p?.normalizationStatus === "budget_paused")).toHaveLength(3);
+    expect(rows.filter((p) => p?.normalizationAttempts === 0)).toHaveLength(3);
+  });
+
+  it.each([
+    ["an authentication error (401)", Object.assign(new Error("invalid x-api-key"), { status: 401 })],
+    [
+      "an exhausted credit balance (400)",
+      Object.assign(new Error("Your credit balance is too low to access the Anthropic API"), { status: 400 }),
+    ],
+  ])("stops the run at once on %s, with no attempts counted", async (_name, error) => {
+    const q = await addFormQuestion(db, `A question that needs the model ${Math.random()}?`);
+    const p = await addPosting(db, company, { description: englishDescription(YEARS) });
+    const p2 = await addPosting(db, company, { description: englishDescription(YEARS) });
+    await link(db, p, q, 0);
+    const settings = createFakeSettings({ "llm.concurrency": 1 });
+    const { deps: d, calls } = deps(() => error, { settings });
+    const r = await normalizeAll(d);
+    expect(calls).toHaveLength(1);
+    expect(r).toMatchObject({ providerStopped: true, budgetPaused: true, questionsFailedAttempts: 0 });
+    expect(r.stopReason).toMatch(/provider refused the account/);
+    expect(await question(q)).toMatchObject({ status: "pending", attempts: 0 });
+    expect(await posting(p)).toMatchObject({
+      normalizationStatus: "budget_paused",
+      normalizationAttempts: 0,
+    });
+    expect(await posting(p2)).toMatchObject({
+      normalizationStatus: "budget_paused",
+      normalizationAttempts: 0,
+    });
+  });
+
+  it("--reclassify resets failed_attempts questions and failed postings", async () => {
+    const p = await addPosting(db, company, { description: englishDescription(YEARS) });
+    const q = await addFormQuestion(db, "Do you need a visa sponsorship letter?");
+    await link(db, p, q, 0);
+    await db
+      .update(questions)
+      .set({ status: "needs_review", method: "failed_attempts", attempts: 3 })
+      .where(eq(questions.id, q));
+    await db
+      .update(postings)
+      .set({ normalizationStatus: "failed", normalizationAttempts: 3 })
+      .where(eq(postings.id, p));
+    const { deps: d } = deps(standard);
+    expect(await normalizeAll(d)).toMatchObject({ postingsSelected: 0 });
+    const r = await normalizeAll(d, { reclassify: true });
+    expect(r.questionsReset).toBeGreaterThanOrEqual(1);
+    expect(await question(q)).toMatchObject({ status: "classified", method: "llm_small", attempts: 0 });
+    expect(await posting(p)).toMatchObject({ normalizationStatus: "done", normalizationAttempts: 0 });
+  });
+
+  it("re-applies an edited override and resets rows whose override was removed", async () => {
+    const q = await addFormQuestion(db, "Are you 21 or older?", { textHash: "override-hash-21" });
+    const p = await addPosting(db, company, { description: null });
+    await link(db, p, q, 0);
+    const entry = (requiredAnswer: "yes" | "no") => ({
+      textHash: "override-hash-21",
+      source: "form" as const,
+      text: "Are you 21 or older?",
+      isScreening: true,
+      conditions: [
+        {
+          type: "other_required" as const,
+          questionText: "x",
+          requiredAnswer,
+          source: "form" as const,
+          sourceText: "x",
+          confidence: 1,
+        },
+      ],
+      note: "Age",
+      decidedAt: "2026-12-20",
+    });
+    await normalizeAll(deps(standard, { overrides: [entry("yes")] }).deps);
+    expect((await question(q))?.conditions?.[0]).toMatchObject({ requiredAnswer: "yes" });
+    expect((await posting(p))?.normalizationStatus).toBe("done");
+
+    // Edited entry: applied again.
+    const edited = await normalizeAll(deps(standard, { overrides: [entry("no")] }).deps);
+    expect(edited.questionsOverride).toBe(1);
+    expect((await question(q))?.conditions?.[0]).toMatchObject({ requiredAnswer: "no" });
+    // Unchanged entry: nothing to do.
+    expect((await normalizeAll(deps(standard, { overrides: [entry("no")] }).deps)).questionsOverride).toBe(0);
+
+    // Removed entry: back to pending, its posting re-queued, then classified by the model.
+    const { deps: d, calls } = deps(standard, { overrides: [] });
+    const removed = await normalizeAll(d);
+    expect(removed.overridesRemoved).toBe(1);
+    expect(calls.some((c) => c.prompt.includes("Are you 21 or older?"))).toBe(true);
+    expect(await question(q)).toMatchObject({ method: "llm_small", status: "classified" });
+    expect((await posting(p))?.normalizationStatus).toBe("done");
+  });
+
+  it("re-detects the language of a posting Spec 01 re-queued after it was skipped", async () => {
+    const p = await addPosting(db, company, { description: GERMAN });
+    const { deps: d } = deps(standard);
+    await normalizeAll(d);
+    expect(await posting(p)).toMatchObject({ language: "other", normalizationStatus: "skipped" });
+    // Spec 01 sees an edit (now English) and re-queues it.
+    await db
+      .update(postings)
+      .set({ descriptionText: englishDescription(AUTH), normalizationStatus: "pending" })
+      .where(eq(postings.id, p));
+    expect(await normalizeAll(d)).toMatchObject({ postingsSelected: 1, postingsDone: 1 });
+    expect(await posting(p)).toMatchObject({ language: "en", normalizationStatus: "done" });
+  });
+
+  it("starts the failed-extraction count again after Spec 01 changes the posting", async () => {
+    const p = await addPosting(db, company, { description: englishDescription(YEARS) });
+    const { deps: failing } = deps(() => new Error("bad gateway"));
+    await normalizeAll(failing);
+    await normalizeAll(failing);
+    expect(await posting(p)).toMatchObject({ normalizationAttempts: 2, normalizationStatus: "pending" });
+    // Spec 01 edits the posting: last_changed_at moves past the last counted failure.
+    await db
+      .update(postings)
+      .set({ lastChangedAt: new Date(Date.now() + 60_000) })
+      .where(eq(postings.id, p));
+    await normalizeAll(failing);
+    expect(await posting(p)).toMatchObject({ normalizationAttempts: 1, normalizationStatus: "pending" });
   });
 });
