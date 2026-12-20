@@ -12,6 +12,16 @@
       },
       "modelId": "claude-haiku-5-5",
       "error": null
+    },
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "92ce01f8c6fe9e8ed15b970418999d8f1c9c861a8b88effcf7063761f5bda4fb",
+      "response": {
+        "requirements": []
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
     }
   ]
 }

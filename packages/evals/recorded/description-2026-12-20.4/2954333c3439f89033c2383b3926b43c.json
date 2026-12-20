@@ -7,9 +7,126 @@
       "purpose": "extract_description",
       "model": "small",
       "promptHash": "1f3753d2e5e3ae703748857cad45cfecff4e34b4ed4a3582107805796615e184",
-      "response": null,
-      "modelId": null,
-      "error": "LLM response was not valid JSON (starts \"{\\\"requirements\\\":[{\\\"quote\\\":\\\"Welocalize is hiring a Part-Time Linguistic QA Tester\", 1500 output tokens) after 2 attempts"
+      "response": {
+        "requirements": [
+          {
+            "quote": "Welocalize is hiring a Part-Time Linguistic QA Tester with native speaker fluency in Swedish.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "language",
+                "language": "Swedish",
+                "minLevel": null
+              }
+            ],
+            "confidence": 0.8
+          },
+          {
+            "quote": "This position is onsite in Portland, OR.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "onsite",
+                "mode": "onsite",
+                "locations": [
+                  "Portland, OR"
+                ]
+              }
+            ],
+            "confidence": 0.9
+          },
+          {
+            "quote": "Location: Portland, OR (No remote work possible)",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "onsite",
+                "mode": "onsite",
+                "locations": [
+                  "Portland, OR"
+                ]
+              }
+            ],
+            "confidence": 0.85
+          },
+          {
+            "quote": "Hourly Rate: $22,5-$25 (Negotiable based on experience)",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "salary",
+                "range": {
+                  "min": 22.5,
+                  "max": 25,
+                  "currency": "$",
+                  "period": "hour"
+                }
+              }
+            ],
+            "confidence": 0.8
+          },
+          {
+            "quote": "Must have valid work authorization in US (Welocalize does not sponsor VISAs)",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "work_authorization",
+                "countries": [
+                  "US"
+                ],
+                "mode": "any"
+              },
+              {
+                "type": "sponsorship",
+                "sponsorshipAvailable": false
+              }
+            ],
+            "confidence": 0.95
+          },
+          {
+            "quote": "Native-level fluency in Swedish (Linguistic competency in target language equal to the following: ILR Level 5 or CEF C2)",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "language",
+                "language": "Swedish",
+                "minLevel": "C2"
+              }
+            ],
+            "confidence": 0.85
+          },
+          {
+            "quote": "Valid authorization to work in the US",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "work_authorization",
+                "countries": [
+                  "US"
+                ],
+                "mode": "any"
+              }
+            ],
+            "confidence": 0.9
+          },
+          {
+            "quote": "Ability to work onsite in our Portland office",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "onsite",
+                "mode": "onsite",
+                "locations": [
+                  "Portland office"
+                ]
+              }
+            ],
+            "confidence": 0.85
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
     }
   ]
 }

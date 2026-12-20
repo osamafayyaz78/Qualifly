@@ -52,8 +52,10 @@ jobs:
           BRANCH: eval-recordings/${{ github.head_ref }}
         run: |
           if git fetch --depth=1 origin "refs/heads/$BRANCH" 2>/dev/null; then
-            git checkout FETCH_HEAD -- packages/evals/recorded
-            echo "Restored recordings from $BRANCH."
+            mkdir -p "$RUNNER_TEMP/earlier"
+            git archive FETCH_HEAD packages/evals/recorded | tar -x -C "$RUNNER_TEMP/earlier"
+            # Merged, never overwritten: a committed recording keeps every call it has.
+            pnpm --filter @qualifly/evals exec tsx scripts/merge-recordings.ts "$RUNNER_TEMP/earlier/packages/evals/recorded"
           else
             echo "No earlier recordings for this pull request."
           fi

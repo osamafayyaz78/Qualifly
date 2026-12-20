@@ -360,3 +360,31 @@ describe("fill mode (D42)", () => {
     expect(() => parseArgs(["--recorded", "--full"])).toThrow(/--full goes with --live/);
   });
 });
+
+describe("mergeCalls (D42)", () => {
+  it("keeps every earlier call in place, replaces redone ones and appends new ones", async () => {
+    const { mergeCalls } = await import("../src/recording");
+    const call = (promptHash: string, response: unknown, error: string | null = null) => ({
+      purpose: "p",
+      model: "small" as const,
+      promptHash,
+      response,
+      modelId: "m",
+      error,
+    });
+    const existing = {
+      promptVersion: "v",
+      kind: "question" as const,
+      itemId: "q",
+      calls: [call("a", 1), call("b", null, "LLM failed"), call("c", 3)],
+    };
+    expect(mergeCalls(existing, [call("a", 1), call("b", 2), call("d", 4)])).toEqual([
+      call("a", 1),
+      call("b", 2),
+      call("c", 3),
+      call("d", 4),
+    ]);
+    expect(mergeCalls(existing, [])).toEqual(existing.calls);
+    expect(mergeCalls(null, [call("a", 1)])).toEqual([call("a", 1)]);
+  });
+});

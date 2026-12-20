@@ -114,6 +114,19 @@ export function recordingClient(live: LlmClient, calls: RecordedCall[]): LlmClie
 }
 
 /**
+ * The recording to save in fill mode: every existing call in its place (replaced by this run's call with the same
+ * purpose, model and prompt hash, e.g. a retried failure), then the calls that are new. A recording only grows, so a
+ * later run with another threshold still finds the calls it needs, and an unchanged item is rewritten byte for byte.
+ */
+export function mergeCalls(existing: Recording | null, calls: RecordedCall[]): RecordedCall[] {
+  const key = (c: RecordedCall) => `${c.purpose}\u0000${c.model}\u0000${c.promptHash}`;
+  const thisRun = new Map(calls.map((c) => [key(c), c]));
+  const old = existing?.calls ?? [];
+  const oldKeys = new Set(old.map(key));
+  return [...old.map((c) => thisRun.get(key(c)) ?? c), ...calls.filter((c) => !oldKeys.has(key(c)))];
+}
+
+/**
  * Fill mode (the default for `--live`): a call already in the item's recording, with the same purpose, model and
  * prompt hash and no error, is replayed for free; only new or changed calls (and recorded failures) go to the live
  * client. `counter.live` counts the paid calls.

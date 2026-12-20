@@ -40,6 +40,7 @@ import {
   fillClient,
   itemHash,
   MissingRecordingError,
+  mergeCalls,
   passedFilePath,
   type RecordedCall,
   readRecording,
@@ -193,11 +194,18 @@ export async function runEval(opts: RunOptions): Promise<RunResult> {
     const path = recordingPath(opts.recordedDir, version, hash);
     if (live) {
       const calls: RecordedCall[] = [];
+      const existing = opts.full ? null : readRecording(path);
       return {
         client: opts.full
           ? recordingClient(live.client, calls)
-          : fillClient(readRecording(path), live.client, calls, liveCalls),
-        save: () => writeRecording(path, { promptVersion: version, kind, itemId: id, calls }),
+          : fillClient(existing, live.client, calls, liveCalls),
+        save: () =>
+          writeRecording(path, {
+            promptVersion: version,
+            kind,
+            itemId: id,
+            calls: opts.full ? calls : mergeCalls(existing, calls),
+          }),
       };
     }
     return { client: replayClient(readRecording(path), `${kind} ${id} (${hash})`), save: () => {} };
