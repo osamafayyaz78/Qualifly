@@ -8,7 +8,12 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { AppError } from "@qualifly/core";
 import { sha256Hex } from "@qualifly/knockouts";
-import type { CompleteJsonRequest, CompleteJsonResult, LlmClient } from "@qualifly/platform";
+import {
+  type CompleteJsonRequest,
+  type CompleteJsonResult,
+  DEFAULT_MODELS,
+  type LlmClient,
+} from "@qualifly/platform";
 import { z } from "zod";
 
 export const DEFAULT_RECORDED_DIR = fileURLToPath(new URL("../recorded/", import.meta.url));
@@ -22,6 +27,9 @@ const RecordedCall = z.object({
   response: z.unknown(),
   modelId: z.string().nullable(),
   error: z.string().nullable(),
+  /** sha256 of the request settings that shape the answer (output-token limit, caching). Absent in recordings
+   * made before 21 Dec 2026: those match any settings. */
+  requestHash: z.string().optional(),
 });
 export type RecordedCall = z.infer<typeof RecordedCall>;
 
@@ -48,6 +56,46 @@ export async function itemHash(kind: "question" | "description", input: unknown)
 
 export const promptHash = (system: string, prompt: string) => sha256Hex(`${system}\n\n${prompt}`);
 
+/** Request settings that change the answer without changing the prompt text. */
+export const requestHash = (req: { maxOutputTokens: number; cacheSystem?: boolean }) =>
+  sha256Hex(JSON.stringify({ maxOutputTokens: req.maxOutputTokens, cacheSystem: req.cacheSystem === true }));
+
+/** The recorded call for this request: one with the same request settings first, else an older one without them. */
+export function findCall(
+  calls: RecordedCall[] | undefined,
+  req: Parameters<typeof callMatches>[1],
+  hashes: { prompt: string; request: string },
+): RecordedCall | undefined {
+  const matching = (calls ?? []).filter((c) => callMatches(c, req, hashes));
+  return matching.find((c) => c.requestHash === hashes.request) ?? matching[0];
+}
+
+/**
+ * Whether a recorded call answers this request: same purpose, tier and prompt text, answered by the model now
+ * configured for that tier (a failed call has no model id and replays as the same failure), and, when recorded,
+ * the same request settings. So a model swap or a new output-token limit is re-recorded even without a new prompt
+ * version, and the gate never passes on another model's answers.
+ */
+export function callMatches(
+  c: RecordedCall,
+  req: {
+    purpose: string;
+    model: keyof typeof DEFAULT_MODELS;
+    maxOutputTokens: number;
+    cacheSystem?: boolean;
+  },
+  hashes: { prompt: string; request: string },
+  models: Record<keyof typeof DEFAULT_MODELS, string> = DEFAULT_MODELS,
+): boolean {
+  return (
+    c.purpose === req.purpose &&
+    c.model === req.model &&
+    c.promptHash === hashes.prompt &&
+    (c.modelId === null || c.modelId === models[req.model]) &&
+    (c.requestHash === undefined || c.requestHash === hashes.request)
+  );
+}
+
 export function recordingPath(dir: string, promptVersion: string, hash: string): string {
   return join(dir, promptVersion, `${hash}.json`);
 }
@@ -67,10 +115,8 @@ export function replayClient(rec: Recording | null, label: string): LlmClient {
   const withMeta = async <S extends z.ZodType>(
     req: CompleteJsonRequest<S>,
   ): Promise<CompleteJsonResult<z.infer<S>>> => {
-    const hash = await promptHash(req.system, req.prompt);
-    const hit = rec?.calls.find(
-      (c) => c.purpose === req.purpose && c.model === req.model && c.promptHash === hash,
-    );
+    const hashes = { prompt: await promptHash(req.system, req.prompt), request: await requestHash(req) };
+    const hit = findCall(rec?.calls, req, hashes);
     if (!hit)
       throw new MissingRecordingError(`no recorded ${req.purpose} (${req.model}) response for ${label}`);
     if (hit.error !== null) throw new AppError("LLM_FAILED", hit.error, 502);
@@ -85,6 +131,7 @@ export function recordingClient(live: LlmClient, calls: RecordedCall[]): LlmClie
     req: CompleteJsonRequest<S>,
   ): Promise<CompleteJsonResult<z.infer<S>>> => {
     const hash = await promptHash(req.system, req.prompt);
+    const reqHash = await requestHash(req);
     try {
       const res = await live.completeJsonWithMeta(req);
       calls.push({
@@ -94,6 +141,7 @@ export function recordingClient(live: LlmClient, calls: RecordedCall[]): LlmClie
         response: res.value,
         modelId: res.model,
         error: null,
+        requestHash: reqHash,
       });
       return res;
     } catch (err) {
@@ -106,6 +154,7 @@ export function recordingClient(live: LlmClient, calls: RecordedCall[]): LlmClie
           response: null,
           modelId: null,
           error: (err as Error).message.slice(0, 200),
+          requestHash: reqHash,
         });
       throw err;
     }
@@ -119,7 +168,8 @@ export function recordingClient(live: LlmClient, calls: RecordedCall[]): LlmClie
  * later run with another threshold still finds the calls it needs, and an unchanged item is rewritten byte for byte.
  */
 export function mergeCalls(existing: Recording | null, calls: RecordedCall[]): RecordedCall[] {
-  const key = (c: RecordedCall) => `${c.purpose}\u0000${c.model}\u0000${c.promptHash}`;
+  const key = (c: RecordedCall) =>
+    [c.purpose, c.model, c.promptHash, c.modelId ?? "", c.requestHash ?? ""].join("\u0000");
   const thisRun = new Map(calls.map((c) => [key(c), c]));
   const old = existing?.calls ?? [];
   const oldKeys = new Set(old.map(key));
@@ -142,10 +192,8 @@ export function fillClient(
   const withMeta = async <S extends z.ZodType>(
     req: CompleteJsonRequest<S>,
   ): Promise<CompleteJsonResult<z.infer<S>>> => {
-    const hash = await promptHash(req.system, req.prompt);
-    const hit = existing?.calls.find(
-      (c) => c.purpose === req.purpose && c.model === req.model && c.promptHash === hash,
-    );
+    const hashes = { prompt: await promptHash(req.system, req.prompt), request: await requestHash(req) };
+    const hit = findCall(existing?.calls, req, hashes);
     if (hit?.error) {
       calls.push(hit);
       throw new AppError("LLM_FAILED", hit.error, 502);

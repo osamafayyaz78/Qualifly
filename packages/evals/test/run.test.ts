@@ -331,7 +331,7 @@ describe("fill mode (D42)", () => {
           model: "small" as const,
           promptHash: await promptHash("S", "recorded"),
           response: { ok: true },
-          modelId: "recorded-model",
+          modelId: "claude-haiku-5-5",
           error: null,
         },
       ],
@@ -342,7 +342,7 @@ describe("fill mode (D42)", () => {
 
     expect(await client.completeJsonWithMeta(req("recorded"))).toEqual({
       value: { ok: true },
-      model: "recorded-model",
+      model: "claude-haiku-5-5",
     });
     expect(liveCalls).toBe(0);
     expect(await client.completeJsonWithMeta(req("changed"))).toEqual({
@@ -402,5 +402,33 @@ describe("mergeCalls (D42)", () => {
     ]);
     expect(mergeCalls(existing, [])).toEqual(existing.calls);
     expect(mergeCalls(null, [call("a", 1)])).toEqual([call("a", 1)]);
+  });
+});
+
+describe("recording key: model and request settings", () => {
+  it("replays only answers from the model now configured for the tier, with the same request settings", async () => {
+    const { callMatches, findCall, promptHash, requestHash } = await import("../src/recording");
+    const req = { purpose: "p", model: "small" as const, maxOutputTokens: 1200, cacheSystem: true };
+    const hashes = { prompt: await promptHash("S", "P"), request: await requestHash(req) };
+    const call = (over: Record<string, unknown> = {}) => ({
+      purpose: "p",
+      model: "small" as const,
+      promptHash: hashes.prompt,
+      response: {},
+      modelId: "claude-haiku-5-5",
+      error: null,
+      ...over,
+    });
+    expect(callMatches(call(), req, hashes)).toBe(true); // older recording without settings
+    expect(callMatches(call({ modelId: "claude-haiku-6" }), req, hashes)).toBe(false); // another model
+    expect(
+      callMatches(call({ modelId: "claude-haiku-6" }), req, hashes, { small: "claude-haiku-6", large: "x" }),
+    ).toBe(true);
+    expect(
+      callMatches(call({ requestHash: await requestHash({ ...req, maxOutputTokens: 600 }) }), req, hashes),
+    ).toBe(false); // another output-token limit
+    expect(callMatches(call({ modelId: null, error: "failed" }), req, hashes)).toBe(true); // replays as the failure
+    const exact = call({ requestHash: hashes.request, response: { exact: true } });
+    expect(findCall([call(), exact], req, hashes)).toBe(exact);
   });
 });
