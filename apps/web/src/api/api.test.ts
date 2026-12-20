@@ -59,6 +59,43 @@ describe("GET /api/health", () => {
       expect(body).toHaveProperty("lastCrawlAt");
     });
 
+    it("ignores crawls that the once-a-day guard skipped", async () => {
+      const db = (conn as NonNullable<typeof conn>).db;
+      const real = new Date("2098-06-01T09:20:00Z");
+      const skipped = new Date("2098-06-01T14:00:00Z");
+      const rows = [
+        {
+          id: crypto.randomUUID(),
+          kind: "crawl",
+          status: "succeeded" as const,
+          startedAt: real,
+          finishedAt: real,
+        },
+        {
+          id: crypto.randomUUID(),
+          kind: "crawl",
+          status: "succeeded" as const,
+          startedAt: skipped,
+          finishedAt: skipped,
+          stats: { skipped: true, reason: "already crawled today" },
+        },
+      ];
+      await db.insert(jobRuns).values(rows);
+      try {
+        const api = createApi(() => deps({ db }), { log: silent });
+        const body = (await (await api.request("/api/health")).json()) as { lastCrawlAt: string | null };
+        // Rows from the other health test (2099) may exist at the same time, so only check the skipped one is not used.
+        expect(body.lastCrawlAt).not.toBe(skipped.toISOString());
+      } finally {
+        await db.delete(jobRuns).where(
+          inArray(
+            jobRuns.id,
+            rows.map((r) => r.id),
+          ),
+        );
+      }
+    });
+
     it("reports the latest successful crawl, ignoring running, crashed and failed ones", async () => {
       const db = (conn as NonNullable<typeof conn>).db;
       const ok = new Date("2099-01-01T01:00:00Z");

@@ -5,7 +5,7 @@ Job data flows in from public APIs, gets snapshotted daily, filtered to IT roles
 ```mermaid
 flowchart TB
     subgraph Ingest["Ingest (daily)"]
-        S[Daily run 01:17 UTC<br/>one read per board] --> W1[Greenhouse worker]
+        S[Daily run 09:17 UTC<br/>one read per board] --> W1[Greenhouse worker]
         S --> W2[Lever worker]
         S --> W3[Ashby worker]
         S --> W4[Workable worker]
@@ -45,7 +45,7 @@ flowchart TB
 
 | Component | Responsibility |
 |---|---|
-| **Scheduler** | One daily GitHub Actions run at 01:17 UTC reads every enabled board once (Spec 01), with per-host rate limits |
+| **Scheduler** | One daily GitHub Actions run at 09:17 UTC reads every enabled board once (Spec 01), with per-host rate limits; a crawl skips itself if one already succeeded that UTC day |
 | **Source workers** | One connector per ATS, each isolated with exponential backoff, so one failing source doesn't stop the others |
 | **Change detection** | Hashes each normalized posting; differences become events that feed Radar and Black Box |
 | **IT-only filter** | Drops non-IT roles by title before any LLM call ([DATA_SOURCES.md](DATA_SOURCES.md#it-only-scope)) |
