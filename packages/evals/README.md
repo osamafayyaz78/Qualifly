@@ -51,7 +51,7 @@ Scores are computed on every row; the gate **binds** only when every row of ever
 
 ### Keeping paid runs to a minimum (D42)
 
-A call is replayed when its recording has the same purpose, model and prompt hash (system prompt plus user message). So:
+A call is replayed only when its recording has the same purpose, tier and prompt hash (system prompt plus user message), was answered by the model ID now configured for that tier (`DEFAULT_MODELS`), and, when recorded, used the same request settings (output-token limit, caching). A prompt edit without a version bump, a model swap or a new token limit therefore re-records instead of replaying stale answers. So:
 
 - **Free:** any change that does not alter what is sent to the model: mapping, scoring, the report, gold labels (expected answers), titles, language rows. CI's `--recorded` replay scores these against the gate on every pull request.
 - **Paid, only for the calls that changed:** a gold row's input (text, options, description), a pre-filter change that alters the sentences sent for some descriptions, a threshold that escalates items never escalated before.
