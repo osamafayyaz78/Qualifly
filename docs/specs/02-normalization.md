@@ -299,7 +299,7 @@ A match is stored as `status = 'classified'`, `method = 'skip_rule'`, `condition
 
 1. If an override exists for `(text_hash, source)`: apply it (`method = 'override'`, `confidence = 1`, `status = 'classified'`) and stop.
 2. If the skip list matches: as 7.3.
-3. Haiku 5.5 (`model: "small"`, `cacheSystem: true`, `maxOutputTokens: 600`, purpose `classify_question`) with the question prompt (7.11). Input: label, required flag, field type and options (at most 80 options; longer lists are cut with a note "…and N more", and the count is passed).
+3. Haiku 5.5 (`model: "small"`, `cacheSystem: true`, `maxOutputTokens: 1,200` (was 600, which cut off replies listing 50 states), purpose `classify_question`) with the question prompt (7.11). Input: label, required flag, field type and options (at most 80 options; longer lists are cut with a note "…and N more", and the count is passed).
 4. Map and check the result (7.6). A mapping or consistency failure is treated like a failed call.
 5. If `confidence ≥ llm.confidence_threshold` (0.7 until calibrated, Q17): store as `classified`, `method = 'llm_small'`.
 6. Otherwise Sonnet 5.5 (`model: "large"`, purpose `classify_question_large`), same prompt. If its confidence is ≥ the threshold: `classified`, `method = 'llm_large'`. If not: `needs_review` with the Sonnet result stored (shown as unknown until a human decides).
@@ -553,3 +553,4 @@ Choices made while building, for review. None changes a decision in §13.
 | 20 Dec 2026 | Built. Implementation notes in §14 |
 | 20 Dec 2026 | Review fixes: description rows keyed by the whole sentence (D35), provider-wide stops and $8 cap (D36), precedence by specificity (D37); notes 28–38 in §14 |
 | 20 Dec 2026 | Gold set settled: Osama's review, 5-agent consensus (D39), policies P1–P9 with P1 and P7 changed, language judged on the first 100 words, an equipment pattern in the pre-filter (D40). Prompts bumped to `question-2026-12-20.2` and `description-2026-12-20.2` |
+| 20 Dec 2026 | First live evals. Round 1 failed every call (the 5.5 models reject `temperature`, now removed); round 2 scored 84.5% type accuracy; round 3 (`question-2026-12-20.4`, `description-2026-12-20.4`: confirmed policies in the prompt, 1,200 output tokens for questions, mapping fixes) passed the gate: type accuracy 94.7%, key fields 97.0%, every gated type ≥ 86.8%, Osama-reviewed rows 76.5% (reported). About $0.39 a run |
