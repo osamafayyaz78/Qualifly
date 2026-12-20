@@ -19,3 +19,5 @@ Drizzle schema, migrations and connections (Spec 00 §6).
 - Enumerated values are `text` validated by Zod enums in `@qualifly/core`; no Postgres enum types.
 
 Tests in `src/db.test.ts` run against `TEST_DATABASE_URL` and are skipped without it.
+
+Spec 02 (`normalization` migration): `questions.conditions` (array, replaces `condition`), `method`, `attempts`, `last_error`; `postings.language`, `normalization_attempts`; `llm_usage.cache_write_tokens`, `cache_read_tokens`; settings `llm.concurrency` and `normalize.max_minutes`.

@@ -1,0 +1,3 @@
+// SYNTHETIC test fixture, not real gold data.
+{"id":"d1","ats":"greenhouse","descriptionText":"We build developer tools.\nYou must be authorized to work in the United States.\n5+ years of backend experience required.\nWe offer great benefits.","requirements":[{"sentence":"You must be authorized to work in the United States.","conditions":[{"type":"work_authorization","countries":["US"],"mode":"any"}]},{"sentence":"5+ years of backend experience required.","conditions":[{"type":"min_experience","years":5,"skill":"backend"}]}],"reviewed":true}
+{"id":"d2","ats":"lever","descriptionText":"Join our friendly team.\nWe love open source and good coffee.","requirements":[],"reviewed":true}

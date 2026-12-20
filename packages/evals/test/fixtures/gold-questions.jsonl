@@ -1,0 +1,7 @@
+// SYNTHETIC test fixture, not real gold data. The real sets live in packages/evals/data/.
+{"id":"q1","text":"Do you now or will you in the future require visa sponsorship to work in the US?","fieldType":"single_select","options":["Yes","No"],"required":true,"isScreening":true,"conditions":[{"type":"sponsorship","sponsorshipAvailable":null}],"reviewed":true}
+{"id":"q2","text":"Are you legally authorized to work in the United States?","fieldType":"single_select","options":["Yes","No"],"required":true,"isScreening":true,"conditions":[{"type":"work_authorization","countries":["US"],"mode":"any"}],"reviewed":true}
+{"id":"q3","text":"Where do you currently reside?","fieldType":"single_select","options":["Alabama","Alaska","I am not located in the United States"],"required":true,"isScreening":true,"conditions":[{"type":"location","allowedCountries":["US"],"allowedRegions":[],"allowedSubdivisions":[],"excludedCountries":[]}],"reviewed":true}
+{"id":"q4","text":"LinkedIn Profile","fieldType":"text","options":null,"required":false,"isScreening":false,"conditions":[],"reviewed":true}
+{"id":"q5","text":"Do you have 5+ years of professional software engineering experience?","fieldType":"single_select","options":["Yes","No"],"required":true,"isScreening":true,"conditions":[{"type":"min_experience","years":5,"skill":"professional software engineering"}],"reviewed":true}
+{"id":"q6","text":"Why do you want to work here?","fieldType":"textarea","options":null,"required":true,"isScreening":false,"conditions":[],"reviewed":true}

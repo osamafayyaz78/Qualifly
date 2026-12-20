@@ -1,7 +1,8 @@
 name: Crawl
 
-# Daily ingestion (Spec 01 §7.1): seed the company list, crawl every enabled board, then apply retention.
-# 01:17 UTC is 06:17 in Karachi. A manual run with `board` set crawls only that board and skips seed and retention.
+# Daily ingestion (Spec 01 §7.1): seed the company list, crawl every enabled board, normalize new postings with the
+# LLM (Spec 02 §7.12), then apply retention. 01:17 UTC is 06:17 in Karachi. A manual run with `board` set crawls only
+# that board and skips seed, normalize and retention.
 on:
   schedule:
     - cron: "17 1 * * *"
@@ -29,7 +30,8 @@ permissions:
 jobs:
   crawl:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    # Crawl (up to ~90 min) plus at most 45 min of LLM work in normalize (Spec 02 §7.12).
+    timeout-minutes: 150
     # Secrets are given only to the steps that run our code (not checkout, setup or install), as in deploy.yml.
     steps:
       - uses: actions/checkout@v7
@@ -69,8 +71,26 @@ jobs:
           if [ "$RECHECK_QUESTIONS" = "true" ]; then args+=(--recheck-questions); fi
           pnpm --filter @qualifly/jobs start crawl "${args[@]}"
 
-      # Runs even if the crawl failed (e.g. more than 20 % of boards failed), as long as seed succeeded.
-      - name: 3. Retention
+      # Runs even if the crawl failed, so yesterday's postings are still normalized, as long as seed succeeded.
+      # ANTHROPIC_API_KEY is given to this step only; without it the step prints a notice and changes nothing.
+      - name: 3. Normalize
+        if: ${{ always() && !inputs.board && steps.seed.outcome == 'success' }}
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::notice title=Normalize skipped::ANTHROPIC_API_KEY is not set, so no postings were normalized."
+            exit 0
+          fi
+          pnpm --filter @qualifly/jobs start normalize
+
+      # Runs even if the crawl or normalize failed (e.g. more than 20 % of boards failed), as long as seed succeeded.
+      - name: 4. Retention
         if: ${{ always() && !inputs.board && steps.seed.outcome == 'success' }}
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}

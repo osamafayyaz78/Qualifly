@@ -1,8 +1,9 @@
 import { AppError, isAppError } from "@qualifly/core";
-import { createNodeDb, llmUsage } from "@qualifly/db";
+import { createNodeDb, eq, llmUsage } from "@qualifly/db";
 import { afterAll, describe, expect, it } from "vitest";
 import { z } from "zod";
 import {
+  anthropicRequestBody,
   costUsd,
   createCrypto,
   createDbSettings,
@@ -18,8 +19,12 @@ import {
   DEFAULT_PRICES,
   EnvParts,
   gunzip,
+  isProviderAccountError,
+  isTransportFailure,
   loadEnv,
   type R2BucketLike,
+  readAnthropicResponse,
+  SETTING_DEFAULTS,
 } from "./index";
 
 const key = (fill: number) => btoa(String.fromCharCode(...new Uint8Array(32).fill(fill)));
@@ -129,7 +134,7 @@ describe("settings", () => {
     } as never;
     const lines: string[] = [];
     const s = createDbSettings(fakeDb, { log: createLogger({ write: (l) => lines.push(l) }) });
-    expect(await s.get("llm.monthly_cap_usd")).toBe(10);
+    expect(await s.get("llm.monthly_cap_usd")).toBe(8); // D36 default
     expect(await s.get("llm.paused")).toBe(false);
     expect(await s.get("llm.confidence_threshold")).toBe(0.7);
     expect(lines.join("")).toContain("llm.monthly_cap_usd");
@@ -217,6 +222,48 @@ describe("LlmClient budget guard", () => {
     expect(usage.records).toEqual([expect.objectContaining({ ok: false, costUsd: 0 })]);
   });
 
+  it("marks transport failures with the provider status, and recognises account errors", async () => {
+    const fail = async (err: Error) => {
+      const { transport } = createFakeTransport([err]);
+      const client = createGuardedLlmClient({
+        transport,
+        usage: createFakeUsageStore(),
+        settings: createFakeSettings(),
+      });
+      return client.completeJson(req).catch((e) => e);
+    };
+    const auth = await fail(Object.assign(new Error("invalid x-api-key"), { status: 401 }));
+    expect(auth).toMatchObject({ code: "LLM_FAILED", details: { transport: true, status: 401 } });
+    expect(isProviderAccountError(auth)).toBe(true);
+    expect(isProviderAccountError(await fail(Object.assign(new Error("forbidden"), { status: 403 })))).toBe(
+      true,
+    );
+    const credit = await fail(
+      Object.assign(new Error("Your credit balance is too low to access the Anthropic API"), { status: 400 }),
+    );
+    expect(isProviderAccountError(credit)).toBe(true);
+    expect(
+      isProviderAccountError(await fail(Object.assign(new Error("billing issue"), { status: 402 }))),
+    ).toBe(true);
+    const overloaded = await fail(Object.assign(new Error("overloaded"), { status: 529 }));
+    expect(isProviderAccountError(overloaded)).toBe(false);
+    expect(isTransportFailure(overloaded)).toBe(true);
+    expect(isProviderAccountError(await fail(Object.assign(new Error("bad request"), { status: 400 })))).toBe(
+      false,
+    );
+    expect(isTransportFailure(await fail(new Error("socket hang up")))).toBe(true);
+
+    const { transport } = createFakeTransport(["nope", "still nope"]);
+    const client = createGuardedLlmClient({
+      transport,
+      usage: createFakeUsageStore(),
+      settings: createFakeSettings(),
+    });
+    const invalid = await client.completeJson(req).catch((e) => e);
+    expect(isTransportFailure(invalid)).toBe(false);
+    expect(isProviderAccountError(invalid)).toBe(false);
+  });
+
   it("refuses to start with an unpriced model", () => {
     expect(() =>
       createGuardedLlmClient({
@@ -226,6 +273,109 @@ describe("LlmClient budget guard", () => {
         models: { small: "mystery-model", large: "claude-sonnet-5-5" },
       }),
     ).toThrow(/No price/);
+  });
+
+  it("sends a cached system block and temperature when asked, and records and prices cache tokens", async () => {
+    const { transport, calls } = createFakeTransport(['{"type":"sponsorship"}'], {
+      input: 50,
+      output: 20,
+      cacheWrite: 1000,
+      cacheRead: 0,
+    });
+    const usage = createFakeUsageStore();
+    const client = createGuardedLlmClient({ transport, usage, settings: createFakeSettings() });
+    const res = await client.completeJsonWithMeta({ ...req, cacheSystem: true, temperature: 0 });
+    expect(res).toEqual({ value: { type: "sponsorship" }, model: "claude-haiku-5-5" });
+    expect(calls[0]).toMatchObject({ cacheSystem: true, temperature: 0, model: "claude-haiku-5-5" });
+    expect(usage.records[0]).toMatchObject({ cacheWriteTokens: 1000, cacheReadTokens: 0, ok: true });
+    expect(usage.records[0]?.costUsd).toBeCloseTo((50 * 0.1 + 20 * 0.5 + 1000 * 0.125) / 1e6, 12);
+  });
+
+  it("does not ask for caching unless the request does", async () => {
+    const { transport, calls } = createFakeTransport(['{"type":"x"}']);
+    const client = createGuardedLlmClient({
+      transport,
+      usage: createFakeUsageStore(),
+      settings: createFakeSettings(),
+    });
+    await client.completeJson(req);
+    expect(calls[0]).toMatchObject({ cacheSystem: false, temperature: undefined });
+  });
+
+  it("builds the Messages API body with cache_control on the system block", () => {
+    expect(
+      anthropicRequestBody({
+        model: "claude-haiku-5-5",
+        system: "S",
+        prompt: "P",
+        maxOutputTokens: 600,
+        cacheSystem: true,
+        temperature: 0,
+      }),
+    ).toEqual({
+      model: "claude-haiku-5-5",
+      max_tokens: 600,
+      system: [{ type: "text", text: "S", cache_control: { type: "ephemeral" } }],
+      messages: [{ role: "user", content: "P" }],
+      temperature: 0,
+    });
+    expect(anthropicRequestBody({ model: "m", system: "S", prompt: "P", maxOutputTokens: 10 })).toEqual({
+      model: "m",
+      max_tokens: 10,
+      system: "S",
+      messages: [{ role: "user", content: "P" }],
+    });
+  });
+
+  it("reads cache tokens and the model id from a Messages API response", () => {
+    const res = {
+      model: "claude-haiku-5-5-20261201",
+      content: [
+        { type: "text", text: "{" },
+        { type: "text", text: "}" },
+      ],
+      usage: {
+        input_tokens: 12,
+        output_tokens: 3,
+        cache_creation_input_tokens: 700,
+        cache_read_input_tokens: null,
+      },
+    } as unknown as Parameters<typeof readAnthropicResponse>[0];
+    expect(readAnthropicResponse(res)).toEqual({
+      text: "{}",
+      inputTokens: 12,
+      outputTokens: 3,
+      cacheWriteTokens: 700,
+      cacheReadTokens: 0,
+      model: "claude-haiku-5-5-20261201",
+    });
+  });
+
+  it("prices cache tokens per model, with the long-context threshold on the whole prompt", () => {
+    const haiku = DEFAULT_PRICES["claude-haiku-5-5"] as NonNullable<(typeof DEFAULT_PRICES)[string]>;
+    const sonnet = DEFAULT_PRICES["claude-sonnet-5-5"] as NonNullable<(typeof DEFAULT_PRICES)[string]>;
+    expect(
+      costUsd(haiku, { input: 10_000, output: 10_000, cacheWrite: 10_000, cacheRead: 10_000 }),
+    ).toBeCloseTo((0.1 + 0.5 + 0.125 + 0.01) / 100, 10);
+    expect(costUsd(sonnet, { input: 0, output: 0, cacheWrite: 1e6, cacheRead: 1e6 })).toBeCloseTo(2.6, 10);
+    // 60k input + 50k cache read = 110k prompt tokens: every kind at the long-context price.
+    expect(costUsd(haiku, { input: 60_000, output: 1000, cacheWrite: 0, cacheRead: 50_000 })).toBeCloseTo(
+      (60_000 * 0.5 + 1000 * 2.5 + 50_000 * 0.05) / 1e6,
+      12,
+    );
+    // Exactly at the threshold: still the normal price.
+    expect(costUsd(haiku, { input: 50_000, output: 0, cacheWrite: 50_000, cacheRead: 0 })).toBeCloseTo(
+      (50_000 * 0.1 + 50_000 * 0.125) / 1e6,
+      12,
+    );
+    const opus = DEFAULT_PRICES["claude-opus-5-5"] as NonNullable<(typeof DEFAULT_PRICES)[string]>;
+    expect(opus.cacheWrite).toBeCloseTo(opus.input * 1.25, 10);
+    expect(opus.cacheRead).toBeCloseTo(opus.input * 0.1, 10);
+  });
+
+  it("has defaults for the Spec 02 settings", () => {
+    expect(SETTING_DEFAULTS["llm.concurrency"]).toBe(8);
+    expect(SETTING_DEFAULTS["normalize.max_minutes"]).toBe(45);
   });
 
   it("applies Haiku's long-context price above 100k input tokens", () => {
@@ -393,7 +543,9 @@ describe.skipIf(!dbUrl)("usage store against Postgres (TEST_DATABASE_URL, migrat
     });
     const base = { purpose: "test", model: "claude-haiku-5-5", inputTokens: 10, outputTokens: 5 };
     await store.record({ ...base, costUsd: 0.123456, ok: true });
-    await store.record({ ...base, costUsd: 0.000001, ok: false });
+    await store.record({ ...base, costUsd: 0.000001, ok: false, cacheWriteTokens: 900, cacheReadTokens: 40 });
+    const cached = await db.select().from(llmUsage).where(eq(llmUsage.cacheWriteTokens, 900));
+    expect(cached[0]).toMatchObject({ cacheWriteTokens: 900, cacheReadTokens: 40 });
 
     const after = await store.monthToDateCostUsd(now);
     expect(typeof after).toBe("number");

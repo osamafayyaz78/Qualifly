@@ -64,6 +64,7 @@ const validExamples: Record<KnockoutType, unknown> = {
     type: "location",
     allowedCountries: [],
     allowedRegions: ["EU"],
+    allowedSubdivisions: [],
     excludedCountries: [],
   },
   timezone: {
@@ -104,6 +105,13 @@ describe("Condition", () => {
     expect(Condition.safeParse(example).success).toBe(true);
   });
 
+  it("accepts ISO 3166-2 subdivisions on a location condition (Spec 02 §5.1)", () => {
+    const loc = { ...(validExamples.location as object), allowedCountries: ["US", "CA", "GB"] };
+    for (const code of ["US-CA", "CA-ON", "GB-SCT", "US-DC"]) {
+      expect(Condition.safeParse({ ...loc, allowedSubdivisions: [code] }).success).toBe(true);
+    }
+  });
+
   it.each([
     ["lowercase country code", { ...base, type: "work_authorization", countries: ["us"], mode: "any" }],
     ["empty country list", { ...base, type: "work_authorization", countries: [], mode: "any" }],
@@ -111,6 +119,11 @@ describe("Condition", () => {
     ["empty source text", { ...base, sourceText: "", type: "start_date", maxNoticeDays: 30 }],
     ["unknown type", { ...base, type: "favourite_colour" }],
     ["bad CEFR level", { ...base, type: "language", language: "de", minLevel: "D1" }],
+    ["bad subdivision code", { ...(validExamples.location as object), allowedSubdivisions: ["California"] }],
+    [
+      "missing allowedSubdivisions",
+      { ...base, type: "location", allowedCountries: ["US"], allowedRegions: [], excludedCountries: [] },
+    ],
     [
       "minute out of range",
       { ...(validExamples.timezone as object), utcWindow: { startMinute: 0, endMinute: 1440 } },

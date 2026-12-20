@@ -27,6 +27,8 @@ export const LocationCondition = ConditionBase.extend({
   type: z.literal("location"),
   allowedCountries: z.array(CountryCode),
   allowedRegions: z.array(Region),
+  /** ISO 3166-2, e.g. "US-CA", "CA-ON", "GB-SCT". Empty = whole countries (Spec 02 §5.1). */
+  allowedSubdivisions: z.array(z.string().regex(/^[A-Z]{2}-[A-Z0-9]{1,3}$/, "Expected an ISO 3166-2 code")),
   excludedCountries: z.array(CountryCode),
 });
 

@@ -10,6 +10,10 @@ export interface SettingValues {
   "llm.paused": boolean;
   "llm.monthly_cap_usd": number;
   "llm.confidence_threshold": number;
+  /** Spec 02 §7.2: LLM calls in flight at once during `normalize`. */
+  "llm.concurrency": number;
+  /** Spec 02 §7.2: minutes of LLM work per `normalize` run. */
+  "normalize.max_minutes": number;
 }
 export type SettingKey = keyof SettingValues;
 
@@ -20,8 +24,11 @@ export const SETTING_DEFAULTS: SettingValues = {
   "sources.ashby.enabled": true,
   "sources.workable.enabled": true,
   "llm.paused": false,
-  "llm.monthly_cap_usd": 10,
+  // D36: $8 of the $10 prepaid credit, leaving room for live evals (their spend is not in llm_usage).
+  "llm.monthly_cap_usd": 8,
   "llm.confidence_threshold": 0.7,
+  "llm.concurrency": 8,
+  "normalize.max_minutes": 45,
 };
 
 export interface Settings {

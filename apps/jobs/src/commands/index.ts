@@ -1,6 +1,7 @@
 import type { Command } from "../context";
 import { crawl } from "./crawl";
 import { healthcheck } from "./healthcheck";
+import { normalize } from "./normalize";
 import { retention } from "./retention";
 import { seed } from "./seed";
 
@@ -13,4 +14,5 @@ export const commands: Record<string, Command> = {
   seed, // Spec 01
   crawl, // Spec 01
   retention, // Spec 01
+  normalize, // Spec 02
 };

@@ -1,0 +1,63 @@
+name: Evals
+
+# Live accuracy eval of the classifier (Spec 02 §8.3, Q10): on pull requests that touch the classifier or the eval,
+# and on manual dispatch. Calls the real models through LlmClient (with its cap), posts the report to the job
+# summary, and fails below the gate once every gold row is reviewed. Estimated cost: $0.10–0.30 a run.
+# Without the ANTHROPIC_API_KEY secret (e.g. pull requests from forks) it skips with a notice.
+on:
+  pull_request:
+    paths:
+      - "packages/knockouts/**"
+      - "packages/evals/**"
+  workflow_dispatch:
+
+concurrency:
+  group: evals-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  live-eval:
+    name: Live eval
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      # The secret is given to this step only. Without DATABASE_URL the run is capped at EVAL_MAX_USD.
+      - name: Live eval
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          EVAL_MAX_USD: "1"
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::notice title=Live eval skipped::ANTHROPIC_API_KEY is not set, so the live eval did not run."
+            echo "### Live eval skipped: ANTHROPIC_API_KEY is not set" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          pnpm --filter @qualifly/evals eval --live
+
+      - name: Post the report to the job summary
+        if: ${{ always() }}
+        run: |
+          if [ -f packages/evals/report.md ]; then cat packages/evals/report.md >> "$GITHUB_STEP_SUMMARY"; fi
+
+      # Refreshed recordings, report.md and (when the gate passed on a fully reviewed set) PASSED. Commit them from
+      # this artifact so `--recorded` and `normalize --reclassify` see them.
+      - name: Upload recordings and report
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-recordings
+          path: |
+            packages/evals/recorded/
+            packages/evals/report.md
+          if-no-files-found: ignore

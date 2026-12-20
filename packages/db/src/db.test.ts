@@ -63,13 +63,48 @@ describe.skipIf(!url)("database (TEST_DATABASE_URL)", () => {
     ]);
   });
 
+  it("has the Spec 02 normalization columns, and questions.condition is gone", async () => {
+    const raw = postgres(url as string, { max: 1 });
+    const rows = await raw<
+      {
+        table_name: string;
+        column_name: string;
+        data_type: string;
+        is_nullable: string;
+        column_default: string | null;
+      }[]
+    >`
+      select table_name, column_name, data_type, is_nullable, column_default from information_schema.columns
+      where table_schema = 'public' and (table_name, column_name) in
+        (('questions', 'conditions'), ('questions', 'method'), ('questions', 'attempts'), ('questions', 'last_error'),
+         ('questions', 'condition'), ('postings', 'language'), ('postings', 'normalization_attempts'), ('postings', 'normalization_attempted_at'),
+         ('llm_usage', 'cache_write_tokens'), ('llm_usage', 'cache_read_tokens'))
+      order by table_name, column_name`;
+    await raw.end();
+    expect(
+      rows.map((r) => [r.table_name, r.column_name, r.data_type, r.is_nullable, r.column_default]),
+    ).toEqual([
+      ["llm_usage", "cache_read_tokens", "integer", "NO", "0"],
+      ["llm_usage", "cache_write_tokens", "integer", "NO", "0"],
+      ["postings", "language", "text", "YES", null],
+      ["postings", "normalization_attempted_at", "timestamp with time zone", "YES", null],
+      ["postings", "normalization_attempts", "integer", "NO", "0"],
+      ["questions", "attempts", "integer", "NO", "0"],
+      ["questions", "conditions", "jsonb", "YES", null],
+      ["questions", "last_error", "text", "YES", null],
+      ["questions", "method", "text", "YES", null],
+    ]);
+  });
+
   it("seeds settings defaults", async () => {
     const rows = await conn.db.select().from(settings);
     const map = Object.fromEntries(rows.map((r) => [r.key, r.value]));
-    expect(map["llm.monthly_cap_usd"]).toBe(10);
+    expect(map["llm.monthly_cap_usd"]).toBe(8); // lowered from 10 by D36
     expect(map["llm.paused"]).toBe(false);
     expect(map["llm.confidence_threshold"]).toBe(0.7);
     expect(map["sources.greenhouse.enabled"]).toBe(true);
+    expect(map["llm.concurrency"]).toBe(8);
+    expect(map["normalize.max_minutes"]).toBe(45);
   });
 
   it("rejects duplicate companies and postings by identity", async () => {

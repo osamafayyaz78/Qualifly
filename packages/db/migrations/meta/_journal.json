@@ -22,6 +22,20 @@
       "when": 1797612401053,
       "tag": "20261218164641_ingestion",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797689808961,
+      "tag": "20261219141648_normalization",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797734562484,
+      "tag": "20261220024242_normalization_fixes",
+      "breakpoints": true
     }
   ]
 }

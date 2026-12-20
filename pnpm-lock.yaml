@@ -29,6 +29,12 @@ importers:
       '@qualifly/db':
         specifier: workspace:*
         version: link:../../packages/db
+      '@qualifly/evals':
+        specifier: workspace:*
+        version: link:../../packages/evals
+      '@qualifly/knockouts':
+        specifier: workspace:*
+        version: link:../../packages/knockouts
       '@qualifly/platform':
         specifier: workspace:*
         version: link:../../packages/platform
@@ -119,6 +125,46 @@ importers:
       tsx:
         specifier: 4.23.16
         version: 4.23.16
+
+  packages/evals:
+    dependencies:
+      '@qualifly/core':
+        specifier: workspace:*
+        version: link:../core
+      '@qualifly/db':
+        specifier: workspace:*
+        version: link:../db
+      '@qualifly/knockouts':
+        specifier: workspace:*
+        version: link:../knockouts
+      '@qualifly/platform':
+        specifier: workspace:*
+        version: link:../platform
+      '@qualifly/sources':
+        specifier: workspace:*
+        version: link:../sources
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
+    devDependencies:
+      tsx:
+        specifier: 4.23.16
+        version: 4.23.16
+
+  packages/knockouts:
+    dependencies:
+      '@qualifly/core':
+        specifier: workspace:*
+        version: link:../core
+      '@qualifly/db':
+        specifier: workspace:*
+        version: link:../db
+      '@qualifly/platform':
+        specifier: workspace:*
+        version: link:../platform
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
 
   packages/platform:
     dependencies:

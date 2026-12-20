@@ -1,0 +1,5 @@
+// SYNTHETIC test fixture, not real gold data.
+{"title":"Senior Backend Engineer","isIt":true,"track":"backend","reviewed":true}
+{"title":"Account Executive","isIt":false,"track":null,"reviewed":true}
+{"title":"Site Reliability Engineer","isIt":true,"track":"devops_sre","reviewed":true}
+{"title":"Office Manager","isIt":false,"track":null,"reviewed":true}

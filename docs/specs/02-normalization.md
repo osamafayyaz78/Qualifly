@@ -257,8 +257,9 @@ Spec 02 never changes Spec 01's columns (`text`, `field_type`, `options`, `text_
 
 ### 6.3 Description requirement rows
 
-- `text` = the exact quote (whitespace collapsed).
-- `text_hash` = sha256 hex of `"description\n" + lower-cased, whitespace-collapsed quote`. Identical boilerplate across postings is one row (Q8).
+- `text` = the **whole kept sentence** that contains the model's quote, whitespace-collapsed (D35). A partial quote is never the key: "This role is remote" from "…within the EU or UK." and from "…within the US only." must not become one row with one posting's conditions.
+- `text_hash` = sha256 hex of `"description\n" + lower-cased, whitespace-collapsed sentence`. Identical boilerplate across postings is one row (Q8).
+- Several items the model returns for one sentence are one row with their conditions merged (lowest confidence).
 - If the row already exists and is `classified` or `needs_review`, it is reused as is: the new extraction only links it.
 
 ## 7. Behaviour and rules
@@ -311,10 +312,11 @@ A match is stored as `status = 'classified'`, `method = 'skip_rule'`, `condition
 1. **Pre-filter** (`prefilter.ts`, code): split `description_text` into lines, then lines into sentences. Keep a sentence if it matches any requirement pattern: years/yrs of experience, degree/bachelor/master/PhD/diploma, authorized/authorization/eligible to work/right to work/citizen/permanent resident/green card/visa/sponsor, located/based in/reside/residency/must live, remote within/only, time zone/timezone/hours/overlap/EST/PST/CET/GMT/UTC, on-site/onsite/in office/hybrid/relocate/relocation/commute, clearance/TS/SCI/secret/export control/ITAR, fluent/fluency/proficient/native/language names, certified/certification/license, salary/compensation/pay range/$/€/£ with numbers, notice period/start date/available to start, and (added after the gold-set labeling showed the first list missed about 21% of real requirement sentences) office, in person, a line starting with "Location:", the word remote, degree abbreviations (BSc, BEng, MSc, BA, BS, MS), graduating, start immediately, shift, "following countries/locations". Keep at most 60 sentences and 6,000 characters (first ones win). If nothing matches, the posting has no description requirements and no LLM call is made.
 2. Haiku 5.5 (`classify` purpose `extract_description`, temperature 0, `cacheSystem: true`, `maxOutputTokens: 1,500`) with the description prompt and the kept sentences, numbered.
 3. For each returned requirement, code checks:
-   - the `quote`, whitespace-collapsed, is a substring of the kept text (otherwise dropped and counted as `quoteRejected`; the model must not invent text);
+   - the `quote`, whitespace-collapsed, is a substring of the kept text (otherwise dropped and counted as `quoteRejected`; the model must not invent text); the row is stored under the whole kept sentence containing it (6.3, D35), and the prompt asks for whole sentences;
+   - every place string the model wrote in a condition (countries, regions, subdivisions, excluded countries, clearance country) appears in that sentence as whole words, case-insensitive (otherwise dropped and counted as `quoteRejected`, D35);
    - `strength = 'preferred'` → dropped (not a knockout);
    - conditions map and pass the consistency checks (7.6), otherwise that requirement is dropped and counted.
-4. Requirements with confidence below the threshold are re-sent **one at a time** to Sonnet 5.5 as a single sentence (purpose `extract_description_large`), which keeps escalation cheap. Still below → stored as `needs_review`.
+4. Sentences whose requirement confidence is below the threshold are re-sent **one at a time** to Sonnet 5.5 as a single sentence (purpose `extract_description_large`), which keeps escalation cheap; every valid required item Sonnet returns for the sentence is kept. Still below → stored as `needs_review`. Counted in `requirementsEscalated`.
 5. Store each requirement as a description row (6.3) and link it.
 6. A failed extraction call is retried on the next run; after 3 failed runs the posting is `failed` (its form questions still count).
 
@@ -338,11 +340,25 @@ Rules:
 
 ### 7.7 Form vs description precedence (Q3, Q18)
 
-Computed when reading (`loadPostingConditions`), not stored: a description condition is `superseded` when the same posting has a classified form condition of the same `type`. Both stay in the result, so pages can show both sentences; Spec 03 ignores superseded items for verdicts.
+Computed when reading (`loadPostingConditions`), not stored: a description condition is `superseded` when the same posting has a classified form condition of the same `type` that is **at least as specific** (D37). Both stay in the result, so pages can show both sentences; Spec 03 ignores superseded items for verdicts.
+
+Per type, the form condition does **not** supersede the description one when:
+
+| Type | Not superseded when |
+|---|---|
+| `sponsorship` | the form's `sponsorshipAvailable` is null (only asked) and the description states it ("we do not sponsor") |
+| `location` | the description allows a country, region or subdivision the form doesn't list, names subdivisions while the form allows whole countries ("must reside in CA, TX or NY" vs a form allowing the US), or excludes a country the form doesn't |
+| `work_authorization` | the description names a country the form doesn't |
+| `min_experience` | the description asks for more years |
+| `degree` | the description asks for a higher level |
+| `language` | the languages differ, or the description states a CEFR level the form doesn't (or a higher one) |
+| `timezone` | the form states no zone, window or overlap and the description does |
+| `salary` | the form has no range and the description has one |
+| any other type | never: the form wins |
 
 ### 7.8 Overrides (Q11)
 
-`overrides.json` is validated with `Override` when `normalize` starts; an invalid file fails the run before any LLM call. Overrides are applied before the skip list and the LLM, and re-applied on every run to questions whose stored `method` is not `override`, so a merged override takes effect the next day. The run summary lists up to 50 `needs_review` questions (text, current best guess, hash) for Osama to decide in a PR.
+`overrides.json` is validated with `Override` when `normalize` starts; an invalid file fails the run before any LLM call. Overrides are applied before the skip list and the LLM, and re-applied on every run to questions whose stored `method` is not `override` or whose stored conditions differ from the file, so a merged or edited override takes effect the next day; a row decided by a removed entry goes back to `pending` (§14 note 33). The run summary lists up to 50 `needs_review` questions (text, current best guess, hash) for Osama to decide in a PR.
 
 ### 7.9 Run stats
 
@@ -413,7 +429,7 @@ Claude drafts every label from production data following `LABELING_GUIDE.md`, in
 
 ## 10. Non-functional requirements
 
-- Estimated LLM spend: about $4 for the first backlog (≈ 4,000 question calls, ≈ 14,000 description calls, ~10% escalations), then about $1–2 a month. The $10 cap in `LlmClient` is the hard limit.
+- Estimated LLM spend: about $4 for the first backlog (≈ 4,000 question calls, ≈ 14,000 description calls, ~10% escalations), then about $1–2 a month. The monthly cap in `LlmClient` (`llm.monthly_cap_usd`, $8 since D36, leaving room inside the $10 credit for live evals) is the hard limit.
 - A daily run stays within 45 minutes of LLM work; the workflow within 150 minutes.
 - No new external dependency: language detection, pre-filter, place tables, scoring are written in the packages.
 - Logs never contain descriptions or full prompts; `last_error` and notes are truncated to 200 characters.
@@ -474,9 +490,65 @@ Claude drafts every label from production data following `LABELING_GUIDE.md`, in
 | Q24 | Keep the original LLM design (not rules-only or a free model) |
 | R3 defaults | `allowedSubdivisions` on location conditions; precedence computed at read time; Sonnet escalation of single description sentences; pre-filter recall gate 95%; language-detection heuristic and threshold; workflow timeout 150 minutes |
 
+## 14. Implementation notes (20 Dec 2026)
+
+Choices made while building, for review. None changes a decision in §13.
+
+1. **Extra column `postings.normalization_attempts`** (integer, default 0) in the `normalization` migration. §7.5 step 6 ("after 3 failed runs the posting is `failed`") needs a per-posting counter that survives between runs, and §6.1 had none. It is reset to 0 on a successful extraction and by `--reclassify`.
+2. **Migration** `20261219141648_normalization` is drizzle-generated (the `condition` → `conditions` prompt answered "create", so `condition` is dropped, not renamed; no code ever wrote it) with the two settings rows appended by hand (`ON CONFLICT DO NOTHING`).
+3. **`temperature`** is a new optional field of `CompleteJsonRequest` and the transport (§7.4 and §7.5 ask for temperature 0; the Spec 00 client had no such field). `completeJsonWithMeta` is a required method of `LlmClient`; `costUsd(price, input, output)` keeps working next to the new `costUsd(price, tokens)`.
+4. **Prices** are the §3 table as written. Note: Sonnet's cache hit there ($0.10) is 0.05× of input, not the 0.1× ratio §5.2 mentions for Opus; Opus is priced at 1.25× / 0.1× ($5 / $0.40).
+5. **Pre-filter patterns** were extended after the gold-set labeling found ~21 % of real requirement sentences missed (coordinator, 19 Dec 2026): `office`, `in person`, `remote`, `shift`, a line starting `Location:`, degree abbreviations (BSc, BEng, MSc, BA, BS, MS), `graduat…`, `start immediately` / `immediate start`, `following countries|locations`. Degree abbreviations are matched **case-sensitively** so "200 ms" or "bs" are not kept; §7.5 is being updated by the coordinator.
+6. **Skip list safety veto:** a free-text label that also contains a screening word (authorized, sponsor, visa, citizen, reside, located, relocate, salary, years, degree, notice, time zone, country, "city and state", on-site, hybrid, fluent, certified, licence…) is never skipped, so "If located in the US, in what city and state do you reside?" still reaches the classifier. Follow-up patterns are anchored at the start of the label ("If yes/other …, please …", "Please specify").
+7. **Place tables** are generated once from Node's ICU data (`scripts/generate-places-data.mjs`: 250 countries with English and native names, 184 ISO 639-1 languages, ISO 4217 currencies) plus hand-written aliases, regions, 57 US states/DC/territories, 13 Canadian provinces/territories and 4 UK nations. Not mapped on purpose (ambiguous, so they go to review): "Europe", "South America", a bare `$`, "dollars", "pounds", "rupees", "IST", "AST", "BST". Code expansions: EU/EEA in a work-authorization condition → member states (`mode: any`); "US time zones" → the four continental US zones; a region word written as a country (or the reverse) is moved to the right list; `CST` means US Central.
+8. **Timezones** map to IANA names (abbreviations, whole-hour `UTC±h` → `Etc/GMT∓h`, valid IANA names); an unknown zone is a mapping failure like an unknown place.
+9. **Question without a named country** ("authorized to work in the country where this job is located"): the prompt and the labeling guide use `other_required` with `requiredAnswer: "yes"`, because `work_authorization` needs at least one country and questions are shared across postings.
+10. **Unknown subdivision** ("Greater London"): the prompt asks the model to put it in `subdivisions` with its country, so code can keep it out of the condition and cap the confidence (§7.6). If nothing known is left, the location condition is a mapping failure.
+11. **A mapping failure on Haiku's answer is not escalated** to Sonnet: §7.4 treats it like a failed call (attempt counted, retried next run, review after 3). A failed Sonnet call after a low-confidence Haiku answer is also a failed attempt.
+12. **Description escalation** sends the kept sentence that contains the quote (not just the quote) to Sonnet; the result is stored under the first pass's quote, so one sentence is one row. If Sonnet calls it preferred or finds nothing, it is dropped; if the Sonnet call fails, Haiku's guess is stored as `needs_review`. Sonnet's description calls use 600 output tokens.
+13. **Quote check** allows only whitespace collapsing and straight/curly quote and dash normalisation; a quote spanning two kept sentences is accepted.
+14. **Language** is detected only for postings with `language = null` (§7.2 step 1); an edit to a posting does not re-detect it. `other` postings become `skipped` only when `pending` or `budget_paused`.
+15. **Selection:** closed postings are not excluded (§7.2 does not say so). `--posting <id>` processes that posting whatever its status (manual diagnosis) if it is English; an unknown id fails with `POSTING_NOT_FOUND`.
+16. **A posting with a pending form question stays `pending`** even when its description was extracted; its description is re-extracted next run (idempotent: links are replaced), because there is no "extracted" marker.
+17. **Shared questions:** one in-run promise per question, so a question linked to many postings is classified once even with 8 workers. Concurrency: `llm.concurrency` workers, each processing postings sequentially, plus a semaphore around the client.
+18. **Time limit** is checked before each posting is started; postings in flight finish.
+19. **`--reclassify`** also clears the reset questions' conditions, and requires `PASSED` for **both** current prompt versions (`recorded/<question-version>/PASSED` and `recorded/<description-version>/PASSED`). Description rows reset to `pending` are filled in when their sentence is extracted again.
+20. **Stats:** `questionsReset` is added to §7.9. `questionsOverride` includes overrides re-applied at the start of the run. `llmCalls` is the number of `llm_usage` rows of the run (retries included).
+21. **Needs-review list** shows all `needs_review` questions in the database (oldest first, up to 50, with the total), not only this run's.
+22. **Evals data format** is defined in `packages/evals/LABELING_GUIDE.md` and `README.md` (one JSON object per line, `//` comments allowed). `packages/evals/data/` starts empty; `--recorded` with no data exits 0 with a message. The synthetic fixtures live in `packages/evals/test/fixtures/`.
+23. **Eval exit codes:** 0 passed / provisional / nothing to evaluate / no recordings yet for the current prompt versions (code-only parts are still scored); 1 binding gate failure, malformed data, a missing recording, or a failed live run; 2 usage or configuration error. "A missing recording fails" applies once recordings exist for a prompt version; before the first live run CI would otherwise fail as soon as gold data lands.
+24. **Gate binds** only when every row is reviewed and every set has its spec size (300 / 40 / 300 / 25 for "~30"). A failed item counts as wrong; a `needs_review` item counts with its stored best guess. Description recall/precision are reported, not gated. Gold items whose condition matches the skip list fail the gate. Unmapped places are visible in the question mistakes; the tables themselves are tested with real strings (all of Pulumi's state options, aliases, native names).
+25. **Evals live run** uses the guarded client; without `DATABASE_URL` it uses an in-memory usage store capped at `EVAL_MAX_USD` (default $1, new in `.env.example`), so evals.yml needs only `ANTHROPIC_API_KEY`. evals.yml uploads `recorded/` and `report.md` as an artifact with `actions/upload-artifact@v4` (the only action not already used in the repo; Dependabot keeps it current), because the job cannot push: recordings and `PASSED` reach the repo by committing them from the artifact or from a local `--live` run.
+26. **CI** runs `pnpm --filter @qualifly/evals eval --recorded --no-report` after the tests.
+27. **Biome** ignores `packages/evals/data` and `packages/evals/recorded`; `packages/evals/report.md` is git-ignored.
+
+
+### Added by the coordinator before review (20 Dec 2026)
+
+- **Gold drafts imported.** `packages/evals/data/*.jsonl` hold the labeling agent's drafts (432 questions, 46 descriptions, 300 titles, 33 language items), converted by `scripts/import-drafts.ts`, every row `reviewed: false`. Question `textHash` values are computed with Spec 01's `questionTextHash` and match production. The language set holds full descriptions, not the first 600 characters, so detection is measured on what it really reads.
+- **Language detection:** a posting that announces an English version ("English version below/follows") counts as English. Measured on `language.jsonl`: 93.9% before, 100% after. Reading the whole text in 200-word chunks was tried and scored lower (English boilerplate at the end of French and Spanish postings).
+- **Policy P1 is open.** The question prompt labels "authorized to work in the country where this job is located" as `other_required: yes`; the draft gold set labels it informational. Osama decides in the review sheet; prompt, guide and gold are aligned before the gate counts (`LABELING_GUIDE.md` §9).
+
+### Review fixes (20 Dec 2026)
+
+28. **Description rows keyed by the whole sentence (D35).** See §6.3 and §7.5. Prompt versions are now `question-2026-12-20.1` and `description-2026-12-20.1` (the description prompt asks for whole sentences; the shared text says to add a city's country only when the text or options name it, since descriptions must not carry places the sentence doesn't contain).
+29. **Work authorization over a bloc** (EU/EEA) is always `mode: "any"`; `"all"` with a bloc plus another country or bloc is a mapping failure.
+30. **Ambiguous places are a mapping failure, never a guess:** upper-case two-letter tokens that are both an ISO country and a US/Canadian subdivision code (CA, IN, DE, GA, PA, AL, AR, CO, ID, LA, MA, MD, ME, MN, MO, MT, NC, NE, SC, SD, VA, …; US territories such as PR are the same place either way and stay mapped), and names that are both a country and another country's state ("Georgia") in `countries`, `excludedCountries` or work authorization. In `subdivisions`, a two-letter code is the state ("CA" = California); the name "Georgia" is US-GA only next to another US state.
+31. **Provider-wide failures stop the run (D36 context).** An authentication or permission error (401/403), a credit or billing error (400/402 whose message mentions credit balance or billing), or the 5th transport failure in a row in one run stops the run like a budget pause: no attempt is counted for the failure that triggers the stop, every unfinished selected posting becomes `budget_paused`, the run succeeds with `providerStopped: true` and `stopReason`, and the summary shows a "Normalize stopped early" line. The up to 4 transport failures before the 5th are still counted against their items (each needs 3 failed runs to reach review). The guarded client now puts `{ transport: true, status }` in an `LLM_FAILED` raised by the transport (`isTransportFailure`, `isProviderAccountError` in `@qualifly/platform`).
+32. **`failed_attempts`:** a question sent to review by its 3rd failed run gets `method = 'failed_attempts'`; `--reclassify` resets those (whatever their prompt version) and resets every `failed` posting to `pending` with its attempts cleared.
+33. **Overrides stay in step with the file:** an entry is re-applied when the stored conditions differ (an edited entry; compared key-order-independently), and rows decided by an override whose entry was removed go back to `pending` (their postings too) and are classified again. `isScreening` has no column; an entry's effect is its conditions. New stat `overridesRemoved`.
+34. **Calibration** uses Haiku's first-pass answer of every LLM-classified gold question (`QuestionDecision.firstPass`, also available from recordings), since the threshold decides whether that answer is accepted.
+35. **Pre-filter recall** counts a gold sentence as kept only when one kept sentence contains all of it.
+36. **Re-queued postings:** a posting with `language = 'other'` that Spec 01 re-queued (`pending`) is detected again. Failed-extraction counts are tied to the content: a new column `postings.normalization_attempted_at` (migration `20261220024242_normalization_fixes`) records when the last failure was counted, and failures counted before the posting's `last_changed_at` (set by Spec 01 on every content change) no longer count. This was the simplest correct option: Spec 01 doesn't need to change, and a per-hash counter would need two columns.
+37. **Monthly cap $8 (D36):** live eval runs without `DATABASE_URL` don't write `llm_usage`, so the production cap is lowered from $10 to $8 to keep evals inside the $10 credit: the same migration runs `UPDATE settings SET value = '8' WHERE key = 'llm.monthly_cap_usd' AND value = '10'` (a value already changed by hand is kept) and `SETTING_DEFAULTS` is 8. `EVAL_MAX_USD` stays $1 per run.
+38. **New stats** in §7.9: `requirementsEscalated`, `providerStopped`, `stopReason`, `overridesRemoved` (with `questionsReset` from note 20). The first item of note 10 is superseded by note 28: in descriptions, a city's country is added only when the sentence names it.
+
+
 ## Changelog
 
 | Date | Change |
 |---|---|
 | 19 Dec 2026 | Approved after Rounds 1 and 2 (Q1–Q24) |
 | 19 Dec 2026 | §7.5 pre-filter patterns extended after the gold-set draft measured a 21% miss rate with the first list |
+| 20 Dec 2026 | Built. Implementation notes in §14 |
+| 20 Dec 2026 | Review fixes: description rows keyed by the whole sentence (D35), provider-wide stops and $8 cap (D36), precedence by specificity (D37); notes 28–38 in §14 |
