@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q389",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "641a55b9aa29e9d19837c98ce307354978259a00f6a6a5d2a1d8b22cdf748161",
+      "response": {
+        "isScreening": true,
+        "conditions": [],
+        "confidence": 0.7,
+        "note": "Asks which clearance the applicant holds, with a 'None' option. Per the select-question rule, no clearance condition is stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

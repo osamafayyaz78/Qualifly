@@ -1,0 +1,25 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q131",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "2e08147df6fe7e571f757ae2bc9a95e7e6f52405156bf5f4bbe8d006f28c9a45",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "salary",
+            "range": null
+          }
+        ],
+        "confidence": 0.9,
+        "note": "Asks about pay expectations; the label states no figures, so the range is null."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

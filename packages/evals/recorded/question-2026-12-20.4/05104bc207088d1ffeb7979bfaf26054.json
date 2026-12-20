@@ -1,0 +1,28 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q248",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "562c2da77c002c33ae26b75bb49b92b29910965d8e063cf6aab0699c87f8aaf9",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "onsite",
+            "mode": "onsite",
+            "locations": [
+              "San Mateo, CA"
+            ]
+          }
+        ],
+        "confidence": 0.88,
+        "note": "Requires commuting distance to San Mateo, CA or willingness to relocate; no days stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

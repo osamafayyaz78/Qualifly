@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q124",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "e37bcc1d67a74da2d0c2f0f5e9e5cbc2f1bda89fe3172ec79e34698cecf546e6",
+      "response": {
+        "isScreening": false,
+        "conditions": [],
+        "confidence": 0.97,
+        "note": "Asks which programming language the applicant prefers; not a screening question."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

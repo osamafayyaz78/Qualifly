@@ -1,0 +1,88 @@
+{
+  "promptVersion": "description-2026-12-20.4",
+  "kind": "description",
+  "itemId": "d038",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "36073ccd9d0f2a1322ff2c3012ca96d303d3536af8d7a4fd7ffb1cd77682210e",
+      "response": {
+        "requirements": [
+          {
+            "quote": "Knowledge of German, with a willingness to improve, is desirable.",
+            "strength": "preferred",
+            "conditions": [
+              {
+                "type": "language",
+                "language": "German",
+                "minLevel": null
+              }
+            ],
+            "confidence": 0.6
+          },
+          {
+            "quote": "Bachelor's degree in computer science or a related technical field or equivalent working experience;",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "degree",
+                "minLevel": "bachelor",
+                "field": "computer science or a related technical field",
+                "equivalentAccepted": true
+              }
+            ],
+            "confidence": 0.85
+          },
+          {
+            "quote": "English and German.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "language",
+                "language": "English",
+                "minLevel": null
+              },
+              {
+                "type": "language",
+                "language": "German",
+                "minLevel": null
+              }
+            ],
+            "confidence": 0.35
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "extract_description_large",
+      "model": "large",
+      "promptHash": "5d1975c2e32c6c6b325f43832b71d114450aeada3a97321f4e8cbfdc1637aa57",
+      "response": {
+        "requirements": [
+          {
+            "quote": "English and German.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "language",
+                "language": "English",
+                "minLevel": null
+              },
+              {
+                "type": "language",
+                "language": "German",
+                "minLevel": null
+              }
+            ],
+            "confidence": 0.4
+          }
+        ]
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

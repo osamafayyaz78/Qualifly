@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q145",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "5db845acae7a1390938ba670d5ffbe4d1782ecb1ad01752a44e3ac85458eb8de",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "onsite",
+            "mode": "hybrid",
+            "locations": []
+          }
+        ],
+        "confidence": 0.85,
+        "note": "Requires 3 office days per week (hybrid). The office is not named, so no locations are listed."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

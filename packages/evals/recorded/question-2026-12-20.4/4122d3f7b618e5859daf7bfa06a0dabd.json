@@ -1,0 +1,40 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q391",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "acef56baae2a83567d0983bf7e41b93bcd4a2f035f4dd5d02d6050c5bc1ad993",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "location",
+            "allowed": {
+              "countries": [
+                "United States"
+              ],
+              "regions": [],
+              "subdivisions": []
+            },
+            "excludedCountries": []
+          },
+          {
+            "type": "timezone",
+            "timezones": [
+              "ET"
+            ],
+            "utcWindow": null,
+            "minOverlapHours": null
+          }
+        ],
+        "confidence": 0.85,
+        "note": "Asks whether applicant is in ET zone within the US: location for US plus ET timezone."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

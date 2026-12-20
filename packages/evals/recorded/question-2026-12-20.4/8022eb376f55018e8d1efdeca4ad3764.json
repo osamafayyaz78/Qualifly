@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q163",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "30833695d33c47fc8779c26ff96d02c2a19a3974e45a13a4d995e2f4dd691573",
+      "response": {
+        "isScreening": true,
+        "conditions": [],
+        "confidence": 0.85,
+        "note": "Asks for country and time zone as free text with no restriction stated; no condition."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

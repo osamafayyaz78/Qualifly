@@ -1,0 +1,28 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q332",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "c732d6037b2fee916fc9e97aead8a86a937ce7b167185be052b08ac642b195ec",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "onsite",
+            "mode": "hybrid",
+            "locations": [
+              "Tel Aviv"
+            ]
+          }
+        ],
+        "confidence": 0.93,
+        "note": "Asks about commuting to the Tel Aviv office three days a week: hybrid attendance."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

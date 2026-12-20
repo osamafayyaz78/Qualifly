@@ -1,0 +1,32 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q278",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "474893a2d3331bec957814b589933a31c170b91bc72231bbdecf667cc6d5e9d1",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "location",
+            "allowed": {
+              "countries": [
+                "United States"
+              ],
+              "regions": [],
+              "subdivisions": []
+            },
+            "excludedCountries": []
+          }
+        ],
+        "confidence": 0.93,
+        "note": "Asks applicant to confirm US residence; the label states the requirement."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

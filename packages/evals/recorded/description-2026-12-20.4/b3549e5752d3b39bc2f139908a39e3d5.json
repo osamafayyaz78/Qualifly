@@ -1,0 +1,101 @@
+{
+  "promptVersion": "description-2026-12-20.4",
+  "kind": "description",
+  "itemId": "d043",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "44adc4673067240ac780a440f595d9e6a83ad60df2e99581341d1687f5ffb5f7",
+      "response": {
+        "requirements": [
+          {
+            "quote": "3+ years of professional software development experience",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "min_experience",
+                "years": 3,
+                "skill": "professional software development"
+              }
+            ],
+            "confidence": 0.9
+          },
+          {
+            "quote": "Good spoken and written English for working with U.S. teams",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "language",
+                "language": "English",
+                "minLevel": null
+              }
+            ],
+            "confidence": 0.7
+          },
+          {
+            "quote": "Availability for overlap with U.S. business hours",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "timezone",
+                "timezones": [
+                  "U.S. business hours"
+                ],
+                "utcWindow": null,
+                "minOverlapHours": null
+              }
+            ],
+            "confidence": 0.45
+          },
+          {
+            "quote": "Based in Colombia, with a reliable home office setup and stable internet connection",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "location",
+                "allowed": {
+                  "countries": [
+                    "Colombia"
+                  ],
+                  "regions": [],
+                  "subdivisions": []
+                },
+                "excludedCountries": []
+              }
+            ],
+            "confidence": 0.85
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "extract_description_large",
+      "model": "large",
+      "promptHash": "89d24bd83133b807d16128f474bd8d23b2de4ca99b4ba354ce71d5bcd18247ab",
+      "response": {
+        "requirements": [
+          {
+            "quote": "Availability for overlap with U.S. business hours",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "timezone",
+                "timezones": [
+                  "U.S. business hours"
+                ],
+                "utcWindow": null,
+                "minOverlapHours": null
+              }
+            ],
+            "confidence": 0.4
+          }
+        ]
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q155",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "95d00571f3cc32e154fe7d6bfbdc9b21be070090aa7b9bb6936fc65e83601a5c",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "onsite",
+            "mode": "hybrid",
+            "locations": [
+              "San Francisco"
+            ]
+          }
+        ],
+        "confidence": 0.9,
+        "note": "Asks willingness to work four days per week in the San Francisco office; four days is hybrid."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

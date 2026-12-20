@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q093",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "3f9bd5fadd4f1c0518280bf045f27cc59a2ba11a78a26a98e95d37dbd2c4782f",
+      "response": {
+        "isScreening": false,
+        "conditions": [],
+        "confidence": 0.9,
+        "note": "Acknowledgement of an interviewer AI policy; no eligibility condition."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

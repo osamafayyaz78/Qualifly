@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q085",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "e65a03566c8152aae1666fc34553c6d6464c457baecf86f8a0d0af3b6c7ca94c",
+      "response": {
+        "isScreening": false,
+        "conditions": [],
+        "confidence": 0.97,
+        "note": "Acknowledgement of privacy notice and arbitration agreement; no condition."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

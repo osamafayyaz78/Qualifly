@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q279",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "3e44b31165972a9aeb9f8d84d23bfa34ba4efaadce0a5123d245564c64c2ae67",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "min_experience",
+            "years": 4.5,
+            "skill": "backend engineer"
+          }
+        ],
+        "confidence": 0.95,
+        "note": "Requires 4.5+ years as a backend engineer, excluding internships."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

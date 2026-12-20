@@ -1,0 +1,59 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q265",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "25945fe95a9c8778805a518f15c3b39206286d5270b3892f7f6c673c7c170b6e",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "location",
+            "allowed": {
+              "countries": [],
+              "regions": [],
+              "subdivisions": [
+                "Ontario",
+                "British Colombia"
+              ]
+            },
+            "excludedCountries": []
+          }
+        ],
+        "confidence": 0.8,
+        "note": "Residence limited to Ontario or British Colombia (spelling as written); country not named, and 'None' is the alternative."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "classify_question_large",
+      "model": "large",
+      "promptHash": "25945fe95a9c8778805a518f15c3b39206286d5270b3892f7f6c673c7c170b6e",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "location",
+            "allowed": {
+              "countries": [],
+              "regions": [],
+              "subdivisions": [
+                "Ontario",
+                "British Colombia"
+              ]
+            },
+            "excludedCountries": []
+          }
+        ],
+        "confidence": 0.8,
+        "note": "Residence restricted to listed provinces; country not named, so none added. 'British Colombia' copied as written."
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

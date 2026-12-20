@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q078",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "09b3c772f8617f844bbfeef2c78db9457276637d473b55994d391649742d0a33",
+      "response": {
+        "isScreening": false,
+        "conditions": [],
+        "confidence": 0.97,
+        "note": "Marketing opt-in for future openings; not a screening question."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

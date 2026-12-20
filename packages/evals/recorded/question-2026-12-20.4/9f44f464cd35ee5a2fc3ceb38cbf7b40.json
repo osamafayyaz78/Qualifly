@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q421",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "1e56034e00ffc0876e99c931890910d8e38aab63c0176ef862d5c8953209b477",
+      "response": {
+        "isScreening": false,
+        "conditions": [],
+        "confidence": 0.7,
+        "note": "Free-text question asking which certifications the applicant holds; no required certification is stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

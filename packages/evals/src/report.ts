@@ -15,6 +15,8 @@ export interface ReportInput {
   missingRecordings: string[];
   /** Live runs: spend of this run in USD, when known. */
   costUsd?: number | null;
+  /** Paid model calls in a live run; the rest were replayed from recordings (fill mode). */
+  liveCalls?: number | null;
 }
 
 const cell = (s: string) => s.replace(/\|/g, "\\|").replace(/\s+/g, " ").slice(0, 140);
@@ -37,7 +39,7 @@ export function renderReport(r: ReportInput): string {
     "",
     `Prompts: \`${r.promptVersions.question}\`, \`${r.promptVersions.description}\` · confidence threshold ${r.threshold}${
       r.costUsd != null ? ` · spend $${r.costUsd.toFixed(4)}` : ""
-    }`,
+    }${r.liveCalls != null ? ` · ${r.liveCalls} new model call(s), the rest replayed` : ""}`,
     "",
   ];
   if (r.notices.length) out.push(...r.notices.map((n) => `> ${n}`), "");

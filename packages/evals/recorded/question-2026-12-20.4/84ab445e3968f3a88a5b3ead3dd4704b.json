@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q073",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "f0d917783832e561d68f2872dde84ae7a2c3c395537a7a5df351e4172a959a5e",
+      "response": {
+        "isScreening": false,
+        "conditions": [],
+        "confidence": 0.99,
+        "note": "Marketing question about how the applicant heard of the role."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

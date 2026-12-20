@@ -1,0 +1,76 @@
+{
+  "promptVersion": "description-2026-12-20.4",
+  "kind": "description",
+  "itemId": "d008",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "5a07d6ba13acad66691471370270bb66e0db22c1ef9bccc8e30d4f85b4f09d51",
+      "response": {
+        "requirements": [
+          {
+            "quote": "Location: This is an in-person opportunity in Singapore.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "onsite",
+                "mode": "onsite",
+                "locations": [
+                  "Singapore"
+                ]
+              }
+            ],
+            "confidence": 0.85
+          },
+          {
+            "quote": "Visas: We’re happy to sponsor international candidates!",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "sponsorship",
+                "sponsorshipAvailable": true
+              }
+            ],
+            "confidence": 0.9
+          },
+          {
+            "quote": "While we cannot guarantee your visa, we have historically been successful in sponsoring candidates from all over the world.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "sponsorship",
+                "sponsorshipAvailable": true
+              }
+            ],
+            "confidence": 0.5
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "extract_description_large",
+      "model": "large",
+      "promptHash": "b13e01782fac3449ff6e1a408472cdde98d3677ba64e4bd21a43d928c3f24a85",
+      "response": {
+        "requirements": [
+          {
+            "quote": "While we cannot guarantee your visa, we have historically been successful in sponsoring candidates from all over the world.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "sponsorship",
+                "sponsorshipAvailable": true
+              }
+            ],
+            "confidence": 0.7
+          }
+        ]
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

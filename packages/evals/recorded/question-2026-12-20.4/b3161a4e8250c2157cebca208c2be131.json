@@ -1,0 +1,32 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q357",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "ce658c28369108e7152a6178a4d364aaf7dffd800e27cdc3569fe83ab1b479d1",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "work_authorization",
+            "countries": [
+              "U.S."
+            ],
+            "mode": "any"
+          },
+          {
+            "type": "other_required",
+            "requiredAnswer": "yes"
+          }
+        ],
+        "confidence": 0.8,
+        "note": "U.S. person status or U.S. clearance eligibility required (and/or); clearance level not stated, so no clearance condition."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

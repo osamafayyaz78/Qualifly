@@ -1,0 +1,43 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q234",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "4347869e5978b5e5ec56dd3673611da9a4a4fdc907999d03c1788a8d64825f70",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "other_required",
+            "requiredAnswer": "no"
+          }
+        ],
+        "confidence": 0.6,
+        "note": "Work-rights question with no country named. Answer 'No' (no visa needed) is inferred as the passing answer."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "classify_question_large",
+      "model": "large",
+      "promptHash": "4347869e5978b5e5ec56dd3673611da9a4a4fdc907999d03c1788a8d64825f70",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "sponsorship",
+            "sponsorshipAvailable": null
+          }
+        ],
+        "confidence": 0.8,
+        "note": "Asks whether right to work depends on a visa or permit now or later; no country named and no statement on whether sponsorship is offered."
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

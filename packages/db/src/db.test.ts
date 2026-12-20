@@ -101,7 +101,7 @@ describe.skipIf(!url)("database (TEST_DATABASE_URL)", () => {
     const map = Object.fromEntries(rows.map((r) => [r.key, r.value]));
     expect(map["llm.monthly_cap_usd"]).toBe(8); // lowered from 10 by D36
     expect(map["llm.paused"]).toBe(false);
-    expect(map["llm.confidence_threshold"]).toBe(0.7);
+    expect(map["llm.confidence_threshold"]).toBe(0.55);
     expect(map["sources.greenhouse.enabled"]).toBe(true);
     expect(map["llm.concurrency"]).toBe(8);
     expect(map["normalize.max_minutes"]).toBe(45);

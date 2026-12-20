@@ -1,0 +1,29 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q153",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "261016e9d831d71adea334104aee47eb2f16dd83289d35ddff2e9fc952d30787",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "other_required",
+            "requiredAnswer": "yes"
+          },
+          {
+            "type": "sponsorship",
+            "sponsorshipAvailable": null
+          }
+        ],
+        "confidence": 0.7,
+        "note": "Asks work authorization for an unnamed country (own residence); options mention sponsorship, which is not stated as offered."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

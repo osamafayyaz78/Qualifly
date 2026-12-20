@@ -1,0 +1,29 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q216",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "1b8d85b555abdda1b089b5cb89f9ad784d484e275f8e39e866a2e4ccc0788337",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "onsite",
+            "mode": "relocate",
+            "locations": [
+              "SF Bay Area",
+              "New York"
+            ]
+          }
+        ],
+        "confidence": 0.8,
+        "note": "Requires willingness to relocate to SF Bay Area or New York; also mentions hybrid in-office work with no days stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

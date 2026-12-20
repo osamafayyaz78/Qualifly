@@ -1,0 +1,25 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q089",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "e22a776e80b510f265813f5296b26f022c148d7e8bc29654820635e606fdea73",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "sponsorship",
+            "sponsorshipAvailable": null
+          }
+        ],
+        "confidence": 0.95,
+        "note": "Asks whether the applicant needs sponsorship for US work; does not state whether the employer offers it."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

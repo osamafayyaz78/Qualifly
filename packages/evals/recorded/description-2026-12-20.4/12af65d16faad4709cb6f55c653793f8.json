@@ -1,0 +1,65 @@
+{
+  "promptVersion": "description-2026-12-20.4",
+  "kind": "description",
+  "itemId": "d004",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "0c057023adf495bb325b7726d662f71f4f1c538773da09f8bc633a8d3b197918",
+      "response": {
+        "requirements": [
+          {
+            "quote": "8+ years in the software industry, with direct ownership of an AI or LLM-powered product in a product management or engineering leadership role",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "min_experience",
+                "years": 8,
+                "skill": "software industry"
+              }
+            ],
+            "confidence": 0.85
+          },
+          {
+            "quote": "Please submit your application in English.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "language",
+                "language": "English",
+                "minLevel": null
+              }
+            ],
+            "confidence": 0.6
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "extract_description_large",
+      "model": "large",
+      "promptHash": "2f76dcc0b4e89d7ecf7b47f2e4dad1e405dc548c6eb8bf9bc43c84601e004cd5",
+      "response": {
+        "requirements": [
+          {
+            "quote": "Please submit your application in English.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "language",
+                "language": "English",
+                "minLevel": null
+              }
+            ],
+            "confidence": 0.6
+          }
+        ]
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q369",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "48cfbb20ed08affdc9f0f3edf89ff96303b95c1dd35d0618996a270e7034d298",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "work_authorization",
+            "countries": [
+              "India"
+            ],
+            "mode": "any"
+          }
+        ],
+        "confidence": 0.93,
+        "note": "Asks eligibility to work in India; the options refer to the role's country, which the label names as India."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

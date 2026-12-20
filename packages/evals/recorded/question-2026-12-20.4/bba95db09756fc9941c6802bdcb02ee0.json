@@ -1,0 +1,28 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q100",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "ddf52bcdbe76d211b579d418976b74d30ec65831c47fe21c311aa6005659b654",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "work_authorization",
+            "countries": [
+              "United States"
+            ],
+            "mode": "any"
+          }
+        ],
+        "confidence": 0.97,
+        "note": "Asks whether the applicant is authorized to work in the U.S.; no sponsorship stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

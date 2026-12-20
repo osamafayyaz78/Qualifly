@@ -1,0 +1,25 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q177",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "fc975338dbd45e86cbb3fd4739772e26451c38f342cc4b94d557bb49baaa9396",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "salary",
+            "range": null
+          }
+        ],
+        "confidence": 0.9,
+        "note": "Asks for expected base pay; no pay range is stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

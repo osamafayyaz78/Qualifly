@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q229",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "8a458d68acacc90df02fa8da3d4d8643e911c2765303e0a26674d91dda277667",
+      "response": {
+        "isScreening": true,
+        "conditions": [],
+        "confidence": 0.7,
+        "note": "Asks whether the applicant lives in AMBA, a metro area. No requirement or country is stated, so no location condition."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q190",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "80f63c7f81eae507e368fc15321e07f53682c6b0c0c2ddbc40b63a43bf17177c",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "work_authorization",
+            "countries": [
+              "Canada"
+            ],
+            "mode": "any"
+          }
+        ],
+        "confidence": 0.93,
+        "note": "Asks whether the applicant has the right to work in Canada."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

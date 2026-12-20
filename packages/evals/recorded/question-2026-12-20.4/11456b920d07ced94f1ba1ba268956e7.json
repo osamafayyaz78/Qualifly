@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q175",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "9fe0bf40da05a1b85a9bba23b84f9ccc46a62a626cd2d024cc026983a080c96d",
+      "response": {
+        "isScreening": true,
+        "conditions": [],
+        "confidence": 0.8,
+        "note": "Asks years of experience as a bucketed select, but states no minimum required."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

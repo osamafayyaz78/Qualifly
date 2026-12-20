@@ -1,0 +1,39 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q322",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "02c1aff3719f9605194141bddeeba42e2e06c0c44b0904f8c1acb44355bc1083",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "location",
+            "allowed": {
+              "countries": [],
+              "regions": [],
+              "subdivisions": [
+                "Detroit (within 35 miles of Downtown)"
+              ]
+            },
+            "excludedCountries": []
+          },
+          {
+            "type": "onsite",
+            "mode": "onsite",
+            "locations": [
+              "Detroit"
+            ]
+          }
+        ],
+        "confidence": 0.6,
+        "note": "Must reside within 35 miles of Downtown Detroit for in-person work; no country named and no office days stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

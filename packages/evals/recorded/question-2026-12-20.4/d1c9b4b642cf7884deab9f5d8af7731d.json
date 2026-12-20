@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q105",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "7fb3e9d52fd218dd0d2abec345dd50c668e5eee99dcad764a8cbd25c72dc7be2",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "onsite",
+            "mode": "hybrid",
+            "locations": []
+          }
+        ],
+        "confidence": 0.8,
+        "note": "Requires three in-office days per week; the office location is not named in the question."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

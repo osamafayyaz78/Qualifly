@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q017",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "0d3e759d7171469bd155a1b98a44221377b10d4d052eef4985809d3f2cd8746f",
+      "response": {
+        "isScreening": false,
+        "conditions": [],
+        "confidence": 0.9,
+        "note": "Asks for undergraduate GPA with no minimum or requirement stated; informational only."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

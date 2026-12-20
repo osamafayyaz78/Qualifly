@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q286",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "84220b5d88b38a1c6ccc5af7120f454105d782dbbfa80e4811a10fb35d2f3b36",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "clearance",
+            "level": "Full Scope Polygraph (FSP)",
+            "country": "United States"
+          }
+        ],
+        "confidence": 0.8,
+        "note": "Yes/No on holding an active FSP; polygraph is a one-country US term, so the country is implied as United States."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

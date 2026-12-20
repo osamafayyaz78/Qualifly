@@ -1,0 +1,42 @@
+{
+  "promptVersion": "description-2026-12-20.4",
+  "kind": "description",
+  "itemId": "d001",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "cf9ee57c9c62e6cbc3fee26e3a93d4556df5dd5f519dcfef156f56e8866ffcef",
+      "response": {
+        "requirements": [
+          {
+            "quote": "2+ years building production software with Python or Node.js",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "min_experience",
+                "years": 2,
+                "skill": "production software with Python or Node.js"
+              }
+            ],
+            "confidence": 0.9
+          },
+          {
+            "quote": "English proficiency sufficient for async written communication with a US-based team",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "language",
+                "language": "English",
+                "minLevel": null
+              }
+            ],
+            "confidence": 0.75
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

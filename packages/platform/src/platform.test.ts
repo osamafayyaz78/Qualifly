@@ -136,7 +136,7 @@ describe("settings", () => {
     const s = createDbSettings(fakeDb, { log: createLogger({ write: (l) => lines.push(l) }) });
     expect(await s.get("llm.monthly_cap_usd")).toBe(8); // D36 default
     expect(await s.get("llm.paused")).toBe(false);
-    expect(await s.get("llm.confidence_threshold")).toBe(0.7);
+    expect(await s.get("llm.confidence_threshold")).toBe(0.55);
     expect(lines.join("")).toContain("llm.monthly_cap_usd");
   });
 

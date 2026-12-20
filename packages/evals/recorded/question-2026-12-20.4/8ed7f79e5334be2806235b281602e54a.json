@@ -1,0 +1,37 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q237",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "efc47a6d5792a2c1f07a56f3d298cf99fc20f123ba101c72b1a3a6ee495c99dd",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "location",
+            "allowed": {
+              "countries": [
+                "Spain",
+                "Greece",
+                "Ireland",
+                "Poland",
+                "Portugal",
+                "UK"
+              ],
+              "regions": [],
+              "subdivisions": []
+            },
+            "excludedCountries": []
+          }
+        ],
+        "confidence": 0.9,
+        "note": "Asks whether the applicant is based in one of six named countries; Yes/No, so the applicant must be in one of them."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

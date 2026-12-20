@@ -1,0 +1,35 @@
+{
+  "promptVersion": "description-2026-12-20.4",
+  "kind": "description",
+  "itemId": "d011",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "bc6730db7febf4e3ab7333ad69e97004fa8743b929204911d36868d182014db6",
+      "response": {
+        "requirements": [
+          {
+            "quote": "You have at least 10 years of industry experience, including 3 years in a leadership role",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "min_experience",
+                "years": 10,
+                "skill": "industry"
+              },
+              {
+                "type": "min_experience",
+                "years": 3,
+                "skill": "leadership"
+              }
+            ],
+            "confidence": 0.85
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q018",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "ac8fc65432ef3c0d6574e11baf9fb5ead22fad86000879d23318765f97b35d44",
+      "response": {
+        "isScreening": false,
+        "conditions": [],
+        "confidence": 0.9,
+        "note": "SAT score asked for information only; no minimum or requirement stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

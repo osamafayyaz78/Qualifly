@@ -1,0 +1,102 @@
+{
+  "promptVersion": "description-2026-12-20.4",
+  "kind": "description",
+  "itemId": "d023",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "18567e9e011a0331cf9400b5d5698428b198285026a3cc90a90fd9cade4719a9",
+      "response": {
+        "requirements": [
+          {
+            "quote": "5+ years as an analytics engineer, data analyst, data scientist, data engineer or similar role",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "min_experience",
+                "years": 5,
+                "skill": "analytics engineer, data analyst, data scientist, data engineer or similar role"
+              }
+            ],
+            "confidence": 0.85
+          },
+          {
+            "quote": "BS in CS/CE, Math, Economics or equivalent technical degree preferred",
+            "strength": "preferred",
+            "conditions": [
+              {
+                "type": "degree",
+                "minLevel": "bachelor",
+                "field": "CS/CE, Math, Economics",
+                "equivalentAccepted": true
+              }
+            ],
+            "confidence": 0.8
+          },
+          {
+            "quote": "Candidates who operate in UTC-3 -- UTC-8",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "timezone",
+                "timezones": [
+                  "UTC-3",
+                  "UTC-8"
+                ],
+                "utcWindow": null,
+                "minOverlapHours": null
+              }
+            ],
+            "confidence": 0.4
+          },
+          {
+            "quote": "CompensationThe US base salary range for this role is $95.4K–$190K annually, plus equity and benefits.Compensation is determined by role, level, location, and individual qualifications, including skills, experience, and scope of responsibility.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "salary",
+                "range": {
+                  "min": 95400,
+                  "max": 190000,
+                  "currency": "$",
+                  "period": "year"
+                }
+              }
+            ],
+            "confidence": 0.9
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "extract_description_large",
+      "model": "large",
+      "promptHash": "78d12413e865317a2057af0082dd6f69cc868cc4df8db48d6e8266e835ed77c4",
+      "response": {
+        "requirements": [
+          {
+            "quote": "Candidates who operate in UTC-3 -- UTC-8",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "timezone",
+                "timezones": [
+                  "UTC-3",
+                  "UTC-8"
+                ],
+                "utcWindow": null,
+                "minOverlapHours": null
+              }
+            ],
+            "confidence": 0.6
+          }
+        ]
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q428",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "6f9cab50696082715310fe6f608c339967121ebcec17b6e3376a80c821810417",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "clearance",
+            "level": "SC or DV",
+            "country": "UK"
+          }
+        ],
+        "confidence": 0.9,
+        "note": "Yes/No question on holding a UK SC or DV clearance; country copied as written."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

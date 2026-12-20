@@ -1,0 +1,45 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q254",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "eeefdb8ccde1bdac6955e1346b2e591fcfab66c1c9845fcd42b53b4efe2db198",
+      "response": {
+        "isScreening": false,
+        "conditions": [],
+        "confidence": 0.6,
+        "note": "Residence question, but the label states the answer will not influence hiring, so it cannot disqualify the applicant."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "classify_question_large",
+      "model": "large",
+      "promptHash": "eeefdb8ccde1bdac6955e1346b2e591fcfab66c1c9845fcd42b53b4efe2db198",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "location",
+            "allowed": {
+              "countries": [
+                "United States"
+              ],
+              "regions": [],
+              "subdivisions": []
+            },
+            "excludedCountries": []
+          }
+        ],
+        "confidence": 0.6,
+        "note": "Asks about US residence. The label says the answer won't influence hiring, but the named country is treated as a location condition."
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

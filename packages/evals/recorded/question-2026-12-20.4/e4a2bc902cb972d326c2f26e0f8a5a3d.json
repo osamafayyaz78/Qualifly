@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q250",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "fdc3cd9dfa0e97d52758ff21273d05c48cc1d963933dc5b4b60f3d3a5c41a0e6",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "clearance",
+            "level": "TS/SCI",
+            "country": "United States"
+          }
+        ],
+        "confidence": 0.93,
+        "note": "Yes/No on holding an active U.S. TS/SCI clearance, a minimum requirement for the role."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

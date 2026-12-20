@@ -1,0 +1,46 @@
+{
+  "promptVersion": "description-2026-12-20.4",
+  "kind": "description",
+  "itemId": "d028",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "e3b71b367b3a5688ef2debc1e975eab6aa808b883d9fca000cbfe3254f49b5c3",
+      "response": {
+        "requirements": [
+          {
+            "quote": "2+ years experience in manual testing for web, mobile, and API applications.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "min_experience",
+                "years": 2,
+                "skill": "manual testing"
+              }
+            ],
+            "confidence": 0.85
+          },
+          {
+            "quote": "USD $600 - $700 Per month",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "salary",
+                "range": {
+                  "min": 600,
+                  "max": 700,
+                  "currency": "USD",
+                  "period": "month"
+                }
+              }
+            ],
+            "confidence": 0.9
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

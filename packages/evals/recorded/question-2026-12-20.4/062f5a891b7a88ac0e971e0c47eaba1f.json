@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q403",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "79e9e5d0805084b9840520cb741121717ac452639c0d5b389a71c4b5d21fa793",
+      "response": {
+        "isScreening": false,
+        "conditions": [],
+        "confidence": 0.85,
+        "note": "Free-text request to list any certifications; no certification is required, so the answer cannot disqualify."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

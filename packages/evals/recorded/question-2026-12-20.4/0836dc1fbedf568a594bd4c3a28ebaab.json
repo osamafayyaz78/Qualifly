@@ -1,0 +1,25 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q013",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "3e061c1b07fc443e882f8abbfb4222fc5778185a42c6c9bf715c92c2ab93ae61",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "other_required",
+            "requiredAnswer": "yes"
+          }
+        ],
+        "confidence": 0.8,
+        "note": "Asks whether the applicant can perform essential functions; 'No' would disqualify. Required field not shown."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

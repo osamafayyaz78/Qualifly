@@ -1,0 +1,32 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q143",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "8eb8170361f435f1929a6b00b752ce62b80da123c78a97c7d0784bb2ea315ff5",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "work_authorization",
+            "countries": [
+              "United States"
+            ],
+            "mode": "any"
+          },
+          {
+            "type": "other_required",
+            "requiredAnswer": "yes"
+          }
+        ],
+        "confidence": 0.88,
+        "note": "U.S. Person export-control status; narrower than work authorization, so both conditions apply. Visa-holder note is not a sponsorship statement."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

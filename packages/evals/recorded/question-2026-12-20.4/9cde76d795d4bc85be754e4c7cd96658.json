@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q251",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "2a340daea3a10e69d9fe5e75a996e102cb9cb52fce6a0c5d7a983d9d553bae91",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "min_experience",
+            "years": 6,
+            "skill": "relevant working experience"
+          }
+        ],
+        "confidence": 0.9,
+        "note": "Requires at least 6 years of full-time relevant experience; skill is generic, so null-free wording kept as stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

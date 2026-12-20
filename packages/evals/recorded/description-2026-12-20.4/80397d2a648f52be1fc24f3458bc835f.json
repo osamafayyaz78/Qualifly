@@ -1,0 +1,43 @@
+{
+  "promptVersion": "description-2026-12-20.4",
+  "kind": "description",
+  "itemId": "d025",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "ac0f653ba9a769629b23bd10c3cc56c0fc1c339ec0bd5af24104e7d914374265",
+      "response": {
+        "requirements": [
+          {
+            "quote": "Bachelor’s degree in Computer Science, Engineering, or equivalent experience.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "degree",
+                "minLevel": "bachelor",
+                "field": "Computer Science, Engineering",
+                "equivalentAccepted": true
+              }
+            ],
+            "confidence": 0.9
+          },
+          {
+            "quote": "2–6+ years of full-stack development experience.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "min_experience",
+                "years": 2,
+                "skill": "full-stack development"
+              }
+            ],
+            "confidence": 0.7
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

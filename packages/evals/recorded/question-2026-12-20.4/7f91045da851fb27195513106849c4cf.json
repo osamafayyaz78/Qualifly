@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q023",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "5b7c19f9e1be1e3aa9d307b7defa4bcaf1f807da519b2b8166fac749f8c07ca9",
+      "response": {
+        "isScreening": false,
+        "conditions": [],
+        "confidence": 0.99,
+        "note": "Free-form motivation question."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

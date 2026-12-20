@@ -1,0 +1,33 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q235",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "5c135ccb4dd7ceb6c795997d39ad82dfe7d998fd86bba4863068576af389d469",
+      "response": {
+        "isScreening": true,
+        "conditions": [],
+        "confidence": 0.6,
+        "note": "Asks start availability, which can screen; no maximum notice period is stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "classify_question_large",
+      "model": "large",
+      "promptHash": "5c135ccb4dd7ceb6c795997d39ad82dfe7d998fd86bba4863068576af389d469",
+      "response": {
+        "isScreening": true,
+        "conditions": [],
+        "confidence": 0.8,
+        "note": "Asks about start date, but no notice-period limit is stated, so there is no maximum to record."
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

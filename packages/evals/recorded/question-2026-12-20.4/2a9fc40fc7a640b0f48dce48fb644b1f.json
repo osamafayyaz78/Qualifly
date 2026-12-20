@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q074",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "4894a4fab2fc1e1cb4a10479a5f848c9cfe2257cfa910f14e092e76ad053e352",
+      "response": {
+        "isScreening": false,
+        "conditions": [],
+        "confidence": 0.97,
+        "note": "Acknowledgement of AI use in the hiring process; no condition."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

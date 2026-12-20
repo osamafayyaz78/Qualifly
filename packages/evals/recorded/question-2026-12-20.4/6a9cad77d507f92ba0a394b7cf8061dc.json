@@ -1,0 +1,32 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q008",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "fe1132ee97621c11673a463d16288ee9049b654a2a7ca86277e2d53379813690",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "work_authorization",
+            "countries": [
+              "U.S."
+            ],
+            "mode": "any"
+          },
+          {
+            "type": "other_required",
+            "requiredAnswer": "yes"
+          }
+        ],
+        "confidence": 0.9,
+        "note": "Export-control U.S. person status: citizen, green card, refugee or asylee. 'None of the above' would disqualify."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

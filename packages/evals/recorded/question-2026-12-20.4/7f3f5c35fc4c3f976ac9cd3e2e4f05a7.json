@@ -1,0 +1,32 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q331",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "28a48d55e7dc5e0ed60d5cc043e66d9f12edac4ba55e0ab6e15f507dd8b2788d",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "work_authorization",
+            "countries": [
+              "United States"
+            ],
+            "mode": "any"
+          },
+          {
+            "type": "sponsorship",
+            "sponsorshipAvailable": false
+          }
+        ],
+        "confidence": 0.93,
+        "note": "States the role offers no visa sponsorship and requires US work authorization without sponsorship."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

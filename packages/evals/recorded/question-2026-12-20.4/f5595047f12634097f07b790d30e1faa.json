@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q230",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "dbeb5dff620b18ac2e581b7d940eaf939fbe3873d40b5a34cee65a43271969ea",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "language",
+            "language": "English",
+            "minLevel": null
+          }
+        ],
+        "confidence": 0.9,
+        "note": "Asks whether applicant is fluent in English; no CEFR level stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

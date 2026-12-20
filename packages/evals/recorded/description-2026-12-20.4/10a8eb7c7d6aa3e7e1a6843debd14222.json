@@ -1,0 +1,142 @@
+{
+  "promptVersion": "description-2026-12-20.4",
+  "kind": "description",
+  "itemId": "d034",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "818130da2ce728c1cc5bb9f7a026d91c7d21aeeadd60621aa0e1d59658fb48ae",
+      "response": {
+        "requirements": [
+          {
+            "quote": "*Please only apply for this job if you are located in India",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "location",
+                "allowed": {
+                  "countries": [
+                    "India"
+                  ],
+                  "regions": [],
+                  "subdivisions": []
+                },
+                "excludedCountries": []
+              }
+            ],
+            "confidence": 0.9
+          },
+          {
+            "quote": "And we’re looking for a Technical Support Representative to start immediately!",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "start_date",
+                "maxNoticeDays": 0
+              }
+            ],
+            "confidence": 0.85
+          },
+          {
+            "quote": "At least 1 year proven experience as a Technical Support Representative",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "min_experience",
+                "years": 1,
+                "skill": "Technical Support Representative"
+              }
+            ],
+            "confidence": 0.9
+          },
+          {
+            "quote": "Excellent English communication skills, both written and verbal",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "language",
+                "language": "English",
+                "minLevel": null
+              }
+            ],
+            "confidence": 0.6
+          },
+          {
+            "quote": "Able to work on a graveyard shift",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "other_required",
+                "requiredAnswer": "yes"
+              }
+            ],
+            "confidence": 0.35
+          },
+          {
+            "quote": "Schedule: US work hours (20-40 hours per week)",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "timezone",
+                "timezones": [
+                  "US work hours"
+                ],
+                "utcWindow": null,
+                "minOverlapHours": null
+              }
+            ],
+            "confidence": 0.45
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "extract_description_large",
+      "model": "large",
+      "promptHash": "875576fe5be3f850799ebb3949d84158c69f9553715b2a9496d5feb7ba4ea4bd",
+      "response": {
+        "requirements": [
+          {
+            "quote": "Excellent English communication skills, both written and verbal",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "language",
+                "language": "English",
+                "minLevel": null
+              }
+            ],
+            "confidence": 0.6
+          }
+        ]
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    },
+    {
+      "purpose": "extract_description_large",
+      "model": "large",
+      "promptHash": "17551c8f79c43282af255308d0cce939b0b902122bf402997e9583e1f293ba73",
+      "response": {
+        "requirements": [
+          {
+            "quote": "Able to work on a graveyard shift",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "other_required",
+                "requiredAnswer": "yes"
+              }
+            ],
+            "confidence": 0.5
+          }
+        ]
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

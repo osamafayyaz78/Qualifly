@@ -1,0 +1,30 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q431",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "5e8c051fef55d88a8568a18c858bff5c106039cbd1f9b079e7e1027679d5c544",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "certification",
+            "names": [
+              "CKA",
+              "CKAD",
+              "CKS"
+            ],
+            "mode": "any"
+          }
+        ],
+        "confidence": 0.7,
+        "note": "Yes/No on holding a Kubernetes certification (CKA, CKAD or CKS); the label does not say it is required."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

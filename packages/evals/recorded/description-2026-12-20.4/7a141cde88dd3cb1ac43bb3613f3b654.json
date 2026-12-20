@@ -1,0 +1,107 @@
+{
+  "promptVersion": "description-2026-12-20.4",
+  "kind": "description",
+  "itemId": "d024",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "8132beed12ec699b43f579246d4ee3c1a545d5387112ed90c933fdc209168d2d",
+      "response": {
+        "requirements": [
+          {
+            "quote": "Onsite in our offices in Austin, TX.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "onsite",
+                "mode": "onsite",
+                "locations": [
+                  "Austin, TX"
+                ]
+              }
+            ],
+            "confidence": 0.9
+          },
+          {
+            "quote": "To be eligible for this role, you’ll need a valid visa permitting you to work in the USA.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "work_authorization",
+                "countries": [
+                  "USA"
+                ],
+                "mode": "any"
+              }
+            ],
+            "confidence": 0.92
+          },
+          {
+            "quote": "This role is ideal for someone with native-level fluency in Croatian, fluency in English, and strong communication skills.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "language",
+                "language": "Croatian",
+                "minLevel": null
+              },
+              {
+                "type": "language",
+                "language": "English",
+                "minLevel": null
+              }
+            ],
+            "confidence": 0.4
+          },
+          {
+            "quote": "Hourly rate: $30",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "salary",
+                "range": {
+                  "min": 30,
+                  "max": 30,
+                  "currency": "$",
+                  "period": "hour"
+                }
+              }
+            ],
+            "confidence": 0.85
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "extract_description_large",
+      "model": "large",
+      "promptHash": "eecf271a3ecd3f65c1ba382d7e27b93ddf0a1b0a27d390f0f0d8313909d1fcb0",
+      "response": {
+        "requirements": [
+          {
+            "quote": "This role is ideal for someone with native-level fluency in Croatian, fluency in English, and strong communication skills.",
+            "strength": "preferred",
+            "conditions": [
+              {
+                "type": "language",
+                "language": "Croatian",
+                "minLevel": null
+              },
+              {
+                "type": "language",
+                "language": "English",
+                "minLevel": null
+              }
+            ],
+            "confidence": 0.4
+          }
+        ]
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

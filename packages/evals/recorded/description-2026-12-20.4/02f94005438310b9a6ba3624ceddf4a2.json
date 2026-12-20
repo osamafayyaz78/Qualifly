@@ -1,0 +1,60 @@
+{
+  "promptVersion": "description-2026-12-20.4",
+  "kind": "description",
+  "itemId": "d009",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "4455a320bf7d5fd41ba2887cdaa78e4a76ac1f7ffdca0943ce4d456bf2a19b41",
+      "response": {
+        "requirements": [
+          {
+            "quote": "Our team has a strong in-office culture and works in person 4–5 days per week in San Francisco.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "onsite",
+                "mode": "onsite",
+                "locations": [
+                  "San Francisco"
+                ]
+              }
+            ],
+            "confidence": 0.8
+          },
+          {
+            "quote": "3+ years building production web applications with strong fundamentals in JavaScript, React, and modern web development",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "min_experience",
+                "years": 3,
+                "skill": "building production web applications"
+              }
+            ],
+            "confidence": 0.85
+          },
+          {
+            "quote": "The base salary for this full-time position, which spans multiple internal levels depending on qualifications, ranges between $180K - $310K plus benefits & equity.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "salary",
+                "range": {
+                  "min": 180000,
+                  "max": 310000,
+                  "currency": "$",
+                  "period": "year"
+                }
+              }
+            ],
+            "confidence": 0.7
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

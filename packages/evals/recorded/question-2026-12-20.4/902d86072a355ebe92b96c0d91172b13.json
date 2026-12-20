@@ -1,0 +1,25 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q123",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "1047bd5d4bef1a6480a708ca3a40ccf07d741e02527b3256d8756d48e007d775",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "other_required",
+            "requiredAnswer": "no"
+          }
+        ],
+        "confidence": 0.9,
+        "note": "Asks about citizenship or residence in sanctioned countries; a Yes answer would block the applicant."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

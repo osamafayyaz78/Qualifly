@@ -1,0 +1,25 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q148",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "0ca30cbddb352c579d07f5f60c078477cd08699b6c98dbbe25823d986f7b0e3e",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "other_required",
+            "requiredAnswer": "no"
+          }
+        ],
+        "confidence": 0.8,
+        "note": "Sanctioned-country citizenship or residence; answer must be No. Residence is not split into a location condition because Crimea is a region, not a country."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

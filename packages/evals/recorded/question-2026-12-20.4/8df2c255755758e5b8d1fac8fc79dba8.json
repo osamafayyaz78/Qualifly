@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q060",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "13fd3147ede6f060c310c87e2652e92b5819c01a49fa0e61d8a02be992cd20a1",
+      "response": {
+        "isScreening": false,
+        "conditions": [],
+        "confidence": 0.98,
+        "note": "Asks for the applicant's current employer; not a screening question."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

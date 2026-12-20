@@ -1,0 +1,124 @@
+{
+  "promptVersion": "description-2026-12-20.4",
+  "kind": "description",
+  "itemId": "d032",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "f2ffa324b7fa3c34ca6fc3872b7ecf513178119f4b6f7d17af42e602ef84619e",
+      "response": {
+        "requirements": [
+          {
+            "quote": "You are completely fluent in English with excellent written communication skills.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "language",
+                "language": "English",
+                "minLevel": null
+              }
+            ],
+            "confidence": 0.8
+          },
+          {
+            "quote": "4 PM – 12 AM UTC (Friday - Tuesday)",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "timezone",
+                "timezones": [
+                  "UTC"
+                ],
+                "utcWindow": {
+                  "startMinute": 960,
+                  "endMinute": 0
+                },
+                "minOverlapHours": null
+              }
+            ],
+            "confidence": 0.45
+          },
+          {
+            "quote": "4 PM – 12 AM UTC (Saturday - Wednesday)",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "timezone",
+                "timezones": [
+                  "UTC"
+                ],
+                "utcWindow": {
+                  "startMinute": 960,
+                  "endMinute": 0
+                },
+                "minOverlapHours": null
+              }
+            ],
+            "confidence": 0.45
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "extract_description_large",
+      "model": "large",
+      "promptHash": "1cdd3825f466017bc1ff2b05c4eabf04af946db1732f61b5807f2c96c31b2537",
+      "response": {
+        "requirements": [
+          {
+            "quote": "4 PM – 12 AM UTC (Friday - Tuesday)",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "timezone",
+                "timezones": [
+                  "UTC"
+                ],
+                "utcWindow": {
+                  "startMinute": 960,
+                  "endMinute": 0
+                },
+                "minOverlapHours": null
+              }
+            ],
+            "confidence": 0.6
+          }
+        ]
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    },
+    {
+      "purpose": "extract_description_large",
+      "model": "large",
+      "promptHash": "63b0a9f487808a9cbbb08f849b3d20affc6e25e757b9187321e295100b4c1f2e",
+      "response": {
+        "requirements": [
+          {
+            "quote": "4 PM – 12 AM UTC (Saturday - Wednesday)",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "timezone",
+                "timezones": [
+                  "UTC"
+                ],
+                "utcWindow": {
+                  "startMinute": 960,
+                  "endMinute": 0
+                },
+                "minOverlapHours": null
+              }
+            ],
+            "confidence": 0.6
+          }
+        ]
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q397",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "36af2ce832d1d0994ca3cd799b413af142f3a94ba98bd90f78bc0c717828de40",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "clearance",
+            "level": "Secret",
+            "country": "U.S."
+          }
+        ],
+        "confidence": 0.85,
+        "note": "Requires an active U.S. Secret clearance and eligibility for Top Secret; only Secret is recorded as the level."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

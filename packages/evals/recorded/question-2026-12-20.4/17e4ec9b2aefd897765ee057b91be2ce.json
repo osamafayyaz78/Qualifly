@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q266",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "dc368457415cc34bfe8d6723511700ec8f3a6d77fd2e2a167dd9a3ed1aa7aae6",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "language",
+            "language": "English",
+            "minLevel": null
+          }
+        ],
+        "confidence": 0.85,
+        "note": "Asks for English proficiency in written and verbal form; no CEFR level stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

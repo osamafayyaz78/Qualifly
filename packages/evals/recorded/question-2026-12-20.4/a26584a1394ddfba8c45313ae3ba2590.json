@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q215",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "237b6a434d9ab9e954ac429acb08a991b31bf93461b04ca3de71c57b8ffc7c3f",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "clearance",
+            "level": "eligible for security clearance",
+            "country": "U.K."
+          }
+        ],
+        "confidence": 0.9,
+        "note": "Requires eligibility to obtain and maintain a U.K. security clearance; country copied as written."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

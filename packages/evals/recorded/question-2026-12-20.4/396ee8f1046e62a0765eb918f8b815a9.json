@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q420",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "aa31f35d393740ecc8bbc9d433fd8bfcd0304908735c8fdf4184c85b6c0d62b7",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "clearance",
+            "level": "TS/SCI with full scope polygraph",
+            "country": "United States"
+          }
+        ],
+        "confidence": 0.9,
+        "note": "Asks whether the applicant holds an active TS/SCI clearance with full scope polygraph; TS/SCI implies the US system."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

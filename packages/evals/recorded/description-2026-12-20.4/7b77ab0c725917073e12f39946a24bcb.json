@@ -1,0 +1,17 @@
+{
+  "promptVersion": "description-2026-12-20.4",
+  "kind": "description",
+  "itemId": "d005",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "47b8398a4225ae06f47684ff4138f1f1f20fc412cca90281a07c1f0e168d04c6",
+      "response": {
+        "requirements": []
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

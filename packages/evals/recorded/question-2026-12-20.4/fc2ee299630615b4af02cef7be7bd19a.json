@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q213",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "0604d33bbe34ec5d15627c4b36fcf368ceef0bd5b2723e5f1e0ec78276eaf709",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "min_experience",
+            "years": 7,
+            "skill": "full stack software engineer"
+          }
+        ],
+        "confidence": 0.95,
+        "note": "Asks for 7+ years of experience as a full stack software engineer."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

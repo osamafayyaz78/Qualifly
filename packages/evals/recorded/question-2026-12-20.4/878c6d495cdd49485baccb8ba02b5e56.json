@@ -1,0 +1,27 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q307",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "fafad27418697c83ef71af3b4eeffaafff7cd9bf893466b3f1808607f8c8d948",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "degree",
+            "minLevel": "master",
+            "field": "Mathematics, Statistics, Computer Science, Computational Science, Scientific Computing, Operations Research, Physics, Astrophysics, Geophysics, Biophysics, Industrial Engineering, Chemical Engineering, Nuclear Engineering, Biostatistics, Neuroscience, Financial Engineering, Mathematical Finance, Economics",
+            "equivalentAccepted": false
+          }
+        ],
+        "confidence": 0.8,
+        "note": "Requires a master's or PhD in one of the listed fields; no equivalent experience accepted. Required flag not provided."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

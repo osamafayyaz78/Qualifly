@@ -1,0 +1,51 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q427",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "b5228c86b9a382a677c2c7e6e0439d102b10cc2fb515cafb3ba638d41398b455",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "timezone",
+            "timezones": [
+              "PST"
+            ],
+            "utcWindow": null,
+            "minOverlapHours": null
+          }
+        ],
+        "confidence": 0.55,
+        "note": "Yes/No asks whether the applicant is in PST, a time zone; no country named and no overlap hours stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "classify_question_large",
+      "model": "large",
+      "promptHash": "b5228c86b9a382a677c2c7e6e0439d102b10cc2fb515cafb3ba638d41398b455",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "timezone",
+            "timezones": [
+              "PST"
+            ],
+            "utcWindow": null,
+            "minOverlapHours": null
+          }
+        ],
+        "confidence": 0.7,
+        "note": "Yes/No question about being in the PST time zone; read as a time zone requirement. No overlap hours or country are stated."
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

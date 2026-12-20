@@ -1,0 +1,67 @@
+{
+  "promptVersion": "description-2026-12-20.4",
+  "kind": "description",
+  "itemId": "d041",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "15ea57b81fe99c01f52efd7b2f69a02102563335330e21edee8a8592dd8a84a2",
+      "response": {
+        "requirements": [
+          {
+            "quote": "University degree in Computer Science or Software Engineering;",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "degree",
+                "minLevel": "bachelor",
+                "field": "Computer Science or Software Engineering",
+                "equivalentAccepted": false
+              }
+            ],
+            "confidence": 0.5
+          },
+          {
+            "quote": "Fluency in verbal and written English.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "language",
+                "language": "English",
+                "minLevel": null
+              }
+            ],
+            "confidence": 0.85
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "extract_description_large",
+      "model": "large",
+      "promptHash": "a1b8866435f872d2aa9bf291eb21fece8ad1218393a815d6d5994dc733c64788",
+      "response": {
+        "requirements": [
+          {
+            "quote": "University degree in Computer Science or Software Engineering;",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "degree",
+                "minLevel": "bachelor",
+                "field": "Computer Science or Software Engineering",
+                "equivalentAccepted": false
+              }
+            ],
+            "confidence": 0.6
+          }
+        ]
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q351",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "2b1087096b3ce005aafc9915b0de47137710f1fb64270db7af66538eb4385ccb",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "min_experience",
+            "years": 7,
+            "skill": "PM"
+          }
+        ],
+        "confidence": 0.6,
+        "note": "Yes/No must-have of 7+ years as a PM. The majority-in-cloud-or-security qualifier cannot be represented in the schema."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "classify_question_large",
+      "model": "large",
+      "promptHash": "2b1087096b3ce005aafc9915b0de47137710f1fb64270db7af66538eb4385ccb",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "min_experience",
+            "years": 7,
+            "skill": "product management, majority building cloud or security-related products"
+          }
+        ],
+        "confidence": 0.85,
+        "note": "Must-have 7+ years as a PM, mostly on cloud or security products."
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

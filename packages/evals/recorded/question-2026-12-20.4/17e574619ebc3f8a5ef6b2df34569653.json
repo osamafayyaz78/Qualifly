@@ -1,0 +1,28 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q269",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "2c9fe19c65148d6040fe6ad635fc8d899f9f52fdad3e55059cedf8ad683b5e12",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "onsite",
+            "mode": "hybrid",
+            "locations": [
+              "Raleigh, NC"
+            ]
+          }
+        ],
+        "confidence": 0.8,
+        "note": "Requires 3 days a week onsite in Raleigh, NC. Options also mention relocation, which is not made a separate condition."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q333",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "7f121cf0b8d262d23fb6be854750634e3014c9776e6d31e9c3880702135d98ec",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "other_required",
+            "requiredAnswer": "yes"
+          }
+        ],
+        "confidence": 0.5,
+        "note": "Asks if PhD is pursued or completed; no requirement is stated, so this may be a plain status question. In-progress degrees map to other_required."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "classify_question_large",
+      "model": "large",
+      "promptHash": "7f121cf0b8d262d23fb6be854750634e3014c9776e6d31e9c3880702135d98ec",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "other_required",
+            "requiredAnswer": "yes"
+          }
+        ],
+        "confidence": 0.8,
+        "note": "Pursuing or completed PhD: enrollment counts as qualifying, so it is not a plain degree condition. Yes is the required answer."
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

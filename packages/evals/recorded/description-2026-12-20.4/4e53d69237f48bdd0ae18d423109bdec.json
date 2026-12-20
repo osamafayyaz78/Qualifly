@@ -1,0 +1,143 @@
+{
+  "promptVersion": "description-2026-12-20.4",
+  "kind": "description",
+  "itemId": "d006",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "84d32bcd6eb1761d4d0e0eb7c4d1b3dea742cc786334362bb4af3da88818d449",
+      "response": {
+        "requirements": [
+          {
+            "quote": "This role is primarily based at one of our European offices (Paris and London).",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "onsite",
+                "mode": "onsite",
+                "locations": [
+                  "Paris",
+                  "London"
+                ]
+              }
+            ],
+            "confidence": 0.6
+          },
+          {
+            "quote": "In certain specific situations, we will also consider remote candidates based in one of the countries listed in this job posting — currently France & UK.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "location",
+                "allowed": {
+                  "countries": [
+                    "France",
+                    "UK"
+                  ],
+                  "regions": [],
+                  "subdivisions": []
+                },
+                "excludedCountries": []
+              }
+            ],
+            "confidence": 0.6
+          },
+          {
+            "quote": "In that case, we ask all new hires to visit our local office for the first week of their onboarding (accommodation and travelling covered), then at least 4 days per month",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "onsite",
+                "mode": "hybrid",
+                "locations": []
+              }
+            ],
+            "confidence": 0.6
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "extract_description_large",
+      "model": "large",
+      "promptHash": "46c345eb93a73b5120d814bc8d55f9e094eefbfe07532d3bc5bfbdb84e65ec1a",
+      "response": {
+        "requirements": [
+          {
+            "quote": "This role is primarily based at one of our European offices (Paris and London).",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "onsite",
+                "mode": "onsite",
+                "locations": [
+                  "Paris",
+                  "London"
+                ]
+              }
+            ],
+            "confidence": 0.6
+          }
+        ]
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    },
+    {
+      "purpose": "extract_description_large",
+      "model": "large",
+      "promptHash": "093278466104834e1ba52e7207f34e155d98b246f1dbc0d39f85ac35fba0d49a",
+      "response": {
+        "requirements": [
+          {
+            "quote": "In certain specific situations, we will also consider remote candidates based in one of the countries listed in this job posting — currently France & UK.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "location",
+                "allowed": {
+                  "countries": [
+                    "France",
+                    "UK"
+                  ],
+                  "regions": [],
+                  "subdivisions": []
+                },
+                "excludedCountries": []
+              }
+            ],
+            "confidence": 0.4
+          }
+        ]
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    },
+    {
+      "purpose": "extract_description_large",
+      "model": "large",
+      "promptHash": "e3671c0694c5ab874b50885a38015f061e665aebf7e32da55d9bb31c75f49068",
+      "response": {
+        "requirements": [
+          {
+            "quote": "In that case, we ask all new hires to visit our local office for the first week of their onboarding (accommodation and travelling covered), then at least 4 days per month",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "onsite",
+                "mode": "hybrid",
+                "locations": []
+              }
+            ],
+            "confidence": 0.6
+          }
+        ]
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

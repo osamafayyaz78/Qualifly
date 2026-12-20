@@ -1,0 +1,34 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q336",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "97682edf3a4702b92d21d5d402bc4be6ebe6c624780d82256e1c26a8677f7814",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "onsite",
+            "mode": "relocate",
+            "locations": [
+              "Missoula or Bozeman, MT",
+              "Austin, TX",
+              "Denver, CO",
+              "Minneapolis, MN",
+              "Portland, OR",
+              "Salt Lake City, UT",
+              "Seattle, WA"
+            ]
+          }
+        ],
+        "confidence": 0.8,
+        "note": "Asks willingness to relocate near listed cities; the 'NOT consider relocating' option can disqualify."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

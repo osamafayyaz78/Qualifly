@@ -1,0 +1,53 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q383",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "c64ef547444f309d12e5f60134f84160b061072d50f0d94f687e34d8fd7e644d",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "timezone",
+            "timezones": [
+              "Eastern Time Zone (EST)",
+              "Central Time (CT)"
+            ],
+            "utcWindow": null,
+            "minOverlapHours": null
+          }
+        ],
+        "confidence": 0.6,
+        "note": "Yes/No on being based in the named time zones. Required overlap hours are not stated, and it may be a location question."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "classify_question_large",
+      "model": "large",
+      "promptHash": "c64ef547444f309d12e5f60134f84160b061072d50f0d94f687e34d8fd7e644d",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "timezone",
+            "timezones": [
+              "Eastern Time Zone (EST)",
+              "Central Time (CT)"
+            ],
+            "utcWindow": null,
+            "minOverlapHours": null
+          }
+        ],
+        "confidence": 0.8,
+        "note": "Yes/No question about being based in Eastern or Central time; no country or overlap hours stated."
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

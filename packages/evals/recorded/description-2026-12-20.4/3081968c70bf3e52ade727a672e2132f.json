@@ -1,0 +1,30 @@
+{
+  "promptVersion": "description-2026-12-20.4",
+  "kind": "description",
+  "itemId": "d010",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "885fcea0de9dd09a3d8089d1f2286d5a4ca5daa6a2ca9a94e6eec9db1cbaf165",
+      "response": {
+        "requirements": [
+          {
+            "quote": "5+ of experience with open source software business models; strong proficiency in cloud and infrastructure technologies.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "min_experience",
+                "years": 5,
+                "skill": "open source software business models"
+              }
+            ],
+            "confidence": 0.7
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

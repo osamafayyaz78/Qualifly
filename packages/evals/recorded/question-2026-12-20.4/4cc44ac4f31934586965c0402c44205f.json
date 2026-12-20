@@ -1,0 +1,30 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q167",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "42e6d3ba032eeecd1cc3d35e163e6ac8d2f7a369752314b341633cd0dbae8a2f",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "onsite",
+            "mode": "hybrid",
+            "locations": [
+              "San Francisco",
+              "New York",
+              "Chicago"
+            ]
+          }
+        ],
+        "confidence": 0.93,
+        "note": "Hybrid role requiring four office days a week in San Francisco, New York or Chicago."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

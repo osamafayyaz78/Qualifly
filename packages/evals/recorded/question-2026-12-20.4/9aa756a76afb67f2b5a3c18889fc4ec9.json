@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q019",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "55b45b937fd4988c3ecedcb38e05349a970f26eb29c6d5120d27c5d254b7b0e2",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "clearance",
+            "level": "eligible for security clearance",
+            "country": "U.S."
+          }
+        ],
+        "confidence": 0.93,
+        "note": "Requires eligibility for a U.S. security clearance; options confirm the clearance requirement."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

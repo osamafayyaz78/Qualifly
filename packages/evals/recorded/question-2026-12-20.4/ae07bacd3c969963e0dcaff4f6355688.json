@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q313",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "03d89f5007f9b57f589ed28b33ec71a4cff1dba05e8256dc401ab9075ecd71a9",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "min_experience",
+            "years": 6,
+            "skill": "Sales Engineering/Solution Engineering or similar role"
+          }
+        ],
+        "confidence": 0.93,
+        "note": "States a 6+ year minimum of experience in a sales or solution engineering role."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

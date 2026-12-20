@@ -1,0 +1,28 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q347",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "1a29d541fb47afd17058d494a59e36fac331766b27918381b52f92c30c8b4af1",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "work_authorization",
+            "countries": [
+              "South Korea"
+            ],
+            "mode": "any"
+          }
+        ],
+        "confidence": 0.95,
+        "note": "Asks whether the applicant is legally authorized to work in South Korea; Yes/No options."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

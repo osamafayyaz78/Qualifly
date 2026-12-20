@@ -1,0 +1,46 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q159",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "286a6b43a1c12a08977afc459e8e50a24e445448a0625525062f710172c424ee",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "location",
+            "allowed": {
+              "countries": [
+                "United States"
+              ],
+              "regions": [],
+              "subdivisions": [
+                "Alabama",
+                "Alaska",
+                "Delaware",
+                "Kansas",
+                "Maine",
+                "Mississippi",
+                "Montana",
+                "Nebraska",
+                "New Mexico",
+                "North Dakota",
+                "South Dakota",
+                "West Virginia",
+                "Wyoming"
+              ]
+            },
+            "excludedCountries": []
+          }
+        ],
+        "confidence": 0.7,
+        "note": "Lists only 13 US states as allowed residence; the country is inferred from the state names, not stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

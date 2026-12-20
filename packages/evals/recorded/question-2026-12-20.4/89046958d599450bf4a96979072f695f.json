@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q179",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "1ea037ecdd92a653570e2fa6d4b6c01d0148dd857ee37558192bbb225b4264cd",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "min_experience",
+            "years": 9,
+            "skill": "relevant working experience"
+          }
+        ],
+        "confidence": 0.93,
+        "note": "Requires at least 9 years of full-time relevant experience; skill is generic, so null-ish phrasing kept as stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

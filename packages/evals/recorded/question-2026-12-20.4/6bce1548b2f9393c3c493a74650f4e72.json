@@ -1,0 +1,33 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q137",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "f6fd7e4551d3999e146c9c69f3a8e67ea329bf9b31739d38eeafcbd5a6ff6755",
+      "response": {
+        "isScreening": true,
+        "conditions": [],
+        "confidence": 0.6,
+        "note": "Self-rated AI familiarity scale with no stated minimum level; no condition."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "classify_question_large",
+      "model": "large",
+      "promptHash": "f6fd7e4551d3999e146c9c69f3a8e67ea329bf9b31739d38eeafcbd5a6ff6755",
+      "response": {
+        "isScreening": true,
+        "conditions": [],
+        "confidence": 0.55,
+        "note": "Self-rating of AI familiarity. It states no required level, so there is no condition. It could be scored, so it is treated as screening."
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

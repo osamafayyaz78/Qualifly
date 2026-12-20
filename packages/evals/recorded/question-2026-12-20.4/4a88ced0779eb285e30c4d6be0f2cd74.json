@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q055",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "b30f9c59a0b48f39c83cb0c7b985aeb7a221be5da0d6d3368bdfe1ff4dcaf631",
+      "response": {
+        "isScreening": false,
+        "conditions": [],
+        "confidence": 0.99,
+        "note": "Links field (other links); not a screening question."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q422",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "fc3bb32975045082342090135c7dc4683e4cf796fbcf044be7edebe7d1d4e50c",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "certification",
+            "names": [
+              "OSCP"
+            ],
+            "mode": "any"
+          }
+        ],
+        "confidence": 0.85,
+        "note": "Yes/No question on holding an OSCP certification, which reads as a required credential."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

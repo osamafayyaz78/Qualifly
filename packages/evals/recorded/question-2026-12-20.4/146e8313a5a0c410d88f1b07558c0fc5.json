@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q350",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "7b811982e537e60b822713aa62fc5ba3c31b7e2b4d31d2c43d170c94af1b710b",
+      "response": {
+        "isScreening": false,
+        "conditions": [],
+        "confidence": 0.8,
+        "note": "Arabic is marked nice to have, so the answer cannot disqualify the applicant."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

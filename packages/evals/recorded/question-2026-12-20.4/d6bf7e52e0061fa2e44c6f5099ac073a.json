@@ -1,0 +1,27 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q340",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "4ee720ed2217443c2934178818ae523b9a3a5ac5d1e8e818ee4641e23deb9711",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "degree",
+            "minLevel": "bachelor",
+            "field": "technology discipline such as Computer Science, Computer Engineering, or Electrical Engineering",
+            "equivalentAccepted": false
+          }
+        ],
+        "confidence": 0.75,
+        "note": "Asks for a degree in a technology field; no level stated, so bachelor's assumed. No equivalent experience mentioned. Field is open-ended ('such as')."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

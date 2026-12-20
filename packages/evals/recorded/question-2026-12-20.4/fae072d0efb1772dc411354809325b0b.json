@@ -1,0 +1,29 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q386",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "e720b00249e1fbe1c66a083ff7b7f2acf5583b2186cd5efd7b5994b99d70096f",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "work_authorization",
+            "countries": [
+              "Netherlands",
+              "Portugal"
+            ],
+            "mode": "any"
+          }
+        ],
+        "confidence": 0.9,
+        "note": "Asks work authorization for the Netherlands and/or Portugal; 'and/or' read as any one country."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q290",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "1ea9d87edf47984d169d50b9634fba535174f1a809a09ac5584e123b4a279eff",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "min_experience",
+            "years": 7,
+            "skill": "professional software engineering"
+          }
+        ],
+        "confidence": 0.97,
+        "note": "Asks whether applicant has 7+ years of professional software engineering experience."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

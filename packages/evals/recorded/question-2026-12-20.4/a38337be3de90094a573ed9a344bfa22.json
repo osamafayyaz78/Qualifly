@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q382",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "ab05156dcb946bbd44ae02a7a47ebba2498c9fd06b493ed70f9708d489c3d6f6",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "language",
+            "language": "German",
+            "minLevel": "C1"
+          }
+        ],
+        "confidence": 0.95,
+        "note": "Asks whether the applicant has German at C1 or above, a stated CEFR level."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

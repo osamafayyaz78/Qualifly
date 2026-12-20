@@ -113,6 +113,38 @@ export function recordingClient(live: LlmClient, calls: RecordedCall[]): LlmClie
   return { completeJsonWithMeta: withMeta, completeJson: async (req) => (await withMeta(req)).value };
 }
 
+/**
+ * Fill mode (the default for `--live`): a call already in the item's recording, with the same purpose, model and
+ * prompt hash and no error, is replayed for free; only new or changed calls (and recorded failures) go to the live
+ * client. `counter.live` counts the paid calls.
+ */
+export function fillClient(
+  existing: Recording | null,
+  live: LlmClient,
+  calls: RecordedCall[],
+  counter: { live: number },
+): LlmClient {
+  const recorder = recordingClient(live, calls);
+  const withMeta = async <S extends z.ZodType>(
+    req: CompleteJsonRequest<S>,
+  ): Promise<CompleteJsonResult<z.infer<S>>> => {
+    const hash = await promptHash(req.system, req.prompt);
+    const hit = existing?.calls.find(
+      (c) => c.purpose === req.purpose && c.model === req.model && c.promptHash === hash && c.error === null,
+    );
+    if (hit) {
+      const value = req.schema.safeParse(hit.response);
+      if (value.success) {
+        calls.push(hit);
+        return { value: value.data, model: hit.modelId ?? req.model };
+      }
+    }
+    counter.live++;
+    return recorder.completeJsonWithMeta(req);
+  };
+  return { completeJsonWithMeta: withMeta, completeJson: async (req) => (await withMeta(req)).value };
+}
+
 /** `recorded/<version>/PASSED`: written by a live run whose gate passed on a fully reviewed set (§7.10). */
 export function passedFilePath(promptVersion: string, dir = DEFAULT_RECORDED_DIR): string {
   return join(dir, promptVersion, "PASSED");

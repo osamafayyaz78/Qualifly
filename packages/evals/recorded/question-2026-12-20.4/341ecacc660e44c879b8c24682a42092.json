@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q315",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "3cba8d4b2952f2c557d0bc5fed36f1d70074d840d1d7e26812da7d6ff933d8bc",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "min_experience",
+            "years": 5,
+            "skill": "Machine Learning"
+          }
+        ],
+        "confidence": 0.95,
+        "note": "Asks whether applicant has 5+ years of ML experience; required per yes/no format."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

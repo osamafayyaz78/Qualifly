@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q318",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "126a781f0797c2040a760944463e59186a9b7a28590adbba285ed12caf107d80",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "language",
+            "language": "Arabic",
+            "minLevel": null
+          }
+        ],
+        "confidence": 0.8,
+        "note": "Yes/No on Arabic fluency; 'fluent' is not a CEFR level, so minLevel is null."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

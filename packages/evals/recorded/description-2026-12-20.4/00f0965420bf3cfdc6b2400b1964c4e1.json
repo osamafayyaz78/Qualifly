@@ -1,0 +1,144 @@
+{
+  "promptVersion": "description-2026-12-20.4",
+  "kind": "description",
+  "itemId": "d017",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "0ca16d9e69df8018fb67f8bb73e81e2752fce786e32573a5ddf9ae393191b1bd",
+      "response": {
+        "requirements": [
+          {
+            "quote": "Currently pursuing a degree in Computer Science or a related field from a university in Mexico (required)",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "degree",
+                "minLevel": "bachelor",
+                "field": "Computer Science or a related field",
+                "equivalentAccepted": false
+              }
+            ],
+            "confidence": 0.4
+          },
+          {
+            "quote": "Graduating between December 2027 and Summer 2028 (required)",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "other_required",
+                "requiredAnswer": "yes"
+              }
+            ],
+            "confidence": 0.35
+          },
+          {
+            "quote": "Good English communication skills",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "language",
+                "language": "English",
+                "minLevel": null
+              }
+            ],
+            "confidence": 0.45
+          },
+          {
+            "quote": "Please submit your resume in English.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "language",
+                "language": "English",
+                "minLevel": null
+              }
+            ],
+            "confidence": 0.3
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "extract_description_large",
+      "model": "large",
+      "promptHash": "7c05771299da2ea97a4d33904790d3c13d2ad56040c1b1bed168a4669de9d27c",
+      "response": {
+        "requirements": []
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    },
+    {
+      "purpose": "extract_description_large",
+      "model": "large",
+      "promptHash": "1a62f7557b81b6acb4c8a275708235624507b44e91dd11e28ca65ac2952a8947",
+      "response": {
+        "requirements": [
+          {
+            "quote": "Graduating between December 2027 and Summer 2028 (required)",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "other_required",
+                "requiredAnswer": "yes"
+              }
+            ],
+            "confidence": 0.5
+          }
+        ]
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    },
+    {
+      "purpose": "extract_description_large",
+      "model": "large",
+      "promptHash": "7c34e3010f3af6ff6fa41a1e2ad3a4882702ea958d78d2fb99c6aac22a11ce67",
+      "response": {
+        "requirements": [
+          {
+            "quote": "Good English communication skills",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "language",
+                "language": "English",
+                "minLevel": null
+              }
+            ],
+            "confidence": 0.6
+          }
+        ]
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    },
+    {
+      "purpose": "extract_description_large",
+      "model": "large",
+      "promptHash": "198914efa108538d43af46ed4dede8d384c5d32b7aef55140f6c19b45b106de5",
+      "response": {
+        "requirements": [
+          {
+            "quote": "Please submit your resume in English.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "language",
+                "language": "English",
+                "minLevel": null
+              }
+            ],
+            "confidence": 0.5
+          }
+        ]
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

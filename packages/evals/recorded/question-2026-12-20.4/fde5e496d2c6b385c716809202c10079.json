@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q133",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "197502434bbde9593c2f9d27b8601a74945c15a12a8db08a67cbd4b3a9b3ad10",
+      "response": {
+        "isScreening": false,
+        "conditions": [],
+        "confidence": 0.98,
+        "note": "Free-form motivation question; no eligibility condition."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

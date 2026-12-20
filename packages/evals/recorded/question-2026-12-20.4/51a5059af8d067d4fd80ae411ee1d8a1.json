@@ -1,0 +1,31 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q069",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "f708e43a1c65f5637e103226364d725d3a0eaf499c6957ac40ec8be844208312",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "onsite",
+            "mode": "hybrid",
+            "locations": [
+              "NYC",
+              "NJ",
+              "CA",
+              "WA"
+            ]
+          }
+        ],
+        "confidence": 0.95,
+        "note": "Asks about 3 days a week from office hubs in NYC, NJ, CA or WA; 3 days is hybrid."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

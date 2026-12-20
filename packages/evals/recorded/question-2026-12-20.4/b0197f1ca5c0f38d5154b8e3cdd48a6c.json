@@ -1,0 +1,39 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q353",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "9c004b57e673b0b7989882d8488ce38912573bbe2b32187113757be7460c8c67",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "clearance",
+            "level": "eligible for security clearance",
+            "country": "U.S."
+          }
+        ],
+        "confidence": 0.6,
+        "note": "Label says the role 'may require' clearance, but the answer options (hold or eligible for a U.S. clearance, or No) match the clearance-requirement pattern."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "classify_question_large",
+      "model": "large",
+      "promptHash": "9c004b57e673b0b7989882d8488ce38912573bbe2b32187113757be7460c8c67",
+      "response": {
+        "isScreening": true,
+        "conditions": [],
+        "confidence": 0.55,
+        "note": "Label says the role only 'may require' a clearance, so no firm requirement is stated. The options do mention a U.S. clearance, so this is ambiguous."
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

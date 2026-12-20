@@ -1,0 +1,15 @@
+{
+  "promptVersion": "description-2026-12-20.4",
+  "kind": "description",
+  "itemId": "d033",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "1f3753d2e5e3ae703748857cad45cfecff4e34b4ed4a3582107805796615e184",
+      "response": null,
+      "modelId": null,
+      "error": "LLM response was not valid JSON (starts \"{\\\"requirements\\\":[{\\\"quote\\\":\\\"Welocalize is hiring a Part-Time Linguistic QA Tester\", 1500 output tokens) after 2 attempts"
+    }
+  ]
+}

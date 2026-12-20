@@ -1,0 +1,29 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q366",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "375049fcf16cb98775e51d67861ed4f08a83c3f0cfeab07f6e3f89e105be4cdd",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "timezone",
+            "timezones": [
+              "Pacific time"
+            ],
+            "utcWindow": null,
+            "minOverlapHours": 9
+          }
+        ],
+        "confidence": 0.7,
+        "note": "Requires working about 8 AM to 5 PM Pacific time; 9-hour overlap is inferred, UTC window left null because of DST."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

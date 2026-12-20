@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q275",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "9d3fa3c7c0349ed6829048cc2269e02e6ee416ed200f465889a8a693837b3a06",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "language",
+            "language": "English",
+            "minLevel": "B2"
+          }
+        ],
+        "confidence": 0.95,
+        "note": "Requires English at B2 or above; the stated CEFR level is copied as written."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

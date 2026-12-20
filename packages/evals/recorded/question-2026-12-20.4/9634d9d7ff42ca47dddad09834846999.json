@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q063",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "c9b2eb122078284516d86aa601f638567244a7cd49db8592dccd98f8d726024e",
+      "response": {
+        "isScreening": false,
+        "conditions": [],
+        "confidence": 0.98,
+        "note": "Asks for the applicant's address, which is identity information."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

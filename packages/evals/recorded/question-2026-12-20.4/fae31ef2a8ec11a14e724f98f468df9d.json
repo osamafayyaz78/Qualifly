@@ -1,0 +1,27 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q409",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "37b152874617c849a31be3f0a46bdeefd32b29e46dc139fbfad351142bff521b",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "degree",
+            "minLevel": "bachelor",
+            "field": null,
+            "equivalentAccepted": false
+          }
+        ],
+        "confidence": 0.95,
+        "note": "Asks for a bachelor's degree or higher; no field or equivalent experience stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

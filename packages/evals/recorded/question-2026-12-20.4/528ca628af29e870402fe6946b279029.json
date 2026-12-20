@@ -1,0 +1,37 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q309",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "4733a8da5ac79db5207d24cdc468f0f94aa042662bf8f009ab7191fc7c52a4b0",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "onsite",
+            "mode": "hybrid",
+            "locations": []
+          },
+          {
+            "type": "location",
+            "allowed": {
+              "countries": [],
+              "regions": [],
+              "subdivisions": [
+                "SF Bay Area"
+              ]
+            },
+            "excludedCountries": []
+          }
+        ],
+        "confidence": 0.6,
+        "note": "Requires hybrid on-site commitment and SF Bay Area residence. Days and office not stated; Bay Area is a metro area with no country named."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

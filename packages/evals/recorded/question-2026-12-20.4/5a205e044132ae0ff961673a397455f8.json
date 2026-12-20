@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q424",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "273b86d478ccc30c0e45f05d6c50fb4beb7ce53744cb04f9692512e45a2102d9",
+      "response": {
+        "isScreening": false,
+        "conditions": [],
+        "confidence": 0.8,
+        "note": "Free-text question about existing certifications; states no required certification."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

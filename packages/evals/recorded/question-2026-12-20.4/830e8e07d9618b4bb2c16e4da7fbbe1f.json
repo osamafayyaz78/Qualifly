@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q402",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "3b771707d14cdbcb4ceb93487e0dddecfd7af3e621d7e214e36627d4df59c88b",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "clearance",
+            "level": "Top Secret with SCI eligibility",
+            "country": "United States"
+          }
+        ],
+        "confidence": 0.9,
+        "note": "Yes/no on holding a Top Secret clearance with SCI eligibility; SCI exists only in the US system."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

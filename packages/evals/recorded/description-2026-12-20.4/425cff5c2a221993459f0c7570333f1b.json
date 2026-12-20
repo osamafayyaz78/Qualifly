@@ -1,0 +1,88 @@
+{
+  "promptVersion": "description-2026-12-20.4",
+  "kind": "description",
+  "itemId": "d030",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "f16ba886a1bfb1f00676695b37a46eb29056aab7f462ea005a6328f4cd53c9d1",
+      "response": {
+        "requirements": [
+          {
+            "quote": "Candidates need to be genuinely based in the location the role is posted — if that's not where you are today, we're happy to support relocation for the right person.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "onsite",
+                "mode": "onsite",
+                "locations": []
+              }
+            ],
+            "confidence": 0.4
+          },
+          {
+            "quote": "Three anchor days — Mondays, Tuesdays, and Thursdays — create the collaboration rhythm that makes a hub office worth having.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "onsite",
+                "mode": "hybrid",
+                "locations": []
+              }
+            ],
+            "confidence": 0.3
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "extract_description_large",
+      "model": "large",
+      "promptHash": "f9aa4c0fddb6b7461e8d62ea2ba5c3c15b6d357f17536647fec29ebfc58e3040",
+      "response": {
+        "requirements": [
+          {
+            "quote": "Candidates need to be genuinely based in the location the role is posted — if that's not where you are today, we're happy to support relocation for the right person.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "onsite",
+                "mode": "relocate",
+                "locations": []
+              }
+            ],
+            "confidence": 0.3
+          }
+        ]
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    },
+    {
+      "purpose": "extract_description_large",
+      "model": "large",
+      "promptHash": "8f6e194cd17892ea60cc0e68de5fd84ac546fbe5a86fb24b87deac7a5edb07ba",
+      "response": {
+        "requirements": [
+          {
+            "quote": "Three anchor days — Mondays, Tuesdays, and Thursdays — create the collaboration rhythm that makes a hub office worth having.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "onsite",
+                "mode": "hybrid",
+                "locations": []
+              }
+            ],
+            "confidence": 0.45
+          }
+        ]
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

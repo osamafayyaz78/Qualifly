@@ -1,0 +1,40 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q429",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "140f4f8dd6682545a316c8802826f5e16c04156f810201a02af203649c0b5509",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "location",
+            "allowed": {
+              "countries": [
+                "United States"
+              ],
+              "regions": [],
+              "subdivisions": []
+            },
+            "excludedCountries": []
+          },
+          {
+            "type": "timezone",
+            "timezones": [
+              "EST"
+            ],
+            "utcWindow": null,
+            "minOverlapHours": null
+          }
+        ],
+        "confidence": 0.85,
+        "note": "Requires location in the United States and EST time zone, stated as a requirement."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

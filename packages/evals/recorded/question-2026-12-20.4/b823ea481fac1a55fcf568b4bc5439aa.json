@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q056",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "18365a7469147b6bf8182ae6c253c25083d1ef0051e14ac17f951444f07b159a",
+      "response": {
+        "isScreening": true,
+        "conditions": [],
+        "confidence": 0.85,
+        "note": "Asks current work country with a full country list and no restriction stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q400",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "93d1e412f6e73649cce732e8eb7e4c588ccb0edacea8c632a4c2006e1f19b6e8",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "language",
+            "language": "English",
+            "minLevel": "C1"
+          }
+        ],
+        "confidence": 0.95,
+        "note": "Requires English proficiency at C1 or above, written and spoken."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

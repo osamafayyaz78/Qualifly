@@ -1,0 +1,69 @@
+{
+  "promptVersion": "description-2026-12-20.4",
+  "kind": "description",
+  "itemId": "d007",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "44323f3b56f7c875b797a2f22a5c87654d2c5d3abbd5f97512ee95a81e93e2be",
+      "response": {
+        "requirements": [
+          {
+            "quote": "5+ years product design experience; strong craft on complex desktop web products.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "min_experience",
+                "years": 5,
+                "skill": "product design"
+              }
+            ],
+            "confidence": 0.9
+          },
+          {
+            "quote": "Build Relationships: collaborate and connect with like-minded, driven individuals in our Hudson Square office 4 days/week",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "onsite",
+                "mode": "hybrid",
+                "locations": [
+                  "Hudson Square office"
+                ]
+              }
+            ],
+            "confidence": 0.6
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "extract_description_large",
+      "model": "large",
+      "promptHash": "646b9cb0a19a2ba319cba49b592269f6769b0acf5d56b01de1cea4e7df613797",
+      "response": {
+        "requirements": [
+          {
+            "quote": "Build Relationships: collaborate and connect with like-minded, driven individuals in our Hudson Square office 4 days/week",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "onsite",
+                "mode": "hybrid",
+                "locations": [
+                  "Hudson Square"
+                ]
+              }
+            ],
+            "confidence": 0.8
+          }
+        ]
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

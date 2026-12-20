@@ -1,0 +1,51 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q308",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "243aa9e2e5f8f3d4dd58b82a63ff0113af31eb5e67e4f0077b5b6d2f1228b120",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "min_experience",
+            "years": 1,
+            "skill": "developing machine learning models with business impact"
+          }
+        ],
+        "confidence": 0.5,
+        "note": "Alternatives: 1+ year post-PhD or 3+ years post-graduate degree. Recorded the shorter period; the degree requirement is not captured."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "classify_question_large",
+      "model": "large",
+      "promptHash": "243aa9e2e5f8f3d4dd58b82a63ff0113af31eb5e67e4f0077b5b6d2f1228b120",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "degree",
+            "minLevel": "master",
+            "field": null,
+            "equivalentAccepted": false
+          },
+          {
+            "type": "min_experience",
+            "years": 1,
+            "skill": "developing machine learning models with business impact"
+          }
+        ],
+        "confidence": 0.55,
+        "note": "Alternatives (PhD + 1 yr or graduate degree + 3 yrs); used the weakest level and the fewest years of each. Experience is counted post-degree."
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

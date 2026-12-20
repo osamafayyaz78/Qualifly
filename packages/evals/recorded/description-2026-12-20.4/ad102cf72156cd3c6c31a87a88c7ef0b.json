@@ -1,0 +1,79 @@
+{
+  "promptVersion": "description-2026-12-20.4",
+  "kind": "description",
+  "itemId": "d012",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "516c0dcafd7811f10583ce00d3fd2df6e0c06b8d5bc3b676d344df5eeef007c9",
+      "response": {
+        "requirements": [
+          {
+            "quote": "Remote UK",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "location",
+                "allowed": {
+                  "countries": [
+                    "UK"
+                  ],
+                  "regions": [],
+                  "subdivisions": []
+                },
+                "excludedCountries": []
+              }
+            ],
+            "confidence": 0.7
+          },
+          {
+            "quote": "£58,500—£78,000 GBP",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "salary",
+                "range": {
+                  "min": 58500,
+                  "max": 78000,
+                  "currency": "GBP",
+                  "period": "year"
+                }
+              }
+            ],
+            "confidence": 0.6
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "extract_description_large",
+      "model": "large",
+      "promptHash": "7db94e5440db229a384ffb8b20eba907e6b8f1574a5ee50a9a1feec94baff0f0",
+      "response": {
+        "requirements": [
+          {
+            "quote": "£58,500—£78,000 GBP",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "salary",
+                "range": {
+                  "min": 58500,
+                  "max": 78000,
+                  "currency": "GBP",
+                  "period": "year"
+                }
+              }
+            ],
+            "confidence": 0.7
+          }
+        ]
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

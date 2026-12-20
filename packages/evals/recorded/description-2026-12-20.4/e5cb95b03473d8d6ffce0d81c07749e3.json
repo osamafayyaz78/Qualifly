@@ -1,0 +1,30 @@
+{
+  "promptVersion": "description-2026-12-20.4",
+  "kind": "description",
+  "itemId": "d013",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "0384664713355d46f66ded0488fd9d18a8b86f4a1f3d3d4db9fef406592bf521",
+      "response": {
+        "requirements": [
+          {
+            "quote": "Have at least 4 years of experience managing ML teams",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "min_experience",
+                "years": 4,
+                "skill": "managing ML teams"
+              }
+            ],
+            "confidence": 0.85
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

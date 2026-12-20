@@ -1,0 +1,49 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q225",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "e9d5104cf670668fd30608dd19b2fce4a14b6336c429eed4547728fcf8e12cd4",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "onsite",
+            "mode": "onsite",
+            "locations": [
+              "San Mateo, CA"
+            ]
+          }
+        ],
+        "confidence": 0.6,
+        "note": "Label requires full-time work based at the San Mateo, CA HQ. Options give availability dates but no maximum notice period is stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "classify_question_large",
+      "model": "large",
+      "promptHash": "e9d5104cf670668fd30608dd19b2fce4a14b6336c429eed4547728fcf8e12cd4",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "onsite",
+            "mode": "onsite",
+            "locations": [
+              "San Mateo, CA"
+            ]
+          }
+        ],
+        "confidence": 0.6,
+        "note": "Label says full-time means being based at the San Mateo, CA HQ (onsite). Start-date options state no maximum notice, so no start_date condition."
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

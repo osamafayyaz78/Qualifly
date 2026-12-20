@@ -1,0 +1,67 @@
+{
+  "promptVersion": "description-2026-12-20.4",
+  "kind": "description",
+  "itemId": "d044",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "b98344f4f342101fd3534691cf11f124b47b940fadc50777d120b6c207973acb",
+      "response": {
+        "requirements": [
+          {
+            "quote": "5 years Software Development.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "min_experience",
+                "years": 5,
+                "skill": "Software Development"
+              }
+            ],
+            "confidence": 0.8
+          },
+          {
+            "quote": "BEng (Computer Engineering) or BSc equivalent.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "degree",
+                "minLevel": "bachelor",
+                "field": "Computer Engineering",
+                "equivalentAccepted": false
+              }
+            ],
+            "confidence": 0.6
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "extract_description_large",
+      "model": "large",
+      "promptHash": "9ce009a072475bf2fe7494fbaf23c9e01fd222397d145293cf8d0e0a60387e7c",
+      "response": {
+        "requirements": [
+          {
+            "quote": "BEng (Computer Engineering) or BSc equivalent.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "degree",
+                "minLevel": "bachelor",
+                "field": "Computer Engineering",
+                "equivalentAccepted": false
+              }
+            ],
+            "confidence": 0.7
+          }
+        ]
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

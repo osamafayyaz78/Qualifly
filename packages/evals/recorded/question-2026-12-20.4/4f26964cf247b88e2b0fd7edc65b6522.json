@@ -1,0 +1,27 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q365",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "a6207a66a2d12a26a5d836e6a7d8b146c855bcd308873f78c4f4b05ed42faf8a",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "degree",
+            "minLevel": "phd",
+            "field": "operations research or related field",
+            "equivalentAccepted": false
+          }
+        ],
+        "confidence": 0.93,
+        "note": "Asks for a PhD in operations research or a related field; no equivalent experience accepted."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

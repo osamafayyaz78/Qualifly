@@ -1,0 +1,27 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q355",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "1d4ab38e85b7fb8410f21044f6134f7ad6e6ce391f8bddd3af68c721e33006ce",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "degree",
+            "minLevel": "bachelor",
+            "field": "Math, Physics, Statistics, Economics, Computer Science, or a similar domain",
+            "equivalentAccepted": false
+          }
+        ],
+        "confidence": 0.8,
+        "note": "Asks for a degree in a listed or similar field; 'a degree' with no level is bachelor's. No equivalent experience accepted."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

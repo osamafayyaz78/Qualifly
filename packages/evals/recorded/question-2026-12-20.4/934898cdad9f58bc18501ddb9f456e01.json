@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q264",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "1b1bb6cfbc91ee9f668678e35dfd068258df86b83be23f5bc1f8f0b30a0f1bbb",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "language",
+            "language": "Japanese",
+            "minLevel": null
+          }
+        ],
+        "confidence": 0.8,
+        "note": "Asks about business-level Japanese; fluency is not a CEFR level, so minLevel is null. Required status not given."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q192",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "b0451224bce517f7a30fa7664d24d432ac80910025a3da907e5e66c66c603797",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "onsite",
+            "mode": "hybrid",
+            "locations": [
+              "Costa Mesa, CA"
+            ]
+          }
+        ],
+        "confidence": 0.9,
+        "note": "Asks whether the applicant can work on site 4-5 days a week in Costa Mesa, CA; a 4-5 day range is hybrid."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

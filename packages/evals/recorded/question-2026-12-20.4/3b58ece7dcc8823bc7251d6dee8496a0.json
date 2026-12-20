@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q030",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "3c55aedcd19ebe35daf85edc2c8ac3eefeeb85011ec7f82289ce03585aea5e08",
+      "response": {
+        "isScreening": true,
+        "conditions": [],
+        "confidence": 0.85,
+        "note": "Residence question with a country list ending in Other; the label states no restriction, so no condition."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

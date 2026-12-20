@@ -1,0 +1,33 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q342",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "e87e19f1462b5d5013d43449832c123486a0ff03e9485d46305f90ec5e227304",
+      "response": {
+        "isScreening": true,
+        "conditions": [],
+        "confidence": 0.5,
+        "note": "Asks which FINRA licenses are held, but the label states no required license, so no certification condition."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "classify_question_large",
+      "model": "large",
+      "promptHash": "e87e19f1462b5d5013d43449832c123486a0ff03e9485d46305f90ec5e227304",
+      "response": {
+        "isScreening": true,
+        "conditions": [],
+        "confidence": 0.6,
+        "note": "Asks which FINRA licenses the applicant holds. No specific license is stated as required, so no certification condition."
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

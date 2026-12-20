@@ -1,0 +1,28 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q207",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "e25ceb7502e7839fbd4274b313689253f7114ea1f23140a1d58765fc32ef9bc7",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "onsite",
+            "mode": "hybrid",
+            "locations": [
+              "New York HQ office"
+            ]
+          }
+        ],
+        "confidence": 0.9,
+        "note": "Hybrid role requiring attendance at the New York HQ on three named days."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

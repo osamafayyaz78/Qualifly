@@ -1,0 +1,53 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q404",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "c52473688985af817321d7b8762083e51e55e39e45f672dacd450d82765baee5",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "language",
+            "language": "English",
+            "minLevel": null
+          },
+          {
+            "type": "other_required",
+            "requiredAnswer": "yes"
+          }
+        ],
+        "confidence": 0.6,
+        "note": "English required; Spanish OR Portuguese cannot be expressed as one language condition, so the full requirement is also recorded as a required yes. No CEFR level stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "classify_question_large",
+      "model": "large",
+      "promptHash": "c52473688985af817321d7b8762083e51e55e39e45f672dacd450d82765baee5",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "language",
+            "language": "English",
+            "minLevel": null
+          },
+          {
+            "type": "other_required",
+            "requiredAnswer": "yes"
+          }
+        ],
+        "confidence": 0.55,
+        "note": "English is required; Spanish OR Portuguese can't be a single language condition, so the either/or is covered by other_required yes. No CEFR level is stated."
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

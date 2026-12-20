@@ -1,0 +1,33 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q168",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "22ad937f3914459b29257126305f2ec46cad24333b7a3d22a57bcc575cd7b3fe",
+      "response": {
+        "isScreening": true,
+        "conditions": [],
+        "confidence": 0.6,
+        "note": "Asks whether the applicant holds or will hold FINRA licences; no requirement is stated, so no certification condition."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "classify_question_large",
+      "model": "large",
+      "promptHash": "22ad937f3914459b29257126305f2ec46cad24333b7a3d22a57bcc575cd7b3fe",
+      "response": {
+        "isScreening": true,
+        "conditions": [],
+        "confidence": 0.6,
+        "note": "Asks about holding or intending to hold FINRA licenses, but states no requirement and no required answer, so no condition."
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q373",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "ce4d12af8f5ce5458b6b701e6a6c2f0807bba82955ccdb92390d608b9fb0cd0b",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "other_required",
+            "requiredAnswer": "yes"
+          }
+        ],
+        "confidence": 0.6,
+        "note": "Label states TypeScript proficiency is required and asks for proven experience; no year count given, and the Required flag was not supplied."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "classify_question_large",
+      "model": "large",
+      "promptHash": "ce4d12af8f5ce5458b6b701e6a6c2f0807bba82955ccdb92390d608b9fb0cd0b",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "other_required",
+            "requiredAnswer": "yes"
+          }
+        ],
+        "confidence": 0.7,
+        "note": "TypeScript stated as a role requirement with no years given; one plainly required answer."
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

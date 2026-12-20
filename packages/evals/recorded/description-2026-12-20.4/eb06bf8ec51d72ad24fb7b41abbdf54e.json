@@ -1,0 +1,44 @@
+{
+  "promptVersion": "description-2026-12-20.4",
+  "kind": "description",
+  "itemId": "d035",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "ec42defb26e5421f921c28512cd44922cc9a60fe6cff48f20d91e6e06db24954",
+      "response": {
+        "requirements": [
+          {
+            "quote": "And we’re looking for a WordPress Developer to start immediately!",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "start_date",
+                "maxNoticeDays": 0
+              }
+            ],
+            "confidence": 0.8
+          },
+          {
+            "quote": "Schedule: US work hours (20-40 hours per week)",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "timezone",
+                "timezones": [
+                  "US work hours"
+                ],
+                "utcWindow": null,
+                "minOverlapHours": null
+              }
+            ],
+            "confidence": 0.3
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

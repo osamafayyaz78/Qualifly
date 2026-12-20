@@ -1,0 +1,28 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q334",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "a3aac9601d9ffb464dce8e6f4b679f64fd515f26da1434489f9bb3d98121c9fb",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "certification",
+            "names": [
+              "PMP"
+            ],
+            "mode": "any"
+          }
+        ],
+        "confidence": 0.8,
+        "note": "Asks whether the applicant holds PMP or an equivalent certification; 'equivalent' is not named, so only PMP is recorded."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

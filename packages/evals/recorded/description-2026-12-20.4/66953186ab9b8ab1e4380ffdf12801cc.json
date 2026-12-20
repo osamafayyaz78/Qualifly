@@ -1,0 +1,48 @@
+{
+  "promptVersion": "description-2026-12-20.4",
+  "kind": "description",
+  "itemId": "d022",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "ee4b1eadc17154a96dd7c91e84fdada44dfcb451ecc0e99db9d3af3ddf70b7cb",
+      "response": {
+        "requirements": [
+          {
+            "quote": "**Please note you are expected to come into the SeatGeek New York City Office at least 3 days a week during your first year of employment**",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "onsite",
+                "mode": "hybrid",
+                "locations": [
+                  "New York City"
+                ]
+              }
+            ],
+            "confidence": 0.85
+          },
+          {
+            "quote": "The salary range for this role is $110,000-$130,000 USD.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "salary",
+                "range": {
+                  "min": 110000,
+                  "max": 130000,
+                  "currency": "USD",
+                  "period": "year"
+                }
+              }
+            ],
+            "confidence": 0.95
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

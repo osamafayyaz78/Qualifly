@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q407",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "d6f111461e3408aa653094a33a20bc4fce59e3a40235785b4f7103bee1cbf3b9",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "clearance",
+            "level": "Secret with Full-Scope Polygraph",
+            "country": "U.S."
+          }
+        ],
+        "confidence": 0.9,
+        "note": "Yes/No on holding an active U.S. Secret clearance with full-scope polygraph."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

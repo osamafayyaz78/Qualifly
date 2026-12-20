@@ -1,0 +1,41 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q381",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "8966315627bbca05c91d82e3e83c7c88d2a8804846d4221f04e8cca8899c05cd",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "location",
+            "allowed": {
+              "countries": [
+                "Canada",
+                "United states"
+              ],
+              "regions": [],
+              "subdivisions": []
+            },
+            "excludedCountries": []
+          },
+          {
+            "type": "timezone",
+            "timezones": [
+              "EST"
+            ],
+            "utcWindow": null,
+            "minOverlapHours": null
+          }
+        ],
+        "confidence": 0.7,
+        "note": "Remote role in Canada or US; asks whether applicant is currently in EST time zone. No overlap hours stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

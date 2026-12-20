@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q301",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "66a5c3efc48bf20392feb64723e0aff0925df7ad1baefc3834511bc24e71c4c5",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "min_experience",
+            "years": 3,
+            "skill": "technical leadership role"
+          }
+        ],
+        "confidence": 0.9,
+        "note": "Asks for a minimum of 3 years in a technical leadership role; Yes/No answer."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

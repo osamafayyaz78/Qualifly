@@ -1,0 +1,53 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q011",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "45592b0af6895be2bbd01a6b6f5f345333a8d34c8b95a26373acb6e65902a77c",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "work_authorization",
+            "countries": [
+              "United States"
+            ],
+            "mode": "any"
+          }
+        ],
+        "confidence": 0.6,
+        "note": "Options list U.S. work-authorization statuses (incl. DACA) but also offer 'Other', so no single required answer is stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "classify_question_large",
+      "model": "large",
+      "promptHash": "45592b0af6895be2bbd01a6b6f5f345333a8d34c8b95a26373acb6e65902a77c",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "work_authorization",
+            "countries": [
+              "United States"
+            ],
+            "mode": "any"
+          },
+          {
+            "type": "other_required",
+            "requiredAnswer": "yes"
+          }
+        ],
+        "confidence": 0.8,
+        "note": "Bare citizenship status with U.S. person options (citizen, LPR, refugee, asylee). DACA and Other options make the exact cutoff slightly unclear."
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q194",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "a57155a1c97996258477653187cfd4a510cce6a5bd558dcb7fb20f06c84ec2f3",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "onsite",
+            "mode": "hybrid",
+            "locations": [
+              "San Francisco"
+            ]
+          }
+        ],
+        "confidence": 0.93,
+        "note": "Requires attendance in the San Francisco office four days a week, which is hybrid."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

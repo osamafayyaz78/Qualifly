@@ -1,0 +1,39 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q208",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "3f67374ca160713d2dbb54031f1f2981119ce2677e2030f04e5486fd19510bd5",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "onsite",
+            "mode": "hybrid",
+            "locations": [
+              "San Mateo, CA"
+            ]
+          },
+          {
+            "type": "location",
+            "allowed": {
+              "countries": [],
+              "regions": [],
+              "subdivisions": [
+                "San Francisco Bay Area"
+              ]
+            },
+            "excludedCountries": []
+          }
+        ],
+        "confidence": 0.7,
+        "note": "Hybrid 3+ days at San Mateo HQ; must be in or willing to relocate to the Bay Area. Country not named, so none added."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

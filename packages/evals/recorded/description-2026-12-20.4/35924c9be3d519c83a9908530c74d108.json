@@ -1,0 +1,61 @@
+{
+  "promptVersion": "description-2026-12-20.4",
+  "kind": "description",
+  "itemId": "d018",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "afde98dc2fb3d6b100ad4a69757aed3f0779d935062f055b473de0c3ad038842",
+      "response": {
+        "requirements": [
+          {
+            "quote": "This is a hybrid role with 3 in-office days per week in New York City or San Francisco.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "onsite",
+                "mode": "hybrid",
+                "locations": [
+                  "New York City",
+                  "San Francisco"
+                ]
+              }
+            ],
+            "confidence": 0.9
+          },
+          {
+            "quote": "4+ years of backend engineering experience in production",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "min_experience",
+                "years": 4,
+                "skill": "backend engineering"
+              }
+            ],
+            "confidence": 0.9
+          },
+          {
+            "quote": "The San Francisco, CA base pay range for this role is $196,000.00 - $294,000.00.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "salary",
+                "range": {
+                  "min": 196000,
+                  "max": 294000,
+                  "currency": "$",
+                  "period": "year"
+                }
+              }
+            ],
+            "confidence": 0.85
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

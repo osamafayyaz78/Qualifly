@@ -1,0 +1,27 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q415",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "bbea763c52a18c5c9ee6403e9f93171917f7bad90a67b1fc7fcb4ac99a4e6323",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "degree",
+            "minLevel": "bachelor",
+            "field": null,
+            "equivalentAccepted": false
+          }
+        ],
+        "confidence": 0.88,
+        "note": "Asks whether a bachelor's degree is completed; no field named and no equivalent experience accepted."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

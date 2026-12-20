@@ -1,0 +1,28 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q164",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "7d9f5087fb297c245acb8fd24714894fcdb7f5e2980ccd73914a8c28f109b865",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "work_authorization",
+            "countries": [
+              "China"
+            ],
+            "mode": "any"
+          }
+        ],
+        "confidence": 0.95,
+        "note": "Asks whether applicant is legally authorized to work in China; country named."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q228",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "09129397f33835354ea449a42a291606d207967e58bf4ec25569cfbb54195532",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "min_experience",
+            "years": 3,
+            "skill": "data or analytics engineering"
+          },
+          {
+            "type": "min_experience",
+            "years": 1,
+            "skill": "owning a production dbt project"
+          }
+        ],
+        "confidence": 0.85,
+        "note": "Requires 3+ years in data or analytics engineering and 1+ year owning a production dbt project."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

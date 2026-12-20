@@ -1,0 +1,39 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q046",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "2999870d36bea90fa376589863fc435ccdc059723aa7061c7a7cd4b5810d5a8b",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "location",
+            "allowed": {
+              "countries": [],
+              "regions": [
+                "worldwide"
+              ],
+              "subdivisions": []
+            },
+            "excludedCountries": [
+              "Belarus",
+              "Cuba",
+              "Iran",
+              "North Korea",
+              "Syria",
+              "Russia"
+            ]
+          }
+        ],
+        "confidence": 0.8,
+        "note": "Sanctioned-location question; excludes six countries. Ukrainian territories listed are not countries, so they are omitted."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

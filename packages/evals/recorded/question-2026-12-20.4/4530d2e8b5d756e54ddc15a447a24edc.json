@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q323",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "d4e7acd2dc255fbf4fde98bfb2082756f0b94bc8e945088d0f6586df2bed2e1b",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "min_experience",
+            "years": 2,
+            "skill": "Android development"
+          }
+        ],
+        "confidence": 0.95,
+        "note": "Asks for a minimum of 2 years of Android development experience."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q311",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "0bfe8bccbcbeae985c5e93b1b3c28b24a3c6c6f9764d09f2be0391ff9ea9aaf6",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "min_experience",
+            "years": 2,
+            "skill": "people management"
+          }
+        ],
+        "confidence": 0.95,
+        "note": "Minimum 2 years of people management experience stated as required."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

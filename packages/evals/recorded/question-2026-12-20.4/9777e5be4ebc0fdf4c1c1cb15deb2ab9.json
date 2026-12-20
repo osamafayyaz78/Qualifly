@@ -1,0 +1,29 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q423",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "a934fe61ff44524d81b77b6a6237a2869979dfed1241f8be6455d30fb3481446",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "onsite",
+            "mode": "onsite",
+            "locations": [
+              "Mountain View, CA",
+              "Costa Mesa, CA"
+            ]
+          }
+        ],
+        "confidence": 0.85,
+        "note": "Role requires being based in one of two California cities; applicant must be nearby or willing to relocate. Mode onsite is inferred, no days stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q287",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "aaa842885e011ae55afefccacc7a6d49070cb71907bbc115bf56584693288054",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "min_experience",
+            "years": 8,
+            "skill": "full-time Software Engineer role"
+          }
+        ],
+        "confidence": 0.9,
+        "note": "Options imply 8+ years of full-time software engineering experience is needed; required flag not given."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

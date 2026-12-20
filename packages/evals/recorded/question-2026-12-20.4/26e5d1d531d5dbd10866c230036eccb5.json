@@ -1,0 +1,39 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q426",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "ba8eff0ef09ac6c302052d734940856aac4d65b4edd4ac6fa0733dc02d3aa19a",
+      "response": {
+        "isScreening": true,
+        "conditions": [],
+        "confidence": 0.6,
+        "note": "Free-text question on current U.S. clearances; no required answer or clearance requirement is stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "classify_question_large",
+      "model": "large",
+      "promptHash": "ba8eff0ef09ac6c302052d734940856aac4d65b4edd4ac6fa0733dc02d3aa19a",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "clearance",
+            "level": "security clearance",
+            "country": "U.S."
+          }
+        ],
+        "confidence": 0.5,
+        "note": "Label is a yes/no question about holding a U.S. clearance, but the field is free text, so it may only ask which clearance is held. No level is stated."
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

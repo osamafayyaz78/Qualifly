@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q161",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "e5934e0d2b7db1b8b49baf69bbbc26ebbd7c05a468a96e145fea879a116662b0",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "clearance",
+            "level": "NV2",
+            "country": "Australia"
+          }
+        ],
+        "confidence": 0.9,
+        "note": "NV2 is an Australian clearance; asks whether the applicant holds or is eligible for it."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

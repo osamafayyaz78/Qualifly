@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q107",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "6dbc4a2bf61375108547d63d83d069648c102684ac2733e8fb5946a1b17af86f",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "onsite",
+            "mode": "onsite",
+            "locations": []
+          }
+        ],
+        "confidence": 0.7,
+        "note": "Asks whether applicant lives in or will relocate to an unnamed office location for an in-office requirement; no days or location stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

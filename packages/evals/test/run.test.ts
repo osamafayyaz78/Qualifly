@@ -287,7 +287,7 @@ describe("runEval", () => {
 
 describe("parseArgs", () => {
   it("needs exactly one mode and validates options", () => {
-    expect(parseArgs(["--recorded"])).toMatchObject({ mode: "recorded", threshold: 0.7 });
+    expect(parseArgs(["--recorded"])).toMatchObject({ mode: "recorded", threshold: 0.55 });
     expect(parseArgs(["--live", "--threshold", "0.8", "--no-report"])).toMatchObject({
       mode: "live",
       threshold: 0.8,
@@ -297,5 +297,66 @@ describe("parseArgs", () => {
     expect(() => parseArgs(["--recorded", "--live"])).toThrow();
     expect(() => parseArgs(["--recorded", "--threshold", "2"])).toThrow();
     expect(() => parseArgs(["--fast"])).toThrow(/Unknown/);
+  });
+});
+
+describe("fill mode (D42)", () => {
+  it("replays recorded calls for free and sends only new or changed calls to the live client", async () => {
+    const { z } = await import("zod");
+    const { fillClient, promptHash } = await import("../src/recording");
+    const schema = z.object({ ok: z.boolean() });
+    const req = (prompt: string) => ({
+      purpose: "classify_question",
+      model: "small" as const,
+      system: "S",
+      prompt,
+      schema,
+      maxOutputTokens: 10,
+    });
+    let liveCalls = 0;
+    const live = {
+      completeJsonWithMeta: async () => {
+        liveCalls++;
+        return { value: { ok: false }, model: "live-model" };
+      },
+      completeJson: async () => ({ ok: false }),
+    } as unknown as Parameters<typeof fillClient>[1];
+    const existing = {
+      promptVersion: "v",
+      kind: "question" as const,
+      itemId: "q1",
+      calls: [
+        {
+          purpose: "classify_question",
+          model: "small" as const,
+          promptHash: await promptHash("S", "recorded"),
+          response: { ok: true },
+          modelId: "recorded-model",
+          error: null,
+        },
+      ],
+    };
+    const calls: Parameters<typeof fillClient>[2] = [];
+    const counter = { live: 0 };
+    const client = fillClient(existing, live, calls, counter);
+
+    expect(await client.completeJsonWithMeta(req("recorded"))).toEqual({
+      value: { ok: true },
+      model: "recorded-model",
+    });
+    expect(liveCalls).toBe(0);
+    expect(await client.completeJsonWithMeta(req("changed"))).toEqual({
+      value: { ok: false },
+      model: "live-model",
+    });
+    expect(liveCalls).toBe(1);
+    expect(counter.live).toBe(1);
+    expect(calls).toHaveLength(2);
+  });
+
+  it("parses --full only with --live", () => {
+    expect(parseArgs(["--live", "--full"])).toMatchObject({ mode: "live", full: true });
+    expect(parseArgs(["--live"])).toMatchObject({ mode: "live", full: false });
+    expect(() => parseArgs(["--recorded", "--full"])).toThrow(/--full goes with --live/);
   });
 });

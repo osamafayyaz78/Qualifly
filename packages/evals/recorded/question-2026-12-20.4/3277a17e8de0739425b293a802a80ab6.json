@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q109",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "4a80075741bb08b31ff5dbec9b35df97fb46bdf4951991d58292742660895d19",
+      "response": {
+        "isScreening": false,
+        "conditions": [],
+        "confidence": 0.95,
+        "note": "Conflict-of-interest question about past employment with an affiliate; not a knockout condition."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

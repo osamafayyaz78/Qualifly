@@ -1,0 +1,30 @@
+{
+  "promptVersion": "description-2026-12-20.4",
+  "kind": "description",
+  "itemId": "d019",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "855a6fccf2289baca6bf84aa2b25c321cfdc879d5f4e0a1c107cd6267d37922c",
+      "response": {
+        "requirements": [
+          {
+            "quote": "2+ years of industry software engineering experience (does not include internships or co-ops)",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "min_experience",
+                "years": 2,
+                "skill": "industry software engineering"
+              }
+            ],
+            "confidence": 0.9
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}
