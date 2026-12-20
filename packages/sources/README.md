@@ -21,7 +21,7 @@ Raw snapshots go to `raw/{ats}/{board_slug}/{YYYY-MM-DD}/jobs.json.gz` and, for 
 
 ## Commands
 
-Run by `apps/jobs` (`seed`, `crawl [--board ats:slug] [--recheck-questions]`, `retention`) from `.github/workflows/crawl.yml` daily at 01:17 UTC.
+Run by `apps/jobs` (`seed`, `crawl [--board ats:slug] [--recheck-questions]`, `retention`) from `.github/workflows/crawl.yml` daily at 09:17 UTC (`crawl` skips itself if a crawl already succeeded that UTC day; `--force` overrides).
 
 ```sh
 pnpm --filter @qualifly/sources contract-check   # live check of one board per ATS (weekly in CI)

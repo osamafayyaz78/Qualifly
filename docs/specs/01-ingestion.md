@@ -272,7 +272,9 @@ On 19 Dec 2026, after the first crawl, six boards that had moved were replaced b
 
 ### 7.1 Daily run (Q4)
 
-`.github/workflows/crawl.yml`, cron `17 1 * * *` (01:17 UTC, 06:17 in Karachi), plus `workflow_dispatch` with inputs `board` (optional `ats:slug`) and `recheck_questions` (boolean). One job, `timeout-minutes: 90`, `concurrency: { group: crawl, cancel-in-progress: false }`, three steps in order: `seed`, `crawl`, `retention`. Retention runs even if crawl failed (`if: always()` after seed succeeded). A manual run with `board` set skips `seed` and `retention`.
+`.github/workflows/crawl.yml`, cron `17 9 * * *` (09:17 UTC, 14:17 in Karachi; moved from 01:17 on 20 Dec 2026, D38), plus `workflow_dispatch` with inputs `board` (optional `ats:slug`), `recheck_questions` (boolean) and `force` (boolean).
+
+**Once a day (D38).** GitHub delays scheduled runs under load (the first scheduled run started five hours late) and can drop them. So the `crawl` command skips itself, reading nothing, when a crawl already succeeded earlier the same UTC day; the run is recorded as succeeded with `stats.skipped = true` and the reason, and `/api/health` ignores skipped runs for `lastCrawlAt`. A single-board run (`--board`) is never skipped and never counts as the day's crawl; `--force` (the workflow's `force` input) overrides the guard for emergencies. One job, `timeout-minutes: 90`, `concurrency: { group: crawl, cancel-in-progress: false }`, three steps in order: `seed`, `crawl`, `retention`. Retention runs even if crawl failed (`if: always()` after seed succeeded). A manual run with `board` set skips `seed` and `retention`.
 
 ### 7.2 Crawl order
 
@@ -443,7 +445,7 @@ Descriptions in the Pulumi fixtures are trimmed (marked "[trimmed for fixture]")
 | Q1 | One seed file in the repo, upserted on every run, never deletes; no SmartRecruiters |
 | Q2 | Store every IT role (on-site and hybrid too); the board defaults to remote |
 | Q3 | Greenhouse, Lever (incl. EU), Ashby, Workable only |
-| Q4 | One daily run at 01:17 UTC plus manual triggers; `ARCHITECTURE.md` updated |
+| Q4 | One daily run plus manual triggers; `ARCHITECTURE.md` updated. Amended by D38: 09:17 UTC, and at most one crawl per UTC day |
 | Q5 | Greenhouse questions for new or changed postings daily, every open posting weekly |
 | Q6 | Close after 2 successful fetches in a row without the posting; failures never count; reopen if it returns |
 | Q7 | Auto-disable a board after 7 failed days, report it, never close postings because of failures |
@@ -499,3 +501,4 @@ Choices made while building, for review. None changes a decision in §12.
 | 18 Dec 2026 | Approved after Round 1 (Q1–Q18); built in Wave 1 ahead of Specs 02 and 03 (D32) |
 | 18 Dec 2026 | Built. Implementation notes in §13 |
 | 19 Dec 2026 | After the first production crawl: six moved boards replaced in the seed list; `htmlToText` decodes entities until stable (text escaped more than twice) |
+| 20 Dec 2026 | Amended (D38): schedule moved to 09:17 UTC; once-a-day guard (`--force` to override); health ignores skipped crawls |

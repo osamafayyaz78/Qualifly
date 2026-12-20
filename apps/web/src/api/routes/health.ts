@@ -22,7 +22,15 @@ export const healthRoutes = new Hono<AppEnv>().get("/", async (c) => {
     const [row] = await db
       .select({ finishedAt: jobRuns.finishedAt })
       .from(jobRuns)
-      .where(and(eq(jobRuns.kind, "crawl"), eq(jobRuns.status, "succeeded"), isNotNull(jobRuns.finishedAt)))
+      .where(
+        and(
+          eq(jobRuns.kind, "crawl"),
+          eq(jobRuns.status, "succeeded"),
+          isNotNull(jobRuns.finishedAt),
+          // A crawl skipped by the once-a-day guard (Spec 01 §7.1) read nothing.
+          sql`coalesce(${jobRuns.stats}->>'skipped', 'false') <> 'true'`,
+        ),
+      )
       .orderBy(desc(jobRuns.finishedAt))
       .limit(1);
     lastCrawlAt = row?.finishedAt ? row.finishedAt.toISOString() : null;

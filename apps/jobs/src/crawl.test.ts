@@ -67,6 +67,10 @@ describe("commands", () => {
 });
 
 describe("parseCrawlArgs", () => {
+  it("reads --force", () => {
+    expect(parseCrawlArgs(["--force"])).toEqual({ force: true });
+  });
+
   it("reads --board and --recheck-questions", () => {
     expect(parseCrawlArgs([])).toEqual({});
     expect(parseCrawlArgs(["--board", "greenhouse:pulumicorporation", "--recheck-questions"])).toEqual({
@@ -189,5 +193,77 @@ describe.skipIf(!url)("crawl command and JobFailure (TEST_DATABASE_URL)", () => 
     });
     expect(result).toMatchObject({ ok: true, stats: stats(4, 1) });
     expect((await rowOf(kind))?.status).toBe("succeeded");
+  });
+
+  describe("once a day (Spec 01 §7.1, D38)", () => {
+    // A fixed day far from any other test's rows, so tests sharing the database can't interfere.
+    const day = "2031-03-04";
+    const at = (time: string) => new Date(`${day}T${time}Z`);
+    const db = () => (conn as NonNullable<typeof conn>).db;
+    let calls = 0;
+    const fakeCrawl = (async () => {
+      calls++;
+      return { stats: stats(4, 0), outcomes: [] };
+    }) as unknown as typeof crawlAll;
+    const earlierCrawl = async (startedAt: Date, extra: Partial<typeof jobRuns.$inferInsert> = {}) => {
+      const id = crypto.randomUUID();
+      await db()
+        .insert(jobRuns)
+        .values({
+          id,
+          kind: "crawl",
+          status: "succeeded",
+          startedAt,
+          finishedAt: startedAt,
+          stats: {},
+          ...extra,
+        });
+      return id;
+    };
+    const run = (args: string[], now: Date) =>
+      runJob("crawl", makeCrawlCommand({ crawl: fakeCrawl, now: () => now }), base(), args, {
+        summaryFile: undefined,
+      });
+
+    it("skips when a crawl already succeeded earlier the same UTC day, and records why", async () => {
+      const id = await earlierCrawl(at("02:00:00"));
+      try {
+        calls = 0;
+        const result = await run([], at("09:20:00"));
+        expect(calls).toBe(0);
+        expect(result.ok).toBe(true);
+        expect(result.stats).toMatchObject({ skipped: true });
+        expect(String(result.stats?.reason)).toContain(`${day}T02:00:00.000Z`);
+      } finally {
+        await db().delete(jobRuns).where(eq(jobRuns.id, id));
+      }
+    });
+
+    it("runs with --force, and for a single board, even after today's crawl", async () => {
+      const id = await earlierCrawl(at("02:00:00"));
+      try {
+        calls = 0;
+        expect((await run(["--force"], at("09:20:00"))).stats).not.toHaveProperty("skipped");
+        expect(
+          (await run(["--board", "greenhouse:pulumicorporation"], at("09:20:00"))).stats,
+        ).not.toHaveProperty("skipped");
+        expect(calls).toBe(2);
+      } finally {
+        await db().delete(jobRuns).where(eq(jobRuns.id, id));
+      }
+    });
+
+    it("runs when the last crawl was the previous UTC day or failed", async () => {
+      const yesterday = await earlierCrawl(new Date(`2031-03-03T23:59:00Z`));
+      const failed = await earlierCrawl(at("03:00:00"), { status: "failed" });
+      try {
+        calls = 0;
+        await run([], at("00:30:00"));
+        expect(calls).toBe(1);
+      } finally {
+        await db().delete(jobRuns).where(eq(jobRuns.id, yesterday));
+        await db().delete(jobRuns).where(eq(jobRuns.id, failed));
+      }
+    });
   });
 });
