@@ -50,7 +50,7 @@ describe("decideQuestion (§7.4)", () => {
     "Do you now or will you in the future require visa sponsorship to work in the US?",
   );
 
-  it("accepts Haiku at or above the threshold, with caching, temperature 0 and 600 output tokens", async () => {
+  it("accepts Haiku at or above the threshold, with caching and 600 output tokens (no temperature: the 5.5 models reject it)", async () => {
     const { ctx, calls } = setup(() => qResult([SPONSORSHIP], 0.7));
     const d = await decideQuestion(ctx, sponsorship);
     expect(d).toMatchObject({
@@ -75,7 +75,6 @@ describe("decideQuestion (§7.4)", () => {
         tier: "small",
         kind: "question",
         cacheSystem: true,
-        temperature: 0,
         maxOutputTokens: 600,
       }),
     ]);
@@ -305,7 +304,6 @@ describe("decideDescription (§7.5)", () => {
         tier: "small",
         kind: "description",
         cacheSystem: true,
-        temperature: 0,
         maxOutputTokens: 1500,
       }),
     ]);

@@ -275,7 +275,7 @@ describe("LlmClient budget guard", () => {
     ).toThrow(/No price/);
   });
 
-  it("sends a cached system block and temperature when asked, and records and prices cache tokens", async () => {
+  it("sends a cached system block when asked, and records and prices cache tokens", async () => {
     const { transport, calls } = createFakeTransport(['{"type":"sponsorship"}'], {
       input: 50,
       output: 20,
@@ -284,9 +284,9 @@ describe("LlmClient budget guard", () => {
     });
     const usage = createFakeUsageStore();
     const client = createGuardedLlmClient({ transport, usage, settings: createFakeSettings() });
-    const res = await client.completeJsonWithMeta({ ...req, cacheSystem: true, temperature: 0 });
+    const res = await client.completeJsonWithMeta({ ...req, cacheSystem: true });
     expect(res).toEqual({ value: { type: "sponsorship" }, model: "claude-haiku-5-5" });
-    expect(calls[0]).toMatchObject({ cacheSystem: true, temperature: 0, model: "claude-haiku-5-5" });
+    expect(calls[0]).toMatchObject({ cacheSystem: true, model: "claude-haiku-5-5" });
     expect(usage.records[0]).toMatchObject({ cacheWriteTokens: 1000, cacheReadTokens: 0, ok: true });
     expect(usage.records[0]?.costUsd).toBeCloseTo((50 * 0.1 + 20 * 0.5 + 1000 * 0.125) / 1e6, 12);
   });
@@ -299,7 +299,7 @@ describe("LlmClient budget guard", () => {
       settings: createFakeSettings(),
     });
     await client.completeJson(req);
-    expect(calls[0]).toMatchObject({ cacheSystem: false, temperature: undefined });
+    expect(calls[0]).toMatchObject({ cacheSystem: false });
   });
 
   it("builds the Messages API body with cache_control on the system block", () => {
@@ -310,15 +310,17 @@ describe("LlmClient budget guard", () => {
         prompt: "P",
         maxOutputTokens: 600,
         cacheSystem: true,
-        temperature: 0,
       }),
     ).toEqual({
       model: "claude-haiku-5-5",
       max_tokens: 600,
       system: [{ type: "text", text: "S", cache_control: { type: "ephemeral" } }],
       messages: [{ role: "user", content: "P" }],
-      temperature: 0,
     });
+    // No temperature: the 5.5 models reject it ("temperature: Extra inputs are not permitted").
+    expect(
+      anthropicRequestBody({ model: "m", system: "S", prompt: "P", maxOutputTokens: 10 }),
+    ).not.toHaveProperty("temperature");
     expect(anthropicRequestBody({ model: "m", system: "S", prompt: "P", maxOutputTokens: 10 })).toEqual({
       model: "m",
       max_tokens: 10,

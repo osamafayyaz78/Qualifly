@@ -30,7 +30,6 @@ export interface ScriptedCall {
   prompt: string;
   system: string;
   cacheSystem: boolean;
-  temperature: number | undefined;
   maxOutputTokens: number;
 }
 
@@ -56,7 +55,6 @@ export function scriptedLlm(
         prompt: req.prompt,
         system: req.system,
         cacheSystem: req.cacheSystem === true,
-        temperature: req.temperature,
         maxOutputTokens: req.maxOutputTokens,
       };
       calls.push(call);

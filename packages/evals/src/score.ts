@@ -142,7 +142,10 @@ export function scoreQuestions(preds: QuestionPrediction[]): QuestionScores {
   let matched = 0;
   for (const p of preds) {
     statuses[p.status]++;
-    if (p.error) failureCounts.set(p.error, (failureCounts.get(p.error) ?? 0) + 1);
+    if (p.error) {
+      const key = p.error.replace(/\s*\(?request_id:\s*\S+/g, "").trim();
+      failureCounts.set(key, (failureCounts.get(key) ?? 0) + 1);
+    }
     const gold = typeSet(p.gold.conditions);
     const predicted = p.conditions === null ? null : typeSet(p.conditions);
     const ok = predicted !== null && sameSet(gold, predicted);
@@ -184,7 +187,9 @@ export function scoreQuestions(preds: QuestionPrediction[]): QuestionScores {
     perType,
     keyFields: { compared, matched, accuracy: ratio(matched, compared) },
     statuses,
-    failures: [...failureCounts].map(([error, count]) => ({ error, count })).sort((a, b) => b.count - a.count),
+    failures: [...failureCounts]
+      .map(([error, count]) => ({ error, count }))
+      .sort((a, b) => b.count - a.count),
     mistakes,
   };
 }

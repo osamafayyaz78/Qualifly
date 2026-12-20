@@ -91,7 +91,6 @@ async function callModel(ctx: DecideContext, q: QuestionRow, tier: "small" | "la
       }),
       schema: RawQuestionResult,
       maxOutputTokens: 600,
-      temperature: 0,
       cacheSystem: true,
       ...(ctx.jobRunId ? { jobRunId: ctx.jobRunId } : {}),
     });

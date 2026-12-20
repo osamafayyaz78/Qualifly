@@ -79,7 +79,6 @@ async function call(ctx: ExtractContext, tier: "small" | "large", prompt: string
       prompt,
       schema: RawDescriptionResult,
       maxOutputTokens: tier === "small" ? 1500 : 600,
-      temperature: 0,
       cacheSystem: true,
       ...(ctx.jobRunId ? { jobRunId: ctx.jobRunId } : {}),
     });
