@@ -1,0 +1,33 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q240",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "b01759f13ac85652bccd4d2f8930012d3f35572439f0ec0566545f8068a76757",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "location",
+            "allowed": {
+              "countries": [
+                "United States",
+                "Canada"
+              ],
+              "regions": [],
+              "subdivisions": []
+            },
+            "excludedCountries": []
+          }
+        ],
+        "confidence": 0.85,
+        "note": "Yes/No asks whether applicant is located in the US or Canada; required status not given."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

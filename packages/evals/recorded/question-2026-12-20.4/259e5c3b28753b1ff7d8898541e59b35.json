@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q368",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "100ac50eb28957370840b0405a6f05851787d6a3e4a9258be3454620cd06bca6",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "language",
+            "language": "Japanese",
+            "minLevel": null
+          }
+        ],
+        "confidence": 0.9,
+        "note": "Asks about business-level Japanese; no CEFR level is written, so minLevel is null."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

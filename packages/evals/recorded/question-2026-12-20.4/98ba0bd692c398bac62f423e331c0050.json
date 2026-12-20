@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q401",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "bfbc45860cdb21f6a76909f2233c8a6c0a38d78ab2eb1eb74d460f7e734f1a10",
+      "response": {
+        "isScreening": true,
+        "conditions": [],
+        "confidence": 0.7,
+        "note": "Asks about Secret or Top Secret clearance with no country named or implied; the form says 'no' does not disqualify."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

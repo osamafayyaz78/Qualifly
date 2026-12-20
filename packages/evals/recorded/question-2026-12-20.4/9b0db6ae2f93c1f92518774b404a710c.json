@@ -1,0 +1,33 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q341",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "dd2fbae17fc98ea3108de7d70facc8bca8eba133d2af941556258302a29321f4",
+      "response": {
+        "isScreening": true,
+        "conditions": [],
+        "confidence": 0.6,
+        "note": "Asks years of PM/PMM experience, which can screen, but the label and options state no minimum."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "classify_question_large",
+      "model": "large",
+      "promptHash": "dd2fbae17fc98ea3108de7d70facc8bca8eba133d2af941556258302a29321f4",
+      "response": {
+        "isScreening": true,
+        "conditions": [],
+        "confidence": 0.7,
+        "note": "Asks about years of experience, but neither the label nor the options state a required minimum, so no condition is recorded."
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

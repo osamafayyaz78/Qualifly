@@ -1,0 +1,28 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q141",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "be938ad908bbc0fd991cd7fa61a42a4ce000ce581b00c21131fe0435ed2a94a4",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "work_authorization",
+            "countries": [
+              "United States"
+            ],
+            "mode": "any"
+          }
+        ],
+        "confidence": 0.97,
+        "note": "Asks whether the applicant is currently allowed to work in the United States."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

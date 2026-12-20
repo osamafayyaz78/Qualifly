@@ -1,0 +1,43 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q310",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "52116ab5efe8020c19d6914a36a5a5a799df06aeda4b25a1a3a66dbaf6d19b4b",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "other_required",
+            "requiredAnswer": "yes"
+          }
+        ],
+        "confidence": 0.6,
+        "note": "Yes/No travel requirement (up to 20%) with no matching condition type; required flag not provided."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "classify_question_large",
+      "model": "large",
+      "promptHash": "52116ab5efe8020c19d6914a36a5a5a799df06aeda4b25a1a3a66dbaf6d19b4b",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "other_required",
+            "requiredAnswer": "yes"
+          }
+        ],
+        "confidence": 0.7,
+        "note": "Travel requirement with one plainly required answer; no condition type fits travel, so other_required."
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

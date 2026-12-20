@@ -1,0 +1,57 @@
+{
+  "promptVersion": "description-2026-12-20.4",
+  "kind": "description",
+  "itemId": "d037",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "4bf6ecb28ce6ce59bf743110897c81d9d604be0fc56bf0d19b2d1c3adf9ad543",
+      "response": {
+        "requirements": [
+          {
+            "quote": "Are you a passionate Angular Frontend Software Developer fluent in English?",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "language",
+                "language": "English",
+                "minLevel": null
+              }
+            ],
+            "confidence": 0.7
+          },
+          {
+            "quote": "This role focuses on the development and maintenance of Angular-based applications, with the successful candidate offering their services in our Athens office.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "onsite",
+                "mode": "onsite",
+                "locations": [
+                  "Athens"
+                ]
+              }
+            ],
+            "confidence": 0.7
+          },
+          {
+            "quote": "BSc/MSc in Computer Science, Engineering or equivalent;",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "degree",
+                "minLevel": "bachelor",
+                "field": "Computer Science, Engineering",
+                "equivalentAccepted": true
+              }
+            ],
+            "confidence": 0.8
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

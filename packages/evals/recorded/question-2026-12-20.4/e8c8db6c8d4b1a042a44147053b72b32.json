@@ -1,0 +1,28 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q150",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "419da9dafc9c918bb412e95bd744c9d854bf1906ecfe3be8c3f7d881bf685aee",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "work_authorization",
+            "countries": [
+              "EU"
+            ],
+            "mode": "any"
+          }
+        ],
+        "confidence": 0.8,
+        "note": "Asks EU citizenship, which is work authorization for the EU bloc; no sponsorship or location stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

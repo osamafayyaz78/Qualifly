@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q263",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "ae48026fa95c4c70c8d3fcf621a053e30bcf9200292bf20c5d3b00efc54d2d60",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "min_experience",
+            "years": 3,
+            "skill": "professional experience in data engineering or analytics engineering"
+          }
+        ],
+        "confidence": 0.93,
+        "note": "Requires 3+ years of professional experience in data or analytics engineering."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

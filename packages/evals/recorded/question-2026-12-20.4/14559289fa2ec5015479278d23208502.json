@@ -1,0 +1,27 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q392",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "26979c0c660361cbe62ede8a204b13f3cba050e5f1833a69ffa6ccf83bb7525b",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "degree",
+            "minLevel": "bachelor",
+            "field": "Electrical Engineering, Computer Engineering, or a related field",
+            "equivalentAccepted": false
+          }
+        ],
+        "confidence": 0.85,
+        "note": "Yes/No degree question; the weaker Bachelor's option sets the minimum. No equivalent experience stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

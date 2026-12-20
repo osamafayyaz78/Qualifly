@@ -1,0 +1,51 @@
+{
+  "promptVersion": "description-2026-12-20.4",
+  "kind": "description",
+  "itemId": "d002",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "e51e179808aca32e80ece955114ae2b61da7ecb117351757554e5a3da9cd9927",
+      "response": {
+        "requirements": [
+          {
+            "quote": "Note: We are looking to hire for this role in the following locations: Australia, Singapore, Japan",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "location",
+                "allowed": {
+                  "countries": [
+                    "Australia",
+                    "Singapore",
+                    "Japan"
+                  ],
+                  "regions": [],
+                  "subdivisions": []
+                },
+                "excludedCountries": []
+              }
+            ],
+            "confidence": 0.8
+          },
+          {
+            "quote": "BS, MS, or PhD in Computer Science or related field",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "degree",
+                "minLevel": "bachelor",
+                "field": "Computer Science or related field",
+                "equivalentAccepted": false
+              }
+            ],
+            "confidence": 0.7
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

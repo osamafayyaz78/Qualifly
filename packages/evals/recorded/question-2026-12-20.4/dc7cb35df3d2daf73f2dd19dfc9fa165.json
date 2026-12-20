@@ -1,0 +1,33 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q316",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "47e530dd976fa5adc05c80c5e79a97279d93d4ab80dd36f4ccdf1dd2666484c7",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "location",
+            "allowed": {
+              "countries": [
+                "United States",
+                "Canada"
+              ],
+              "regions": [],
+              "subdivisions": []
+            },
+            "excludedCountries": []
+          }
+        ],
+        "confidence": 0.8,
+        "note": "Asks whether the applicant resides in the US or Canada; Yes/No options imply residence there is required."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

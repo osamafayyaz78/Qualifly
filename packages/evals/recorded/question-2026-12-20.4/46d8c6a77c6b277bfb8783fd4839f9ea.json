@@ -1,0 +1,25 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q080",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "aa0ddadc146ee940ee58c5083f55a6b6bfe7bf65f94464a7831144f1ee7fe78e",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "sponsorship",
+            "sponsorshipAvailable": null
+          }
+        ],
+        "confidence": 0.95,
+        "note": "Asks whether the applicant will require sponsorship; does not state whether the employer offers it."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

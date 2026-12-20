@@ -1,0 +1,25 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q372",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "54dfbe8e34de384c41ba44fb22a2e0825c4fa63a73743f5b3b92afc47019d76e",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "sponsorship",
+            "sponsorshipAvailable": null
+          }
+        ],
+        "confidence": 0.92,
+        "note": "Asks whether the applicant needs sponsorship for an Ireland work permit; does not state whether sponsorship is offered."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

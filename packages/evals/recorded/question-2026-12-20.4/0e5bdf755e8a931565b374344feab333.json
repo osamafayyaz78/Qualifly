@@ -1,0 +1,25 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q166",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "413e6c29a7c9ed046422e5ce2fe6ba7e8aa156dae7eb00643fe09e5a254d23d8",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "sponsorship",
+            "sponsorshipAvailable": false
+          }
+        ],
+        "confidence": 0.93,
+        "note": "States the company cannot provide employment sponsorship; no country named for work authorization."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

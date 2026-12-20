@@ -1,0 +1,57 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q306",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "551aab149f5173759bf9b4eceecf6ddcc88be9ca8dccf0a23a2333ed90c74650",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "location",
+            "allowed": {
+              "countries": [],
+              "regions": [],
+              "subdivisions": [
+                "Texas"
+              ]
+            },
+            "excludedCountries": []
+          }
+        ],
+        "confidence": 0.6,
+        "note": "Asks if based in Austin, Texas; the state is named, the city is narrower. Country not stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "classify_question_large",
+      "model": "large",
+      "promptHash": "551aab149f5173759bf9b4eceecf6ddcc88be9ca8dccf0a23a2333ed90c74650",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "location",
+            "allowed": {
+              "countries": [],
+              "regions": [],
+              "subdivisions": [
+                "Texas"
+              ]
+            },
+            "excludedCountries": []
+          }
+        ],
+        "confidence": 0.7,
+        "note": "Names Texas (a state), so Texas is recorded as a subdivision. The Austin city restriction is not captured, and the label does not state that this is a requirement."
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

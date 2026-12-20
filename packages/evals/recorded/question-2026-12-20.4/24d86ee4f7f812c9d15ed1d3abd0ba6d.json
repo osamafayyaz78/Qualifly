@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q396",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "666602906366a56986d0fb5ada7d07e3fe5383fa2a24534dc5f8722dd61a23e2",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "language",
+            "language": "German",
+            "minLevel": "C1"
+          }
+        ],
+        "confidence": 0.85,
+        "note": "Asks whether German is at C1 or native level, a yes/no language requirement. Required flag not supplied."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

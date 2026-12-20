@@ -1,0 +1,28 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q214",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "ab0453c430c69ab02ba5610de49dc5f02e15236b590cdbdaae2f95435eb9f498",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "work_authorization",
+            "countries": [
+              "U.K."
+            ],
+            "mode": "any"
+          }
+        ],
+        "confidence": 0.93,
+        "note": "Asks whether the applicant has the legal right to live and work in the UK; no sponsorship mentioned."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

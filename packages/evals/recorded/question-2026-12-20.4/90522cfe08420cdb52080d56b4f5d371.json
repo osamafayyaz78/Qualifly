@@ -1,0 +1,25 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q058",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "d40bf67e3aee0c5d6f0414ed155982ebe707ddc1db14937c1da58919356a7e95",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "other_required",
+            "requiredAnswer": "yes"
+          }
+        ],
+        "confidence": 0.93,
+        "note": "Work authorization question with no country named; treated as a plainly required yes."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

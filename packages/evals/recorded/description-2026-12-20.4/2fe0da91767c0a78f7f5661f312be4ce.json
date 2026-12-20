@@ -1,0 +1,43 @@
+{
+  "promptVersion": "description-2026-12-20.4",
+  "kind": "description",
+  "itemId": "d039",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "6cfeee1cd6e6e344d435f94d70c189aaffd728c75b168fc1199d4b8dce5376da",
+      "response": {
+        "requirements": [
+          {
+            "quote": "Bachelor’s degree in Electrical Engineering, Computer Science, or Software Engineering;",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "degree",
+                "minLevel": "bachelor",
+                "field": "Electrical Engineering, Computer Science, or Software Engineering",
+                "equivalentAccepted": false
+              }
+            ],
+            "confidence": 0.85
+          },
+          {
+            "quote": "Fluency in verbal and written English.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "language",
+                "language": "English",
+                "minLevel": null
+              }
+            ],
+            "confidence": 0.7
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q071",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "87599afab98abf37f1257db0f0832209291f5e4783c978bb3567cdbe06e559ab",
+      "response": {
+        "isScreening": false,
+        "conditions": [],
+        "confidence": 0.8,
+        "note": "Free-text request for citizenship history; states no country requirement or work-authorization test."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "promptVersion": "description-2026-12-20.4",
+  "kind": "description",
+  "itemId": "d027",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "08f5e26114f01057d3a9413293df0f98e3eef41cda96223e608f8b22798ce3fb",
+      "response": {
+        "requirements": [
+          {
+            "quote": "3+ years of experience in product design, preferably in a B2B SaaS environment.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "min_experience",
+                "years": 3,
+                "skill": "product design"
+              }
+            ],
+            "confidence": 0.85
+          },
+          {
+            "quote": "Please note: We are unable to provide visa sponsorship (e.g., H-1B, TN, etc.) for this role at this time.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "sponsorship",
+                "sponsorshipAvailable": false
+              }
+            ],
+            "confidence": 0.9
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

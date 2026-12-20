@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q130",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "e747b549d3a3717fcb94a7a896ce4d668b3813fec3094ecd1dd03b37122230ea",
+      "response": {
+        "isScreening": false,
+        "conditions": [],
+        "confidence": 0.85,
+        "note": "Asks for a preferred start date; 'preferred' is not a requirement and no notice period is stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

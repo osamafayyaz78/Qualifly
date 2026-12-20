@@ -1,0 +1,33 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q417",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "46ee9df15d244f0be9ea678f535f4f79da4f480d4258c212edb2c74194f35e95",
+      "response": {
+        "isScreening": true,
+        "conditions": [],
+        "confidence": 0.6,
+        "note": "Asks about FINRA licensing, but the text does not state it is required and the field is optional."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "classify_question_large",
+      "model": "large",
+      "promptHash": "46ee9df15d244f0be9ea678f535f4f79da4f480d4258c212edb2c74194f35e95",
+      "response": {
+        "isScreening": true,
+        "conditions": [],
+        "confidence": 0.7,
+        "note": "Yes/No question about a license. The label says it is not required, so no certification condition is recorded."
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

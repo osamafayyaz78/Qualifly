@@ -1,0 +1,60 @@
+{
+  "promptVersion": "description-2026-12-20.4",
+  "kind": "description",
+  "itemId": "d046",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "5c21c7f16eb354459e8003c42706c6f8e17b7c11e6f0831c54d28716e91e6fd5",
+      "response": {
+        "requirements": [
+          {
+            "quote": "Location: United Kingdom (remote).",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "location",
+                "allowed": {
+                  "countries": [
+                    "United Kingdom"
+                  ],
+                  "regions": [],
+                  "subdivisions": []
+                },
+                "excludedCountries": []
+              }
+            ],
+            "confidence": 0.7
+          },
+          {
+            "quote": "3â€“6 years of experience in technical support engineering, DevOps, or solutions architecture",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "min_experience",
+                "years": 3,
+                "skill": "technical support engineering, DevOps, or solutions architecture"
+              }
+            ],
+            "confidence": 0.8
+          },
+          {
+            "quote": "English required; additional European languages are a plus.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "language",
+                "language": "English",
+                "minLevel": null
+              }
+            ],
+            "confidence": 0.8
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

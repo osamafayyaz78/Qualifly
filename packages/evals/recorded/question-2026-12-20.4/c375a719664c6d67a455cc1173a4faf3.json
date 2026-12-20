@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q405",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "09e558e78d5944e7531f9005cae49b3330fa6f7dc6b6733be5ed2fb1c1a940f2",
+      "response": {
+        "isScreening": false,
+        "conditions": [],
+        "confidence": 0.9,
+        "note": "Open-ended request for experience description; no stated minimum or pass/fail answer."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

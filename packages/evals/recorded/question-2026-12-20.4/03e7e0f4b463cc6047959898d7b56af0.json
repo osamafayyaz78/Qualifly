@@ -1,0 +1,28 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q118",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "09a420ada16e7c581a79b7973e912e77e6d7149fd7a43e959de2ea3a643aa6f4",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "onsite",
+            "mode": "relocate",
+            "locations": [
+              "Colorado"
+            ]
+          }
+        ],
+        "confidence": 0.8,
+        "note": "Asks willingness to relocate to Colorado, conditional on not being local."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

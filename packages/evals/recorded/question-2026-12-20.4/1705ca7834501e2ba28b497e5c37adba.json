@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q095",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "fe6b0fac19486d4e153464acd81bfc8d7024e485543aa7751d0f3b441bc49d4e",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "onsite",
+            "mode": "onsite",
+            "locations": []
+          }
+        ],
+        "confidence": 0.85,
+        "note": "Asks willingness to work from office(s) with no days stated; offices are not named in the text."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

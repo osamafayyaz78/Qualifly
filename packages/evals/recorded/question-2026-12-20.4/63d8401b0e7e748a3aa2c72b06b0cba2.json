@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q031",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "5d410902eaca6ca5581c21b590ba1717a08bd5c33f3dd77d0b52c155f08984c7",
+      "response": {
+        "isScreening": false,
+        "conditions": [],
+        "confidence": 0.97,
+        "note": "Acknowledgement of an arbitration agreement; no eligibility condition."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

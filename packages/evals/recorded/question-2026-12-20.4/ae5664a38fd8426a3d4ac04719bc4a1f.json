@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q139",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "a5a4b61161a0f58177cad29cf58b645ae0f2e7f0dc46d9027808579880c429d5",
+      "response": {
+        "isScreening": false,
+        "conditions": [],
+        "confidence": 0.99,
+        "note": "Voluntary identity question about pronouns; not a screening question."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

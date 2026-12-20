@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q005",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "62ec0750347130915dffe7da0f49cb70f3190eeac17d7ee47e5adb2c6dd1c75c",
+      "response": {
+        "isScreening": false,
+        "conditions": [],
+        "confidence": 0.99,
+        "note": "Marketing question about how the applicant heard of the company."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

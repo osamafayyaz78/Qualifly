@@ -1,0 +1,55 @@
+{
+  "promptVersion": "description-2026-12-20.4",
+  "kind": "description",
+  "itemId": "d045",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "71733d710ac32f65d724d7778dea471c823a739ad13703f91de02247d3f3b75c",
+      "response": {
+        "requirements": [
+          {
+            "quote": "Bachelor’s degree in Computer Science or related field (or in final stages of completion)",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "degree",
+                "minLevel": "bachelor",
+                "field": "Computer Science or related field",
+                "equivalentAccepted": false
+              }
+            ],
+            "confidence": 0.85
+          },
+          {
+            "quote": "Minimum of 4 years of relevant experience in software development",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "min_experience",
+                "years": 4,
+                "skill": "software development"
+              }
+            ],
+            "confidence": 0.92
+          },
+          {
+            "quote": "Fluency in English is required",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "language",
+                "language": "English",
+                "minLevel": null
+              }
+            ],
+            "confidence": 0.9
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

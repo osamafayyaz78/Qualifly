@@ -1,0 +1,28 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q246",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "9fce9cea1b9fc78c70335d95abe5afe122ffc64a5c614f9d4674a47659712694",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "work_authorization",
+            "countries": [
+              "United Kingdom"
+            ],
+            "mode": "any"
+          }
+        ],
+        "confidence": 0.95,
+        "note": "Asks whether the applicant is legally authorized to work in the UK; no sponsorship stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

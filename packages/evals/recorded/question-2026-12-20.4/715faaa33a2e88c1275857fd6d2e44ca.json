@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q343",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "819554afcef04f67fa7514f83a41a1c320bd2d86dfac022e68e39333b6760f7a",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "clearance",
+            "level": "security clearance",
+            "country": "U.S."
+          }
+        ],
+        "confidence": 0.7,
+        "note": "Asks whether applicant holds an active U.S. clearance; no specific level named."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

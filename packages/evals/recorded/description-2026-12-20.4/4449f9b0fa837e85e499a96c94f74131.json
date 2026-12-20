@@ -1,0 +1,48 @@
+{
+  "promptVersion": "description-2026-12-20.4",
+  "kind": "description",
+  "itemId": "d026",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "be69b742314bb977ae25e81723707a85a4d21554c8765abb58ba79358d1503b1",
+      "response": {
+        "requirements": [
+          {
+            "quote": "Location: India, Remote",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "location",
+                "allowed": {
+                  "countries": [
+                    "India"
+                  ],
+                  "regions": [],
+                  "subdivisions": []
+                },
+                "excludedCountries": []
+              }
+            ],
+            "confidence": 0.75
+          },
+          {
+            "quote": "Minimum 6 years of relevant experience in machine learning engineering or a related role.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "min_experience",
+                "years": 6,
+                "skill": "machine learning engineering"
+              }
+            ],
+            "confidence": 0.85
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

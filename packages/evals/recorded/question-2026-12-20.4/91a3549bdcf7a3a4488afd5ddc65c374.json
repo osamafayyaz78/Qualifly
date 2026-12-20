@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q256",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "de252eb4fb991638fb29d7e521679bcf4f19b2738bbbe05762606aee042960a3",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "clearance",
+            "level": "TS/SCI with Full Scope Poly",
+            "country": "United States"
+          }
+        ],
+        "confidence": 0.9,
+        "note": "Yes/No on holding an active TS/SCI clearance with Full Scope Poly; TS/SCI implies the US system."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q154",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "7b51fba57989850f649dbb2ced209e3984218f43dee8bbd88fee9cd74da05a6b",
+      "response": {
+        "isScreening": true,
+        "conditions": [],
+        "confidence": 0.8,
+        "note": "Asks for notice period, which can affect eligibility, but states no maximum notice period."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

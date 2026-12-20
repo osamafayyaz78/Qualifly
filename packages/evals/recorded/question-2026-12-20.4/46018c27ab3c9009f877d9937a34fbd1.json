@@ -1,0 +1,43 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q239",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "6e9f70fa9d21c73a5570a5594922ed25938d6fcadf7617c737dba3f638ad8e13",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "other_required",
+            "requiredAnswer": "yes"
+          }
+        ],
+        "confidence": 0.6,
+        "note": "Enrollment in a degree program is treated as other_required yes, not degree. The required flag was not provided."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "classify_question_large",
+      "model": "large",
+      "promptHash": "6e9f70fa9d21c73a5570a5594922ed25938d6fcadf7617c737dba3f638ad8e13",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "other_required",
+            "requiredAnswer": "yes"
+          }
+        ],
+        "confidence": 0.8,
+        "note": "Enrollment in a degree program is other_required yes, not a degree condition."
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

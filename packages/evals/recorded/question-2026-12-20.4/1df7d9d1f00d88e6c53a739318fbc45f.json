@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q182",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "2e44234adf25c3e402ed9433a8a0fda8676c3cb4df173d413fbaafc6198e99ed",
+      "response": {
+        "isScreening": true,
+        "conditions": [],
+        "confidence": 0.7,
+        "note": "Asks country of residence with a 16-country list plus 'Not Listed'. The label says employees must reside in their employment country but does not name accepted countries, so no location condition."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

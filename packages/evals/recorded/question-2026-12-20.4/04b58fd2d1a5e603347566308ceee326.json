@@ -1,0 +1,27 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q411",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "4c4dd9939aae8adb2942863cdc6d73eb2dc3cdaa1243fe3ef9b5ead06fb00a86",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "degree",
+            "minLevel": "bachelor",
+            "field": "Computer Science, Computer Engineering or a related field",
+            "equivalentAccepted": false
+          }
+        ],
+        "confidence": 0.85,
+        "note": "Asks for a Bachelor's or Master's in a named field; minimum level is bachelor. No equivalent experience stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

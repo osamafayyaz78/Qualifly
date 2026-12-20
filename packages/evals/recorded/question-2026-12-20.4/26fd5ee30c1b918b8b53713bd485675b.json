@@ -1,0 +1,32 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q014",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "fb3b93c5a1db40f8a60e23998dbf196f5031c809bd81d0134a3168768443909b",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "work_authorization",
+            "countries": [
+              "United States"
+            ],
+            "mode": "any"
+          },
+          {
+            "type": "sponsorship",
+            "sponsorshipAvailable": null
+          }
+        ],
+        "confidence": 0.9,
+        "note": "Asks work authorization in the US; options include needing sponsorship, but the form does not say whether sponsorship is offered."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

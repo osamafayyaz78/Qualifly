@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q189",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "4e6198db97872b003fd056e51babbeb0c071b717d2a2db608210ee7ed42d15db",
+      "response": {
+        "isScreening": true,
+        "conditions": [],
+        "confidence": 0.85,
+        "note": "Asks current country; the label states no restriction and the list ends in Other, so no condition."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

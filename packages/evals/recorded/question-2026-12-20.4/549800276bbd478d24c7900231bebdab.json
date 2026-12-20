@@ -1,0 +1,33 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q117",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "7dac247d1e35b38ef8b16afd157848c836150f2a0cb6760779e27ae13f5a317f",
+      "response": {
+        "isScreening": true,
+        "conditions": [],
+        "confidence": 0.6,
+        "note": "Asks current location with no stated restriction; the options include 'Other' entries, so no allowed-location condition is recorded."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "classify_question_large",
+      "model": "large",
+      "promptHash": "7dac247d1e35b38ef8b16afd157848c836150f2a0cb6760779e27ae13f5a317f",
+      "response": {
+        "isScreening": true,
+        "conditions": [],
+        "confidence": 0.8,
+        "note": "Location select with country and US-state options ending in 'Other' choices; the label states no restriction, so no condition."
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

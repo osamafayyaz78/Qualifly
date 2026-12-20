@@ -1,0 +1,25 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q220",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "f8e2e4c08e68ed12996bd3214438c4d696e3af49a3df09fffe569cc4bcaee618",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "salary",
+            "range": null
+          }
+        ],
+        "confidence": 0.9,
+        "note": "Asks for desired annual pay in USD; no range stated by the employer."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

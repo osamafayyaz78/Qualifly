@@ -1,0 +1,28 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q243",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "77fdb2e7fe054de68406575d5fe2dd7dfa8ecb1ad6dcb69b9e56b35658fec65c",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "onsite",
+            "mode": "onsite",
+            "locations": [
+              "Boston, MA"
+            ]
+          }
+        ],
+        "confidence": 0.95,
+        "note": "Requires five days per week in the Boston, MA office."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

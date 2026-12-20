@@ -1,0 +1,49 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q204",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "238d6b1fbe7108ac954e35f308b769f940ab8db8cf1b8e5465e433026ba8e6e6",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "onsite",
+            "mode": "relocate",
+            "locations": [
+              "Bay Area"
+            ]
+          }
+        ],
+        "confidence": 0.6,
+        "note": "Asks if applicant is based in or willing to relocate to the Bay Area; the 'or' makes the relocation requirement ambiguous. No state or country named."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "classify_question_large",
+      "model": "large",
+      "promptHash": "238d6b1fbe7108ac954e35f308b769f940ab8db8cf1b8e5465e433026ba8e6e6",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "onsite",
+            "mode": "onsite",
+            "locations": [
+              "Bay Area"
+            ]
+          }
+        ],
+        "confidence": 0.7,
+        "note": "Based in or willing to relocate to the Bay Area, no days stated, so onsite. A city or metro area alone gives no location condition."
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

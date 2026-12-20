@@ -1,0 +1,15 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q115",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "60490fc83de0832e25c066c3ab4b7b663cdcc4c675e3c817c00fbdc7bb00778b",
+      "response": null,
+      "modelId": null,
+      "error": "LLM response was not valid JSON (starts \"{\\\"isScreening\\\":true,\\\"conditions\\\":[{\\\"type\\\":\\\"location\\\",\\\"allowed\\\":{\\\"\", 1200 output tokens) after 2 attempts"
+    }
+  ]
+}

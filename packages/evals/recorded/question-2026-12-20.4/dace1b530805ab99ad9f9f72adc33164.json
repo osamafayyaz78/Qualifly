@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q221",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "a1d775e6d5f2e70efdeab0cd396be20a2a55fe930c36361a2ce4788713f94427",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "language",
+            "language": "English",
+            "minLevel": null
+          }
+        ],
+        "confidence": 0.7,
+        "note": "Asks the applicant's English level; no minimum level is stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "promptVersion": "description-2026-12-20.4",
+  "kind": "description",
+  "itemId": "d031",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "b14a7f6e21751e5b38e5bc90841bf275c2640ac5a2d029f8ac4f72b86ee5c7a7",
+      "response": {
+        "requirements": [
+          {
+            "quote": "10+ years of experience building and leading backend systems in cloud-based, distributed, and microservices-oriented environments.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "min_experience",
+                "years": 10,
+                "skill": "backend systems"
+              }
+            ],
+            "confidence": 0.85
+          },
+          {
+            "quote": "B.Sc. in Computer Science or a related field, or equivalent practical experience.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "degree",
+                "minLevel": "bachelor",
+                "field": "Computer Science or a related field",
+                "equivalentAccepted": true
+              }
+            ],
+            "confidence": 0.9
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

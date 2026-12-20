@@ -1,0 +1,38 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q196",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "70dcd52f76424bf64e4a51a7c0b1eb2a28c526e3e359b5cb808176900eb2cece",
+      "response": {
+        "isScreening": true,
+        "conditions": [],
+        "confidence": 0.6,
+        "note": "Relocation assistance question; the label states no relocation is required, only that none is provided. No onsite or relocation requirement is stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "classify_question_large",
+      "model": "large",
+      "promptHash": "70dcd52f76424bf64e4a51a7c0b1eb2a28c526e3e359b5cb808176900eb2cece",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "other_required",
+            "requiredAnswer": "no"
+          }
+        ],
+        "confidence": 0.8,
+        "note": "No relocation assistance is offered, so the applicant must answer No. No location or on-site requirement is stated, so this is not an onsite condition."
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

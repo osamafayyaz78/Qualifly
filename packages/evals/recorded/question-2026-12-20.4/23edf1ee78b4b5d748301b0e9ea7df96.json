@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q247",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "844bdcc700891a68ff145f06ca64a73490271481e878a7d2c396aacd1fd6889c",
+      "response": {
+        "isScreening": true,
+        "conditions": [],
+        "confidence": 0.9,
+        "note": "Asks the applicant's time zone with every zone offered as an option; no required working hours or overlap stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

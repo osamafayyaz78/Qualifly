@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q362",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "73a50bd058e436e34b09b83d3cf08ccf3a94326b7f5000b96c18a0a799eb8cb2",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "language",
+            "language": "Hebrew",
+            "minLevel": null
+          }
+        ],
+        "confidence": 0.93,
+        "note": "Asks whether the applicant speaks fluent Hebrew; no CEFR level stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

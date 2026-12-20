@@ -4,10 +4,11 @@ The accuracy gate for Spec 02 (§8): labeled gold sets, scoring, calibration and
 
 ```sh
 pnpm --filter @qualifly/evals eval --recorded   # replay recorded/<prompt-version>/*.json; no network, no secret (runs in CI)
-pnpm --filter @qualifly/evals eval --live       # real models through LlmClient; refreshes recordings, writes report.md
+pnpm --filter @qualifly/evals eval --live       # fill mode: replays recorded calls, pays only for new or changed ones
+pnpm --filter @qualifly/evals eval --live --full  # re-record every call (about $0.40)
 ```
 
-Options: `--data <dir>` (default `data/`), `--recorded-dir <dir>` (default `recorded/`), `--report <file>` (default `report.md`, not committed) or `--no-report`, `--threshold <0..1>` (default 0.7, the `llm.confidence_threshold` default).
+Options: `--data <dir>` (default `data/`), `--recorded-dir <dir>` (default `recorded/`), `--report <file>` (default `report.md`, not committed) or `--no-report`, `--threshold <0..1>` (default 0.55, the `llm.confidence_threshold` default since D41).
 
 ## Exit codes
 
@@ -48,6 +49,14 @@ Scores are computed on every row; the gate **binds** only when every row of ever
 
 `recorded/<prompt-version>/<item-hash>.json` holds every call one gold item needed (purpose, tier, prompt hash, validated response, model id). The item hash covers the model input, so editing a gold row's text or options needs a new live run. A live run whose gate passes on a fully reviewed set writes `recorded/<version>/PASSED` (JSON with the scores) for both prompt versions; `normalize --reclassify` refuses without it.
 
-`.github/workflows/evals.yml` runs `--live` on pull requests touching `packages/knockouts/**` or `packages/evals/**` (skips with a notice without the secret), posts `report.md` to the job summary, and uploads `recorded/` and the report as the `eval-recordings` artifact. Commit the refreshed recordings (and `PASSED`) from that artifact, or run `--live` locally with the key and commit them.
+### Keeping paid runs to a minimum (D42)
+
+A call is replayed when its recording has the same purpose, model and prompt hash (system prompt plus user message). So:
+
+- **Free:** any change that does not alter what is sent to the model: mapping, scoring, the report, gold labels (expected answers), titles, language rows. CI's `--recorded` replay scores these against the gate on every pull request.
+- **Paid, only for the calls that changed:** a gold row's input (text, options, description), a pre-filter change that alters the sentences sent for some descriptions, a threshold that escalates items never escalated before.
+- **Paid in full, about $0.40, once:** a prompt change (bump `PROMPT_VERSION`), a model change, or a request-parameter change.
+
+`.github/workflows/evals.yml` runs `--live` (fill mode) on pull requests touching `packages/knockouts/**`, `packages/evals/**` or `packages/platform/src/llm.ts`, and skips with a notice without the secret. It restores recordings from `eval-recordings/<pr-branch>` first, pushes any new ones back there, posts `report.md` to the job summary and uploads the `eval-recordings` artifact. Copy `packages/evals/recorded/` from that branch into the pull request (and `PASSED` once the gate passes): from then on CI replays it for free. Batch prompt changes into one pull request, and fix free things (mapping, gold labels) before touching the prompt.
 
 `--live` without `DATABASE_URL` caps the run at `EVAL_MAX_USD` (default $1) with an in-memory usage store, so that spend is not in `llm_usage` (the production cap is $8 of the $10 credit for this reason, D36); with `DATABASE_URL` it uses the production settings and records spend in `llm_usage` under the monthly cap.

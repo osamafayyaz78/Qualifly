@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q186",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "fa46c26f69e039b5eb1ec9cb769875ef0aaf9d37e8ac8eea477849f90b5227d6",
+      "response": {
+        "isScreening": false,
+        "conditions": [],
+        "confidence": 0.85,
+        "note": "Asks for the highest degree held for information; the label says a missing degree won't affect the application unless required, and no minimum is stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

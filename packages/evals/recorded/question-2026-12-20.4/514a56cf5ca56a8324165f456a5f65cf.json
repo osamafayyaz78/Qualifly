@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q319",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "45c41d5241a109cb1d45f77410c8326807eac62a98e4acf399cd2cd2af076972",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "min_experience",
+            "years": 5,
+            "skill": "professional software engineering"
+          }
+        ],
+        "confidence": 0.97,
+        "note": "Asks for at least 5 years of professional software engineering experience."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q281",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "7aa3625070918eeee97b20a6960ce203f7b420dbb4b1a9c87bccea3ad67b0a0a",
+      "response": {
+        "isScreening": true,
+        "conditions": [],
+        "confidence": 0.6,
+        "note": "Asks the applicant's US time zone with an 'Other' option and no stated working-hours requirement, so no condition."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "classify_question_large",
+      "model": "large",
+      "promptHash": "7aa3625070918eeee97b20a6960ce203f7b420dbb4b1a9c87bccea3ad67b0a0a",
+      "response": {
+        "isScreening": true,
+        "conditions": [],
+        "confidence": 0.5,
+        "note": "Asks which US time zone the applicant is in. The 'Other' option and no stated requirement mean no restriction, so no condition. Ambiguous: it could be read as a closed list of zones."
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

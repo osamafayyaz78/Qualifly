@@ -115,7 +115,11 @@ export const REQUIREMENT_PATTERNS: ReadonlyArray<{ id: string; pattern: RegExp }
   },
 ];
 
+/** LinkedIn tracking tags ("#LI-Hybrid", "#LI-Remote #LI-AB1") are recruiter metadata, not requirements. */
+const LINKEDIN_TAGS_ONLY = /^\s*(?:#LI-[\w-]+[\s,;|]*)+$/i;
+
 export function isRequirementCandidate(sentence: string): boolean {
+  if (LINKEDIN_TAGS_ONLY.test(sentence)) return false;
   return REQUIREMENT_PATTERNS.some((p) => p.pattern.test(sentence));
 }
 

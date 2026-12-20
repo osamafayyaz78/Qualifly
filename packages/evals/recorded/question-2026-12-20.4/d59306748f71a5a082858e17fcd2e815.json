@@ -1,0 +1,28 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q292",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "ca37f3f6a907d67c70c0f214a7fd5b27aa66cfd56dfcbaa0109a258f2df75c10",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "onsite",
+            "mode": "onsite",
+            "locations": [
+              "London, UK"
+            ]
+          }
+        ],
+        "confidence": 0.9,
+        "note": "Full-time office-based role in London, UK; asks if applicant can work on site there."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

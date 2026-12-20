@@ -1,0 +1,25 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q312",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "280d1fef1149c6a9d306f67e8821cf86e14b7744218fcbcb8f90ddd1b5c6d861",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "sponsorship",
+            "sponsorshipAvailable": false
+          }
+        ],
+        "confidence": 0.95,
+        "note": "Label states the company does not sponsor employee visas."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

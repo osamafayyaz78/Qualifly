@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q067",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "164ecfbd5771c9857262acff5f74a860c75366cd8faaead2fca5c68de71e6ea2",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "onsite",
+            "mode": "onsite",
+            "locations": []
+          }
+        ],
+        "confidence": 0.75,
+        "note": "Requires living in or being willing to relocate to the job location; the location is not named and no days are stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

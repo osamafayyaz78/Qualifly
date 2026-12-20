@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q211",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "520a2626d50a93bb4abf0bccb8cff9ed488d7d28eb0fb0c5e66338da1a4eef8e",
+      "response": {
+        "isScreening": true,
+        "conditions": [],
+        "confidence": 0.85,
+        "note": "Asks years of experience, but the label and options state no minimum requirement."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

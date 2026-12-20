@@ -1,0 +1,28 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q324",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "cd7c0317b68c02ae3ac3ead883a143b3ad12362ce5ecbd2983e3e5a6e799aaae",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "onsite",
+            "mode": "onsite",
+            "locations": [
+              "San Francisco"
+            ]
+          }
+        ],
+        "confidence": 0.9,
+        "note": "Role is in-person in the San Francisco office; asks commuting distance or relocation. No days stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

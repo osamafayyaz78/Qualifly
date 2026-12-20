@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q344",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "27f23c7bb36c6be404c49b4f53690176d2b5d275de66f2d9ef21db53f6898032",
+      "response": {
+        "isScreening": true,
+        "conditions": [],
+        "confidence": 0.8,
+        "note": "Asks about residence in London, a city with no state or country named and no stated requirement; no location condition."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

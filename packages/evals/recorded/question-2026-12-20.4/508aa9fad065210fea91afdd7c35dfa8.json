@@ -1,0 +1,57 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q223",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "ea2703de13061ab04d828b4ca53e2f68d3ad630c1e65d5b94ec1031b53229e4d",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "timezone",
+            "timezones": [
+              "Eastern Time",
+              "Central Time",
+              "Mountain Time",
+              "Pacific Time"
+            ],
+            "utcWindow": null,
+            "minOverlapHours": null
+          }
+        ],
+        "confidence": 0.6,
+        "note": "Closed list of four US time zones; the question asks which zone the applicant works from, with no overlap hours stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "classify_question_large",
+      "model": "large",
+      "promptHash": "ea2703de13061ab04d828b4ca53e2f68d3ad630c1e65d5b94ec1031b53229e4d",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "timezone",
+            "timezones": [
+              "Eastern Time",
+              "Central Time",
+              "Mountain Time",
+              "Pacific Time"
+            ],
+            "utcWindow": null,
+            "minOverlapHours": null
+          }
+        ],
+        "confidence": 0.8,
+        "note": "Closed list of some time zones is a timezone condition with those zones; no overlap hours or window stated."
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

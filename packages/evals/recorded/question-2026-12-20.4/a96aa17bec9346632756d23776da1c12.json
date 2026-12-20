@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q062",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "0335b91824fd05bc6f984b15aedbe049bc3b6885bdc57c5f0e2db1b67bd81916",
+      "response": {
+        "isScreening": false,
+        "conditions": [],
+        "confidence": 0.7,
+        "note": "Asks employment history count; no stated requirement or threshold, and no condition type fits."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

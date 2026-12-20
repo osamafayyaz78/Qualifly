@@ -1,0 +1,31 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q339",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "60bbe97a500647ed0198a33c777d4a737e1f670509208118670a1850d5040823",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "language",
+            "language": "English",
+            "minLevel": null
+          },
+          {
+            "type": "language",
+            "language": "Spanish/Portuguese",
+            "minLevel": null
+          }
+        ],
+        "confidence": 0.6,
+        "note": "Requires professional proficiency in English and Spanish or Portuguese; no CEFR level stated. Label has an unfilled placeholder."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q231",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "4077cc46e9856f01c4ade693cd99ac1b52ff5e4b590561ce60d8a11e4f20e997",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "work_authorization",
+            "countries": [
+              "Canada"
+            ],
+            "mode": "any"
+          }
+        ],
+        "confidence": 0.93,
+        "note": "Asks whether the applicant can work in Canada without sponsorship; does not state whether the employer offers sponsorship."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

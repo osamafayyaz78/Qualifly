@@ -1,0 +1,38 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q390",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "d7eb3243cb4e7671aadaea0a2acbf1c1561cd37486c98888f3f3b2e8c61a9357",
+      "response": {
+        "isScreening": true,
+        "conditions": [],
+        "confidence": 0.6,
+        "note": "Tool/OS comfort question with no stated requirement to proceed; closest to the equipment rule but the wording is less clear."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "classify_question_large",
+      "model": "large",
+      "promptHash": "d7eb3243cb4e7671aadaea0a2acbf1c1561cd37486c98888f3f3b2e8c61a9357",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "other_required",
+            "requiredAnswer": "yes"
+          }
+        ],
+        "confidence": 0.7,
+        "note": "Asks about willingness to use own equipment (Ubuntu computer); treated as a required yes."
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q314",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "bf292fa672d3d409d30fbebd02d8d7ac34af1925c1ceadcbb8dc74ea24c025d2",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "language",
+            "language": "German",
+            "minLevel": null
+          }
+        ],
+        "confidence": 0.93,
+        "note": "Asks yes/no fluency in German; no CEFR level stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

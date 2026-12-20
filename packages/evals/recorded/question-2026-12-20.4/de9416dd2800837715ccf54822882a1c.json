@@ -1,0 +1,28 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q210",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "4981bb3287f61126d9fe5432139999d117232c9f9bb8f5f6886ddd1303621ebb",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "onsite",
+            "mode": "onsite",
+            "locations": [
+              "New York, NY"
+            ]
+          }
+        ],
+        "confidence": 0.82,
+        "note": "Requires living in or being willing to commute or relocate to the New York, NY area; no days stated, so onsite."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

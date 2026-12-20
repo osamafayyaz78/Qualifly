@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q413",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "859e4050a143a54266ba25a4ab6928a3b9fb3d83de8b659830ff2737fba16818",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "clearance",
+            "level": "TS/SCI or higher",
+            "country": "United States"
+          }
+        ],
+        "confidence": 0.9,
+        "note": "Yes/No on holding an active TS/SCI or higher clearance; TS/SCI implies the US system."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

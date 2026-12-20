@@ -1,0 +1,25 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q047",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "27c6e630dd1535de2c78db57e4c63deb03a0cbaa85891fab42d0be50cff096e9",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "other_required",
+            "requiredAnswer": "no"
+          }
+        ],
+        "confidence": 0.93,
+        "note": "Asks whether the applicant is a citizen of a sanctioned country; answering Yes would block the application."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

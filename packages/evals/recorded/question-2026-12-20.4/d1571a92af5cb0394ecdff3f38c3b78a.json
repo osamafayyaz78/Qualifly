@@ -1,0 +1,27 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q377",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "efa9b021f74dd624cd00bffbf985bb8c8f94c3c4d87c11a9a62140330108e9a8",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "degree",
+            "minLevel": "bachelor",
+            "field": "technology discipline such as Computer Science, Computer Engineering, or an equivalent technical field",
+            "equivalentAccepted": false
+          }
+        ],
+        "confidence": 0.7,
+        "note": "Degree in a technical field; no level stated, so bachelor's assumed. Equivalent field accepted, not equivalent experience. Required flag missing."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

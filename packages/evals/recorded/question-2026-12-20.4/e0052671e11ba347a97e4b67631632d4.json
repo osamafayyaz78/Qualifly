@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q359",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "614b04a4b878fceb1918157b38e3870164aeb69f5fd6a0a222d6801a9f7a26ed",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "clearance",
+            "level": "Secret or higher",
+            "country": "U.S."
+          }
+        ],
+        "confidence": 0.93,
+        "note": "Yes/No question on holding an active U.S. Secret clearance or higher."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

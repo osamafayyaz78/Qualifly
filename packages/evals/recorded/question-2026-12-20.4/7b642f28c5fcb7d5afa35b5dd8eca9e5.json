@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q162",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "c420badfe82033ef6326a6ab8d4ba035292007bcc20a1e78f6ad8c23ff6a2d35",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "clearance",
+            "level": "eligible for security clearance",
+            "country": "Australia"
+          }
+        ],
+        "confidence": 0.9,
+        "note": "Requires eligibility to obtain and maintain an Australian security clearance."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

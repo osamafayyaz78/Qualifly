@@ -1,0 +1,36 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q253",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "832f86897fd8693609eb34496977592fd5489e3999c849f84d3b3f28ab0206d5",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "location",
+            "allowed": {
+              "countries": [
+                "UK",
+                "Germany",
+                "Sweden",
+                "Spain",
+                "Ireland"
+              ],
+              "regions": [],
+              "subdivisions": []
+            },
+            "excludedCountries": []
+          }
+        ],
+        "confidence": 0.9,
+        "note": "Yes/No asks whether the applicant is based in one of five listed countries, which restricts location."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

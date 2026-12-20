@@ -224,6 +224,10 @@ describe("prefilter", () => {
     "You will design and build reliable services for our customers.",
     "Our p99 latency is under 200 ms for most requests.",
     "We celebrate msft-style hack weeks and bsides talks.",
+    // LinkedIn tracking tags (production trial, 20 Dec 2026).
+    "#LI-Hybrid",
+    "#LI-Onsite",
+    "#LI-Remote #LI-AB1",
   ])("drops %j", (s) => {
     expect(isRequirementCandidate(s)).toBe(false);
   });

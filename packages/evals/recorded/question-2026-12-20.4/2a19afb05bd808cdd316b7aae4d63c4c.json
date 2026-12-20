@@ -1,0 +1,33 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q121",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "a5f1ffeda97a382b91cb3f73b95a4b4a46cf4b249f724a829224cb612e42a16f",
+      "response": {
+        "isScreening": true,
+        "conditions": [],
+        "confidence": 0.5,
+        "note": "Export-control citizenship disclosure. The label states no required answer, so no condition can be drawn."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "classify_question_large",
+      "model": "large",
+      "promptHash": "a5f1ffeda97a382b91cb3f73b95a4b4a46cf4b249f724a829224cb612e42a16f",
+      "response": {
+        "isScreening": true,
+        "conditions": [],
+        "confidence": 0.6,
+        "note": "Export-control disclosure about additional citizenship. No single answer is stated as required, so there is no condition."
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

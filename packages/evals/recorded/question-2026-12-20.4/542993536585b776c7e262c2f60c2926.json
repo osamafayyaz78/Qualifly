@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q414",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "cd54057eaf9b32468f9e4af233726abb745ff9d6aabd1ff8b4cfb657827c643f",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "clearance",
+            "level": "active",
+            "country": "US"
+          }
+        ],
+        "confidence": 0.8,
+        "note": "Yes/No on holding an active US clearance; no clearance level is named, so level is recorded as 'active'."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

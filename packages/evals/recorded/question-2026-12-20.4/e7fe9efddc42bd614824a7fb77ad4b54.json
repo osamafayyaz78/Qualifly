@@ -1,0 +1,33 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q061",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "eb2ad7400ca0c9a1385f510e4d23437599c628a9f0babce142e46937047b71e0",
+      "response": {
+        "isScreening": true,
+        "conditions": [],
+        "confidence": 0.6,
+        "note": "Follow-up to a citizenship or residency question; the label states no restriction on which country is accepted."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "classify_question_large",
+      "model": "large",
+      "promptHash": "eb2ad7400ca0c9a1385f510e4d23437599c628a9f0babce142e46937047b71e0",
+      "response": {
+        "isScreening": true,
+        "conditions": [],
+        "confidence": 0.6,
+        "note": "Follow-up asking for citizenship or residency country from a full country list. It states no restriction, and the question it follows is not shown."
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

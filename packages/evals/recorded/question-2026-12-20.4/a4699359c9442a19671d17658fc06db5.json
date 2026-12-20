@@ -1,0 +1,39 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q152",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "b2d12cbf25b083c6fd83c7877b9394b749d128261def6cf55f8151d7fd925b75",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "location",
+            "allowed": {
+              "countries": [
+                "United States",
+                "Germany",
+                "United Kingdom",
+                "Argentina",
+                "Australia",
+                "Canada",
+                "India",
+                "Japan"
+              ],
+              "regions": [],
+              "subdivisions": []
+            },
+            "excludedCountries": []
+          }
+        ],
+        "confidence": 0.85,
+        "note": "Label says these are the only countries accepted; 'Other' is excluded from the allowed list."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

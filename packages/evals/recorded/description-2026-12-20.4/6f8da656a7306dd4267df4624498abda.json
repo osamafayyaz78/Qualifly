@@ -1,0 +1,34 @@
+{
+  "promptVersion": "description-2026-12-20.4",
+  "kind": "description",
+  "itemId": "d021",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "0d1a0edb5664429d7469683e8d9c896e91c4cc65d609eb78b316bcc47b0a5574",
+      "response": {
+        "requirements": [
+          {
+            "quote": "Comp: ~$150K–$180K base + equity",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "salary",
+                "range": {
+                  "min": 150000,
+                  "max": 180000,
+                  "currency": "$",
+                  "period": "year"
+                }
+              }
+            ],
+            "confidence": 0.6
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

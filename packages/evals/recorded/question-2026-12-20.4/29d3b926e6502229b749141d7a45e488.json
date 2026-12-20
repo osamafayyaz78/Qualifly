@@ -1,0 +1,25 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q364",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "9700efb5d904ab9559541cf1671373bf89d8e996e22ebf81114ca8bd739783eb",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "other_required",
+            "requiredAnswer": "yes"
+          }
+        ],
+        "confidence": 0.85,
+        "note": "Asks for flexible hours, a 24/7 on-call rotation and weekend shifts, treated as other_required rather than timezone; the EST window is approximate."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

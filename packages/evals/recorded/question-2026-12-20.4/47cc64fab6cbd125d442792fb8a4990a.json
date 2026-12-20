@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q222",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "e59f6eef58a10a634e239ec7f1acd2f0dd90b5acc7952025ebb2a0e85aecf93f",
+      "response": {
+        "isScreening": false,
+        "conditions": [],
+        "confidence": 0.8,
+        "note": "Open free-text question about languages with no required language or level stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q043",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "943bf56e20f7dcd7d71043028a7e6054495815b03d43d8947b125ef4fb9ea4af",
+      "response": {
+        "isScreening": true,
+        "conditions": [],
+        "confidence": 0.6,
+        "note": "Asks about work-location preference (remote or office) on an optional remote role; states no on-site requirement."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "classify_question_large",
+      "model": "large",
+      "promptHash": "943bf56e20f7dcd7d71043028a7e6054495815b03d43d8947b125ef4fb9ea4af",
+      "response": {
+        "isScreening": false,
+        "conditions": [],
+        "confidence": 0.7,
+        "note": "Asks about the applicant's work-mode preference; neither answer is stated as required, so there is no restriction."
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

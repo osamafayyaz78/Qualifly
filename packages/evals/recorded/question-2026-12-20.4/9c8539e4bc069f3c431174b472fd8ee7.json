@@ -1,0 +1,31 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q395",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "ac3d9d95d71475dcafb0d8279cf7502ce52e5edaf9d4b8789a61589591ddb2ca",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "certification",
+            "names": [
+              "CKA",
+              "CKAD",
+              "CKS",
+              "KCSA"
+            ],
+            "mode": "any"
+          }
+        ],
+        "confidence": 0.8,
+        "note": "Yes/No on holding any one of four Kubernetes certifications; the label does not say they are required."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

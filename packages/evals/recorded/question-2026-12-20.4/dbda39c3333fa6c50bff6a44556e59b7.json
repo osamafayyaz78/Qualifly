@@ -1,0 +1,32 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q416",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "06b61566fcdaab3bd615a50f30e70c3fbbfaa8694a7b55bb700f46341df5b56d",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "work_authorization",
+            "countries": [
+              "United States"
+            ],
+            "mode": "any"
+          },
+          {
+            "type": "sponsorship",
+            "sponsorshipAvailable": false
+          }
+        ],
+        "confidence": 0.8,
+        "note": "Asks right to work in the US without sponsorship; text says sponsorship is not offered. Label says 'Unite States', read as United States."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

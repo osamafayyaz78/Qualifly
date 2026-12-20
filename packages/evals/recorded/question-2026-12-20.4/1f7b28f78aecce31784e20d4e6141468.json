@@ -1,0 +1,57 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q356",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "b6e914bd2523d0d5357cbced562ea1cd4ed14d1e1f2fe9efe2eab2783a6d9d0b",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "degree",
+            "minLevel": "master",
+            "field": null,
+            "equivalentAccepted": false
+          },
+          {
+            "type": "min_experience",
+            "years": 4,
+            "skill": "industry experience in applied science or data science roles"
+          }
+        ],
+        "confidence": 0.5,
+        "note": "Two alternatives (Master's+5 yrs or PhD+4 yrs); uses the weakest combination. Research and internships excluded."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "classify_question_large",
+      "model": "large",
+      "promptHash": "b6e914bd2523d0d5357cbced562ea1cd4ed14d1e1f2fe9efe2eab2783a6d9d0b",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "degree",
+            "minLevel": "master",
+            "field": null,
+            "equivalentAccepted": false
+          },
+          {
+            "type": "min_experience",
+            "years": 4,
+            "skill": "industry experience in applied science or data science roles"
+          }
+        ],
+        "confidence": 0.6,
+        "note": "Alternatives (Master's+5 yrs or PhD+4 yrs): weakest on each dimension is master's and 4 years. Research and internships are excluded."
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q203",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "0d17b05bc92222a13791e4f4e99d72de5098271676bf2d3f4ee8f3456ac9ec12",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "onsite",
+            "mode": "hybrid",
+            "locations": [
+              "134 Peter Street, downtown Toronto"
+            ]
+          }
+        ],
+        "confidence": 0.93,
+        "note": "Asks whether the applicant can attend a Toronto office two days per week (hybrid)."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

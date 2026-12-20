@@ -1,0 +1,44 @@
+{
+  "promptVersion": "description-2026-12-20.4",
+  "kind": "description",
+  "itemId": "d003",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "2efbb650008812f47af1f5ad8bf2c9a854de6d7917bee53d30f5c9c4138ef68d",
+      "response": {
+        "requirements": [
+          {
+            "quote": "3–5 years of experience in data engineering, with a strong track record of building and maintaining scalable data pipelines and infrastructure.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "min_experience",
+                "years": 3,
+                "skill": "data engineering"
+              }
+            ],
+            "confidence": 0.8
+          },
+          {
+            "quote": "Build Relationships: collaborate and connect with like-minded, driven individuals in our Hudson Square office 4 days/week",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "onsite",
+                "mode": "hybrid",
+                "locations": [
+                  "Hudson Square office"
+                ]
+              }
+            ],
+            "confidence": 0.75
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q157",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "6629e17ba0c175719c5c9d64c71f116649c819e7511b69b0d882f8d293c2ad0a",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "onsite",
+            "mode": "onsite",
+            "locations": [
+              "Toronto"
+            ]
+          }
+        ],
+        "confidence": 0.85,
+        "note": "Role requires working from a Toronto office; no days stated. Applicant must live within commuting distance or relocate."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

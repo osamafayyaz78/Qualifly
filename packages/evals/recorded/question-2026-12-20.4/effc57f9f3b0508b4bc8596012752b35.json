@@ -1,0 +1,28 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q327",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "9ab2ea6e067dcd2d62bfc0645edb9cbbbbe931b282bf689180989be2c647a812",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "work_authorization",
+            "countries": [
+              "The Netherlands"
+            ],
+            "mode": "any"
+          }
+        ],
+        "confidence": 0.9,
+        "note": "Asks eligibility to work in the Netherlands without sponsorship; does not say whether sponsorship is offered, so no sponsorship condition."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

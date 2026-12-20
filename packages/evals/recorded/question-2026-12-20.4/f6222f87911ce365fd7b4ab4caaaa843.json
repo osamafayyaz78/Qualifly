@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q432",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "909a6f18c05361f22b4a14a8f3223beec84fc46d23ea41692b29119fdfbec9af",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "clearance",
+            "level": "Top Secret with full scope polygraph",
+            "country": "U.S."
+          }
+        ],
+        "confidence": 0.9,
+        "note": "Yes/No question asking whether the applicant holds an active U.S. Top Secret clearance with full scope polygraph."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

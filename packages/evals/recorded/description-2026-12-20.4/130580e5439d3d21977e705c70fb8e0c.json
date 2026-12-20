@@ -1,0 +1,43 @@
+{
+  "promptVersion": "description-2026-12-20.4",
+  "kind": "description",
+  "itemId": "d042",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "be8115182ca69ced586338f91ecda369fe28add50c2c3661567873848b07ba20",
+      "response": {
+        "requirements": [
+          {
+            "quote": "Permanent, full-time role based on-site five days a week in Canary Wharf, London.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "onsite",
+                "mode": "onsite",
+                "locations": [
+                  "Canary Wharf, London"
+                ]
+              }
+            ],
+            "confidence": 0.8
+          },
+          {
+            "quote": "UK visa sponsorship is unavailable for this role.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "sponsorship",
+                "sponsorshipAvailable": false
+              }
+            ],
+            "confidence": 0.95
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

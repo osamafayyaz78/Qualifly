@@ -1,0 +1,32 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q376",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "56b8e20a091f3e2eca99b973e374900d42c15de10237cbee184b6c6c7a3288f5",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "work_authorization",
+            "countries": [
+              "United States"
+            ],
+            "mode": "any"
+          },
+          {
+            "type": "sponsorship",
+            "sponsorshipAvailable": false
+          }
+        ],
+        "confidence": 0.93,
+        "note": "Requires permanent US work authorization; the employer states it does not sponsor visas now or in future."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

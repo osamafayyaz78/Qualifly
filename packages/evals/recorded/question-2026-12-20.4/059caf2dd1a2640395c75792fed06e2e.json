@@ -1,0 +1,31 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q370",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "ae3f1ae292f4cb38b6994156c1f2cc3d84ce4f32e54a43167c229992580296a8",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "work_authorization",
+            "countries": [
+              "UK",
+              "Canada",
+              "New Zealand",
+              "Australia"
+            ],
+            "mode": "any"
+          }
+        ],
+        "confidence": 0.9,
+        "note": "Citizenship of named countries, so work authorization in any one of them."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

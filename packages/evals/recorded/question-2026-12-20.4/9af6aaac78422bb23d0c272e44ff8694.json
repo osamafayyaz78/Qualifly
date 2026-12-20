@@ -1,0 +1,33 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q320",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "65b3dce5e2d14b7f375cf57c2612810d6c109dba30c9d2bd665455b16e1daaec",
+      "response": {
+        "isScreening": true,
+        "conditions": [],
+        "confidence": 0.6,
+        "note": "Asks residence time zone; the label states no required zone and the list ends in Other, so no timezone condition."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "classify_question_large",
+      "model": "large",
+      "promptHash": "65b3dce5e2d14b7f375cf57c2612810d6c109dba30c9d2bd665455b16e1daaec",
+      "response": {
+        "isScreening": true,
+        "conditions": [],
+        "confidence": 0.55,
+        "note": "Time zone residence question. The list ends in 'Other' and the label states no restriction, so no timezone condition is recorded. A closed list of zones would give one."
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

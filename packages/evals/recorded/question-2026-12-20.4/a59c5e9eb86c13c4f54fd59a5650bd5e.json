@@ -1,0 +1,28 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q218",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "0435203b18c5c002e63bdd247f66881457a5b1c4952fe5d5da0029fc0ff86ff2",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "onsite",
+            "mode": "hybrid",
+            "locations": [
+              "London"
+            ]
+          }
+        ],
+        "confidence": 0.9,
+        "note": "Asks about in-person attendance at London office 2-3 days a week: hybrid."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

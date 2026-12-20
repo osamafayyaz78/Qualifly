@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q086",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "c635bb6c6b937d5f7dffad331d1ed38b03d825288993137ad8105863b15e7072",
+      "response": {
+        "isScreening": false,
+        "conditions": [],
+        "confidence": 0.95,
+        "note": "Asks about personal AI tool usage; no eligibility requirement stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

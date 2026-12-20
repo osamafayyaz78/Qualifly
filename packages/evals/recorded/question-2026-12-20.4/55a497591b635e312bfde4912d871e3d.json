@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q082",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "3c097a53213c27aa905b3ae880a1c9055edb4f651149aaf59edbc5b34aea0ad9",
+      "response": {
+        "isScreening": false,
+        "conditions": [],
+        "confidence": 0.85,
+        "note": "Asks about employment agreements or restrictions; a conflict-of-interest style question with no eligibility condition."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q158",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "f4bf7014a60036b164ec53fd3adcc0d895d2eaaa024aec6fd00daf2dbc623d5c",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "work_authorization",
+            "countries": [
+              "Australia"
+            ],
+            "mode": "any"
+          }
+        ],
+        "confidence": 0.8,
+        "note": "Terse label asks about Australian work authorization; no sponsorship stated. Required flag not provided."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

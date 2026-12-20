@@ -1,0 +1,43 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q122",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "bc4b1830de0526988aaba813c9353c0d4fb01747b7d003b91fb1ed5fcbe42d12",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "other_required",
+            "requiredAnswer": "no"
+          }
+        ],
+        "confidence": 0.6,
+        "note": "Single-select on first citizenship/residency country; one option is sanctioned countries (Iran, Cuba, Syria, North Korea), so the applicant must not have that. Options aren't yes/no."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "classify_question_large",
+      "model": "large",
+      "promptHash": "bc4b1830de0526988aaba813c9353c0d4fb01747b7d003b91fb1ed5fcbe42d12",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "other_required",
+            "requiredAnswer": "no"
+          }
+        ],
+        "confidence": 0.55,
+        "note": "Export-control question on first citizenship; the sanctioned-country option (Iran, Cuba, Syria, North Korea) is the disqualifying answer. It is a select, not yes/no, so the fit is imperfect."
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

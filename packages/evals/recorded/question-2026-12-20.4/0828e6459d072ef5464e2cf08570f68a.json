@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q119",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "8966437c451c21a19715dbc657dc1ced0faf6cd77b8403c7ad65d17b8defd43a",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "onsite",
+            "mode": "hybrid",
+            "locations": []
+          }
+        ],
+        "confidence": 0.9,
+        "note": "Requires attendance at the office 3 days per week; no office location is named."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q297",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "cf5c55854de9a51e196d73e79d80e2ff9d19247f0795c286e97dd0eacddf6415",
+      "response": {
+        "isScreening": false,
+        "conditions": [],
+        "confidence": 0.85,
+        "note": "Asks about personal conference attendance; no job requirement or disqualifying answer stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

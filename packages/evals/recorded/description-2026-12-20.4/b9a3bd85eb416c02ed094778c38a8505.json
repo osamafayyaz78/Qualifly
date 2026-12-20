@@ -1,0 +1,42 @@
+{
+  "promptVersion": "description-2026-12-20.4",
+  "kind": "description",
+  "itemId": "d029",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "6ba9acf4b9b4091c6e42f8f6b1afac0cfd70aa0dfe253846a17f6f1f9208398a",
+      "response": {
+        "requirements": [
+          {
+            "quote": "5+ years of professional frontend development — strong HTML, CSS/SASS, and JavaScript fundamentals",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "min_experience",
+                "years": 5,
+                "skill": "professional frontend development"
+              }
+            ],
+            "confidence": 0.85
+          },
+          {
+            "quote": "3+ years building and customizing WordPress sites, including Gutenberg block development (ACF or React-based blocks)",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "min_experience",
+                "years": 3,
+                "skill": "building and customizing WordPress sites"
+              }
+            ],
+            "confidence": 0.85
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

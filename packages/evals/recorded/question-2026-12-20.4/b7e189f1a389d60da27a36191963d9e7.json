@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q346",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "7a6f78e08f77c04d398269d10cf0d4010ccf96f117a891ee98da39a71d75f5e2",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "min_experience",
+            "years": 4,
+            "skill": "RMF Cybersecurity (ISSM / ISSO) or related discipline in support of classified networks"
+          }
+        ],
+        "confidence": 0.8,
+        "note": "Minimum 4-6 years stated; the lower bound of 4 is used. Skill copied from the label."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

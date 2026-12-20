@@ -1,0 +1,53 @@
+{
+  "promptVersion": "description-2026-12-20.4",
+  "kind": "description",
+  "itemId": "d014",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "15ead7357d67b740dfe59e6f0a80b386f353be34296dceb34039a26131c45959",
+      "response": {
+        "requirements": [
+          {
+            "quote": "2–10+ years of industry software engineering experience (does not include internships or co-ops)",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "min_experience",
+                "years": 2,
+                "skill": "industry software engineering"
+              }
+            ],
+            "confidence": 0.6
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "extract_description_large",
+      "model": "large",
+      "promptHash": "ad6b045d51ae8ac506ae06f2836bc5abdba2c0007cb1b49d5b4881ec1c5eb43f",
+      "response": {
+        "requirements": [
+          {
+            "quote": "2–10+ years of industry software engineering experience (does not include internships or co-ops)",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "min_experience",
+                "years": 2,
+                "skill": "industry software engineering"
+              }
+            ],
+            "confidence": 0.6
+          }
+        ]
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

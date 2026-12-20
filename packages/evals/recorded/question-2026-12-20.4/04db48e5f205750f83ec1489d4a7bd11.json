@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q293",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "b019f23ba843f373f143be615d6162c0a3fad0532f99e726321ebe9560264e60",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "clearance",
+            "level": "Top Secret with SCI",
+            "country": "United States"
+          }
+        ],
+        "confidence": 0.9,
+        "note": "Yes/No on holding an active TS/SCI clearance; SCI implies the US system."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

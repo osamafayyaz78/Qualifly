@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q084",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "d69647b1ed488d955a1dcc7e28bb0d589ae344bd38d0d9507bf8918c483a6eff",
+      "response": {
+        "isScreening": false,
+        "conditions": [],
+        "confidence": 0.98,
+        "note": "Accessibility accommodation request; free text, not a screening question."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

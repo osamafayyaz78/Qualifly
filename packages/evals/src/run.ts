@@ -5,7 +5,7 @@
  *   pnpm --filter @qualifly/evals eval --live       # real models through LlmClient; refreshes recordings
  *
  * Options: --data <dir> (default data/), --recorded-dir <dir> (default recorded/), --report <file> (default
- * report.md), --threshold <0..1> (default: the llm.confidence_threshold default, 0.7).
+ * report.md), --threshold <0..1> (default: the llm.confidence_threshold default, 0.55 since D41).
  *
  * Exit codes:
  *   0  finished: the gate passed, or the result is provisional (not every row reviewed), or there is no gold data
@@ -37,8 +37,10 @@ import {
   MIN_SIZES,
 } from "./data";
 import {
+  fillClient,
   itemHash,
   MissingRecordingError,
+  mergeCalls,
   passedFilePath,
   type RecordedCall,
   readRecording,
@@ -77,6 +79,8 @@ export interface LiveClient {
 
 export interface RunOptions {
   mode: "recorded" | "live";
+  /** Live only: re-record every call instead of filling in just the new or changed ones. */
+  full?: boolean;
   dataDir: string;
   recordedDir: string;
   /** null: do not write report.md. */
@@ -168,6 +172,8 @@ export async function runEval(opts: RunOptions): Promise<RunResult> {
     live = await opts.liveClient();
   }
   const missing: string[] = [];
+  /** Paid model calls in this run (fill mode replays the rest). */
+  const liveCalls = { live: 0 };
   const questionPreds: QuestionPrediction[] = [];
   const descriptionPreds: DescriptionPrediction[] = [];
   let scoredQuestions = false;
@@ -188,9 +194,18 @@ export async function runEval(opts: RunOptions): Promise<RunResult> {
     const path = recordingPath(opts.recordedDir, version, hash);
     if (live) {
       const calls: RecordedCall[] = [];
+      const existing = opts.full ? null : readRecording(path);
       return {
-        client: recordingClient(live.client, calls),
-        save: () => writeRecording(path, { promptVersion: version, kind, itemId: id, calls }),
+        client: opts.full
+          ? recordingClient(live.client, calls)
+          : fillClient(existing, live.client, calls, liveCalls),
+        save: () =>
+          writeRecording(path, {
+            promptVersion: version,
+            kind,
+            itemId: id,
+            calls: opts.full ? calls : mergeCalls(existing, calls),
+          }),
       };
     }
     return { client: replayClient(readRecording(path), `${kind} ${id} (${hash})`), save: () => {} };
@@ -301,6 +316,7 @@ export async function runEval(opts: RunOptions): Promise<RunResult> {
     notices,
     missingRecordings: missing,
     costUsd,
+    liveCalls: live ? liveCalls.live : null,
   });
   if (opts.reportPath) {
     mkdirSync(dirname(opts.reportPath), { recursive: true });
@@ -344,6 +360,7 @@ function summary(s: EvalScores) {
 
 export function parseArgs(argv: string[]): Omit<RunOptions, "liveClient" | "log"> {
   let mode: "recorded" | "live" | null = null;
+  let full = false;
   const opts = {
     dataDir: DEFAULT_DATA_DIR,
     recordedDir: DEFAULT_RECORDED,
@@ -361,7 +378,8 @@ export function parseArgs(argv: string[]): Omit<RunOptions, "liveClient" | "log"
       const m = a === "--live" ? "live" : "recorded";
       if (mode && mode !== m) throw new Error("use either --recorded or --live");
       mode = m;
-    } else if (a === "--data") opts.dataDir = value();
+    } else if (a === "--full") full = true;
+    else if (a === "--data") opts.dataDir = value();
     else if (a === "--recorded-dir") opts.recordedDir = value();
     else if (a === "--report") opts.reportPath = value();
     else if (a === "--no-report") opts.reportPath = null;
@@ -373,7 +391,8 @@ export function parseArgs(argv: string[]): Omit<RunOptions, "liveClient" | "log"
     else throw new Error(`Unknown argument: ${a}`);
   }
   if (!mode) throw new Error("choose --recorded or --live");
-  return { mode, ...opts };
+  if (full && mode !== "live") throw new Error("--full goes with --live");
+  return { mode, full, ...opts };
 }
 
 /** Live client: real models through the guarded LlmClient. With DATABASE_URL, spend is recorded in llm_usage and the

@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q028",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "7b511bc36eebb41cf9678242ca636d4afeaae92db4735421ae90f30b54605c6f",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "onsite",
+            "mode": "hybrid",
+            "locations": []
+          }
+        ],
+        "confidence": 0.85,
+        "note": "Requires in-office work about 25% of the time (roughly one day a week); no office location named."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

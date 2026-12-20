@@ -1,0 +1,70 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q299",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "0686f4b19c8635bd0f6117c58f45556b91db2251c57c0118db02bc1289f92da0",
+      "response": {
+        "isScreening": true,
+        "conditions": [],
+        "confidence": 0.45,
+        "note": "Asks residence state with partial list plus 'State is not listed' and 'Outside of the US'; no restriction stated, so no condition."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "classify_question_large",
+      "model": "large",
+      "promptHash": "0686f4b19c8635bd0f6117c58f45556b91db2251c57c0118db02bc1289f92da0",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "location",
+            "allowed": {
+              "countries": [],
+              "regions": [],
+              "subdivisions": [
+                "AZ",
+                "CA",
+                "CO",
+                "FL",
+                "GA",
+                "IL",
+                "KS",
+                "MA",
+                "MD",
+                "MI",
+                "MN",
+                "MO",
+                "NC",
+                "NJ",
+                "NM",
+                "NV",
+                "NY",
+                "OK",
+                "OR",
+                "SC",
+                "TN",
+                "TX",
+                "UT",
+                "VA",
+                "WA",
+                "WI"
+              ]
+            },
+            "excludedCountries": []
+          }
+        ],
+        "confidence": 0.75,
+        "note": "Options list only some US states, so only those states are allowed. The 'not listed' and 'Outside of the US' options are not restrictions."
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

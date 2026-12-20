@@ -1,0 +1,29 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q330",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "1d1c1e0d68b19eb954a9597b5f02b68f4e395a35d83cc8709dae9e8ea4048b44",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "onsite",
+            "mode": "relocate",
+            "locations": [
+              "Austin",
+              "London"
+            ]
+          }
+        ],
+        "confidence": 0.7,
+        "note": "Requires being based in a hiring hub (Austin or London) or willingness to relocate there. Hybrid or office attendance is not stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

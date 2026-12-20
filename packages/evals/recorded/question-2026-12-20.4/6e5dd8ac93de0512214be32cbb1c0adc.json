@@ -1,0 +1,28 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q430",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "0c060ae2774f000f094742734ce828d346ae04a68783f8c6d3e64efd03a0a893",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "certification",
+            "names": [
+              "CKAD"
+            ],
+            "mode": "any"
+          }
+        ],
+        "confidence": 0.93,
+        "note": "Yes/No question asking whether the applicant holds the CKAD certification."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

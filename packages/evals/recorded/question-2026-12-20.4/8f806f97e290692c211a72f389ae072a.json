@@ -1,0 +1,26 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q274",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "6f6e471f7215dd0a90f2a1c84d6ced7d47d762220be3c051c983a3f1ccea20d6",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "min_experience",
+            "years": 8,
+            "skill": null
+          }
+        ],
+        "confidence": 0.9,
+        "note": "States a minimum of 8 years of experience with no skill named."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

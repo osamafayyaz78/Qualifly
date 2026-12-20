@@ -1,0 +1,84 @@
+{
+  "promptVersion": "description-2026-12-20.4",
+  "kind": "description",
+  "itemId": "d016",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "bf71eb1d26f28e1c650f9ac838fcc46e1be999098270d57faf6b832bd6f3d5ff",
+      "response": {
+        "requirements": [
+          {
+            "quote": "Able to communicate in English and Portuguese (Both fluent).",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "language",
+                "language": "English",
+                "minLevel": null
+              },
+              {
+                "type": "language",
+                "language": "Portuguese",
+                "minLevel": null
+              }
+            ],
+            "confidence": 0.85
+          },
+          {
+            "quote": "This role is based out of our Sao Jose dos Campos office (3 days in person).",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "onsite",
+                "mode": "hybrid",
+                "locations": [
+                  "Sao Jose dos Campos"
+                ]
+              }
+            ],
+            "confidence": 0.9
+          },
+          {
+            "quote": "We are an office-first company and value in-person collaboration; we do not offer remote-only roles.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "onsite",
+                "mode": "onsite",
+                "locations": []
+              }
+            ],
+            "confidence": 0.45
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "extract_description_large",
+      "model": "large",
+      "promptHash": "80b80840290509142818b1f0d80e83fbe8f524247b80e682281ca18f3807653e",
+      "response": {
+        "requirements": [
+          {
+            "quote": "We are an office-first company and value in-person collaboration; we do not offer remote-only roles.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "onsite",
+                "mode": "onsite",
+                "locations": []
+              }
+            ],
+            "confidence": 0.45
+          }
+        ]
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

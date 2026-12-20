@@ -1,0 +1,51 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q325",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "e36b96ce1486c0469daacf77fe037430c6ca0ac30e0c06dadb5714cf4bb85d24",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "timezone",
+            "timezones": [
+              "EST"
+            ],
+            "utcWindow": null,
+            "minOverlapHours": null
+          }
+        ],
+        "confidence": 0.6,
+        "note": "Yes/No asks whether applicant is EST-based; required zone is implied but no overlap hours stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "classify_question_large",
+      "model": "large",
+      "promptHash": "e36b96ce1486c0469daacf77fe037430c6ca0ac30e0c06dadb5714cf4bb85d24",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "timezone",
+            "timezones": [
+              "EST"
+            ],
+            "utcWindow": null,
+            "minOverlapHours": null
+          }
+        ],
+        "confidence": 0.7,
+        "note": "Yes/No question about being based in EST. It implies a time-zone requirement, but no hours or overlap are stated."
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

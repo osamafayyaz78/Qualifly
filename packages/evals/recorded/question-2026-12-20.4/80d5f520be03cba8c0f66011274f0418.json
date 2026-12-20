@@ -1,0 +1,28 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q335",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "c13321da2c0f7881cb0afd889f208c4b1f777d1079990905dbd881588bebec05",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "work_authorization",
+            "countries": [
+              "UK"
+            ],
+            "mode": "any"
+          }
+        ],
+        "confidence": 0.95,
+        "note": "Asks whether the applicant already has the right to work in the UK; no sponsorship mentioned."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

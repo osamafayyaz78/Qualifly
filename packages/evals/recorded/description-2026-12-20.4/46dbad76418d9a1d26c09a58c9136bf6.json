@@ -1,0 +1,55 @@
+{
+  "promptVersion": "description-2026-12-20.4",
+  "kind": "description",
+  "itemId": "d036",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "8a09e3f46569e7ddbb0ba3a644f6d0d666748a7768a07bbe386d112f2d42cf5a",
+      "response": {
+        "requirements": [
+          {
+            "quote": "We are looking for a skilled AI Engineer with at least 2 years of hands-on experience in developing, deploying, and optimizing AI and machine learning solutions.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "min_experience",
+                "years": 2,
+                "skill": "AI and machine learning solutions"
+              }
+            ],
+            "confidence": 0.85
+          },
+          {
+            "quote": "2+ years of experience as an AI Engineer, Machine Learning Engineer, or similar role.",
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "min_experience",
+                "years": 2,
+                "skill": "AI Engineer, Machine Learning Engineer, or similar role"
+              }
+            ],
+            "confidence": 0.85
+          },
+          {
+            "quote": "Bachelor’s degree in Computer Science, AI, Data Science, or related field preferred.",
+            "strength": "preferred",
+            "conditions": [
+              {
+                "type": "degree",
+                "minLevel": "bachelor",
+                "field": "Computer Science, AI, Data Science, or related field",
+                "equivalentAccepted": false
+              }
+            ],
+            "confidence": 0.8
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

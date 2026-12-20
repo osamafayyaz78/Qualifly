@@ -36,6 +36,13 @@
       "when": 1797734562484,
       "tag": "20261220024242_normalization_fixes",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797770594659,
+      "tag": "20261220124314_confidence_threshold",
+      "breakpoints": true
     }
   ]
 }

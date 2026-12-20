@@ -1,0 +1,28 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q379",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "0c3b56f3c806e33eb9d20b2039050fbaed24993481bdc4111d691e7af1537d35",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "onsite",
+            "mode": "hybrid",
+            "locations": [
+              "Waltham"
+            ]
+          }
+        ],
+        "confidence": 0.85,
+        "note": "Requires three days a week in the Waltham office. Relocation sponsorship is not an onsite requirement, so no relocate condition."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

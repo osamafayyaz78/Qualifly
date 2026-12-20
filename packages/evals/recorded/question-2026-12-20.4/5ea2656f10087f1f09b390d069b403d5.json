@@ -1,0 +1,33 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q261",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "9468e4a77bc61b8782818f93ba097e86038a4787b4356b703147b7b737edc3af",
+      "response": {
+        "isScreening": true,
+        "conditions": [],
+        "confidence": 0.5,
+        "note": "Hub-location list is framed as prioritization, not a requirement; 'not willing to relocate' is offered, so no condition is stated."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    },
+    {
+      "purpose": "classify_question_large",
+      "model": "large",
+      "promptHash": "9468e4a77bc61b8782818f93ba097e86038a4787b4356b703147b7b737edc3af",
+      "response": {
+        "isScreening": true,
+        "conditions": [],
+        "confidence": 0.6,
+        "note": "Location question, but hubs are only 'prioritized', not required, and no restriction is stated; relocation options are not a requirement."
+      },
+      "modelId": "claude-sonnet-5-5",
+      "error": null
+    }
+  ]
+}

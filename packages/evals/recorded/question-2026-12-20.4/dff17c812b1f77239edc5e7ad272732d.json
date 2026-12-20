@@ -1,0 +1,20 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q079",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "e8088fcf57c1fcb1ab7c1199a6578292fa70740af1a31d9961fde254916b7d73",
+      "response": {
+        "isScreening": false,
+        "conditions": [],
+        "confidence": 0.95,
+        "note": "Government-official disclosure question; a conflict-of-interest disclosure, not a screening criterion."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

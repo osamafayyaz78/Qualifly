@@ -1,0 +1,27 @@
+{
+  "promptVersion": "question-2026-12-20.4",
+  "kind": "question",
+  "itemId": "q276",
+  "calls": [
+    {
+      "purpose": "classify_question",
+      "model": "small",
+      "promptHash": "7fda8927af2aa3f522cd828bb227fc3f63cedbd4132b4da12d00b08abf21817b",
+      "response": {
+        "isScreening": true,
+        "conditions": [
+          {
+            "type": "degree",
+            "minLevel": "bachelor",
+            "field": "Computer Science or a related field",
+            "equivalentAccepted": false
+          }
+        ],
+        "confidence": 0.8,
+        "note": "Yes/No degree question; 'a degree' with no level means bachelor's. No equivalent experience accepted."
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null
+    }
+  ]
+}

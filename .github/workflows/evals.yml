@@ -1,22 +1,34 @@
 name: Evals
 
-# Live accuracy eval of the classifier (Spec 02 §8.3, Q10): on pull requests that touch the classifier or the eval,
-# and on manual dispatch. Calls the real models through LlmClient (with its cap), posts the report to the job
-# summary, and fails below the gate once every gold row is reviewed. Estimated cost: $0.10–0.30 a run.
+# Live accuracy eval of the classifier (Spec 02 §8.3, Q10; D42). Runs on pull requests that touch the classifier, the
+# LLM client or the eval, and on manual dispatch. It runs in fill mode: every model call already in
+# packages/evals/recorded (same purpose, model and prompt text) is replayed for free, and only new or changed calls
+# are paid for. A pull request that changes no prompt and no gold input costs $0. A new prompt version costs about
+# $0.40 once. New recordings are pushed to the branch eval-recordings/<pr-branch> and restored from it on later runs
+# of the same pull request, so a push never pays twice for the same call; copy them into the pull request so CI's free
+# replay (ci.yml) scores every later code change. Dispatch with `full` to re-record everything.
 # Without the ANTHROPIC_API_KEY secret (e.g. pull requests from forks) it skips with a notice.
 on:
   pull_request:
     paths:
       - "packages/knockouts/**"
       - "packages/evals/**"
+      - "packages/platform/src/llm.ts"
   workflow_dispatch:
+    inputs:
+      full:
+        description: "Re-record every model call (about $0.40) instead of only the new or changed ones"
+        required: false
+        type: boolean
+        default: false
 
 concurrency:
   group: evals-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
-  contents: read
+  # write: to push new recordings to eval-recordings/<pr-branch> (never to the pull request or main).
+  contents: write
 
 jobs:
   live-eval:
@@ -33,17 +45,52 @@ jobs:
       - run: pnpm install --frozen-lockfile
 
       # The secret is given to this step only. Without DATABASE_URL the run is capped at EVAL_MAX_USD.
+      # Recordings from earlier runs of this pull request, so a second push does not pay for the same calls again.
+      - name: Restore recordings from earlier runs of this pull request
+        if: ${{ github.event_name == 'pull_request' }}
+        env:
+          BRANCH: eval-recordings/${{ github.head_ref }}
+        run: |
+          if git fetch --depth=1 origin "refs/heads/$BRANCH" 2>/dev/null; then
+            mkdir -p "$RUNNER_TEMP/earlier"
+            git archive FETCH_HEAD packages/evals/recorded | tar -x -C "$RUNNER_TEMP/earlier"
+            # Merged, never overwritten: a committed recording keeps every call it has.
+            pnpm --filter @qualifly/evals exec tsx scripts/merge-recordings.ts "$RUNNER_TEMP/earlier/packages/evals/recorded"
+          else
+            echo "No earlier recordings for this pull request."
+          fi
+
       - name: Live eval
+        id: live
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           EVAL_MAX_USD: "1"
+          FULL: ${{ inputs.full && '--full' || '' }}
         run: |
           if [ -z "$ANTHROPIC_API_KEY" ]; then
             echo "::notice title=Live eval skipped::ANTHROPIC_API_KEY is not set, so the live eval did not run."
             echo "### Live eval skipped: ANTHROPIC_API_KEY is not set" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          pnpm --filter @qualifly/evals eval --live
+          pnpm --filter @qualifly/evals eval --live $FULL
+
+      # Pushed with GITHUB_TOKEN, which starts no workflow. Only for pull requests from this repository.
+      - name: Push new recordings to eval-recordings/<pr-branch>
+        if: ${{ always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
+        env:
+          BRANCH: eval-recordings/${{ github.head_ref }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          if [ -z "$(git status --porcelain -- packages/evals/recorded)" ]; then
+            echo "No new recordings."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- packages/evals/recorded
+          git commit -q -m "Eval recordings (run $RUN_ID)"
+          git push -q -f origin "HEAD:refs/heads/$BRANCH"
+          echo "::notice title=New eval recordings::Pushed to $BRANCH. Copy packages/evals/recorded from it into the pull request so CI replays them for free."
 
       - name: Post the report to the job summary
         if: ${{ always() }}
