@@ -60,7 +60,7 @@ The eval compares **types** (gate) and these **key fields** (gate): countries/re
 |---|---|
 | "Do you (now or in the future) require sponsorship…?" (Yes/No) | `sponsorship`, `sponsorshipAvailable: null` |
 | "Are you legally authorized to work in the United States?" | `work_authorization` `["US"]`, `any` |
-| "Are you authorized to work in the country where this job is located?" (no country named) | `other_required`, `requiredAnswer: "yes"`; note "country not named" |
+| "Are you authorized to work in the country where this job is located?" (no country named) | **Open (policy P1, awaiting Osama):** the prompt currently says `other_required`, `requiredAnswer: "yes"`; the draft gold set says informational (`isScreening: true`, `conditions: []`). Whichever Osama picks, the prompt, this guide and the gold set are aligned before the gate counts |
 | Pulumi: "Where do you currently reside? Please select your current U.S. state of residence or 'I currently reside outside the United States.'…" with 50 states + "I am not located in the United States" | `location` `allowedCountries: ["US"]`, no subdivisions (every state is allowed) |
 | A state list that offers only some states ("We can hire in CA, NY, TX") | `location` `allowedCountries: ["US"]`, `allowedSubdivisions: ["US-CA","US-NY","US-TX"]` |
 | "Based in Greater London or within commuting distance" | `location` `allowedCountries: ["GB"]` (Greater London is not an ISO subdivision); note it |
@@ -109,3 +109,19 @@ About 30 descriptions: ~20 English (including short ones and ones full of code w
 2. Are codes correct and complete (every allowed country, every listed state)?
 3. Is anything filled in that the text does not state? Remove it.
 4. Set `"reviewed": true`, add a `note` for any judgment call.
+
+## 9. Policies awaiting Osama's review
+
+The draft gold set (`data/*.jsonl`, all `reviewed: false`) follows nine policy calls that Osama is confirming in the review sheet ("Spec 02 gold set review", tab "Start here"). Until he has, the eval result is provisional. Once he has, this guide, the prompts and the gold rows are updated together.
+
+| # | Policy (draft) |
+|---|---|
+| P1 | Work authorization "in the country of this job" with no country named: informational in the draft gold set (conflicts with the prompt, see §3) |
+| P2 | Country lists that include "Other": informational |
+| P3 | A US-state list plus "Not in the US": location allowing the US (or only the listed states) |
+| P4 | 5 days or Mon–Fri in the office = onsite; any smaller minimum = hybrid |
+| P5 | Clearance country only when stated or implied by a one-country term (TS/SCI, polygraph → US; NV2 → AU) |
+| P6 | Sanctioned-citizenship questions: `other_required: "no"`; "located in" those countries: location worldwide minus them |
+| P7 | Export-control "U.S. person" questions (including "Citizenship Status"): work authorization US |
+| P8 | "A degree" = bachelor; disjunctions = the weakest combination; enrolled/graduating = `other_required` |
+| P9 | Skill yes/no questions with no stated requirement: screening, informational; programming-language preferences: not screening |

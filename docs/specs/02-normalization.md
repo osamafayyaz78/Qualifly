@@ -506,6 +506,13 @@ Choices made while building, for review. None changes a decision in §13.
 26. **CI** runs `pnpm --filter @qualifly/evals eval --recorded --no-report` after the tests.
 27. **Biome** ignores `packages/evals/data` and `packages/evals/recorded`; `packages/evals/report.md` is git-ignored.
 
+
+### Added by the coordinator before review (20 Dec 2026)
+
+- **Gold drafts imported.** `packages/evals/data/*.jsonl` hold the labeling agent's drafts (432 questions, 46 descriptions, 300 titles, 33 language items), converted by `scripts/import-drafts.ts`, every row `reviewed: false`. Question `textHash` values are computed with Spec 01's `questionTextHash` and match production. The language set holds full descriptions, not the first 600 characters, so detection is measured on what it really reads.
+- **Language detection:** a posting that announces an English version ("English version below/follows") counts as English. Measured on `language.jsonl`: 93.9% before, 100% after. Reading the whole text in 200-word chunks was tried and scored lower (English boilerplate at the end of French and Spanish postings).
+- **Policy P1 is open.** The question prompt labels "authorized to work in the country where this job is located" as `other_required: yes`; the draft gold set labels it informational. Osama decides in the review sheet; prompt, guide and gold are aligned before the gate counts (`LABELING_GUIDE.md` §9).
+
 ## Changelog
 
 | Date | Change |
