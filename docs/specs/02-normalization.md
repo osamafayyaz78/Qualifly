@@ -266,7 +266,7 @@ Spec 02 never changes Spec 01's columns (`text`, `field_type`, `options`, `text_
 
 ### 7.1 Language (Q21)
 
-`detectLanguage(text)` is code only: it counts common English function words ("the", "and", "you", "with", "to", "of", "for", "our", "we", "is", "are", "will", "in") among the first 400 words of the description. At least 12% English function words means `en`; fewer than 40 words means `en` (too short to judge, and forms on these boards are English); otherwise `other`. The threshold is checked against `language.jsonl` (≥ 95% correct) **(R3 default)**.
+`detectLanguage(text)` is code only: it counts common English function words ("the", "and", "you", "with", "to", "of", "for", "our", "we", "is", "are", "will", "in") among the first 100 words of the description: a posting that opens in English is English, even when the rest is in another language (D40; was 400 words). At least 12% English function words means `en`; fewer than 40 words means `en` (too short to judge, and forms on these boards are English); otherwise `other`. The threshold is checked against `language.jsonl` (≥ 95% correct) **(R3 default)**.
 
 - `other`: `postings.language = 'other'`, `normalization_status = 'skipped'`. No LLM call. Spec 05 shows "Not analysed: posting not in English".
 - A form question is classified only if at least one English posting links to it.
@@ -391,7 +391,7 @@ Both system prompts are longer than 512 tokens (so caching applies) and contain:
 | `gold-titles.jsonl` | 300 | Random stored titles, each labeled IT or not IT, with the expected track if IT |
 | `language.jsonl` | ~30 | Descriptions labeled `en` or `other` |
 
-Claude drafts every label from production data following `LABELING_GUIDE.md`, in a review sheet; Osama reviews and corrects every row. Only rows with `reviewed: true` count toward the gate. Until all rows are reviewed, the eval reports scores but marks the result **provisional** and does not block.
+Claude drafts every label from production data following `LABELING_GUIDE.md`, in a review sheet. Osama reviews every title and language row; question and description rows he does not review himself count as reviewed when 5 independent labeling agents agree unanimously, and splits go to him (D39, `reviewedBy` on each row). Only rows with `reviewed: true` count toward the gate. Until all rows are reviewed, the eval reports scores but marks the result **provisional** and does not block.
 
 ### 8.2 Scoring (Q16, Q17)
 
@@ -472,7 +472,7 @@ Claude drafts every label from production data following `LABELING_GUIDE.md`, in
 | Q6 | Code decides: skip list, place-name mapping to ISO codes, consistency checks |
 | Q7 | Answer options are evidence; only conditions are stored; unstated parts stay unknown; Spec 03 decides verdicts |
 | Q8 | Description requirements are question rows with their exact sentence, de-duplicated |
-| Q9 | Claude drafts gold labels against a written guide; Osama reviews every row |
+| Q9 | Claude drafts gold labels against a written guide; Osama reviews every row (amended by D39: unanimous 5-agent consensus for question and description rows he does not review) |
 | Q10 | Live eval only on prompt or classifier changes; recorded responses elsewhere |
 | Q11 | Human decisions in `overrides.json`, applied by code, changed through PRs |
 | Q12 | Re-classification only by explicit command after the live eval passes |
@@ -552,3 +552,4 @@ Choices made while building, for review. None changes a decision in §13.
 | 19 Dec 2026 | §7.5 pre-filter patterns extended after the gold-set draft measured a 21% miss rate with the first list |
 | 20 Dec 2026 | Built. Implementation notes in §14 |
 | 20 Dec 2026 | Review fixes: description rows keyed by the whole sentence (D35), provider-wide stops and $8 cap (D36), precedence by specificity (D37); notes 28–38 in §14 |
+| 20 Dec 2026 | Gold set settled: Osama's review, 5-agent consensus (D39), policies P1–P9 with P1 and P7 changed, language judged on the first 100 words, an equipment pattern in the pre-filter (D40). Prompts bumped to `question-2026-12-20.2` and `description-2026-12-20.2` |

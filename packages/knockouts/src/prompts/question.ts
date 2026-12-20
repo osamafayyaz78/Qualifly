@@ -5,7 +5,7 @@
  */
 import { CONDITION_SHAPES_TEXT, EVIDENCE_RULES_TEXT, KNOCKOUT_TYPES_TEXT } from "./shared";
 
-export const PROMPT_VERSION = "question-2026-12-20.1";
+export const PROMPT_VERSION = "question-2026-12-20.2";
 
 /** At most this many answer options are sent; longer lists are cut with a count (§7.4). */
 export const MAX_OPTIONS = 80;

@@ -314,6 +314,8 @@ export function skipListConflicts(items: Array<GoldQuestion & { id: string }>) {
 export interface EvalScores {
   questions: QuestionScores | null;
   descriptions: DescriptionScores | null;
+  /** The same scores on the rows Osama reviewed himself (D39): reported, not gated. */
+  humanOnly?: { questions: QuestionScores | null; descriptions: DescriptionScores | null };
   prefilter: PrefilterScores | null;
   language: ReturnType<typeof languageAccuracy> | null;
   titles: ReturnType<typeof titleScores> | null;

@@ -53,6 +53,8 @@ export const GoldQuestion = z.object({
   isScreening: z.boolean(),
   conditions: z.array(GoldCondition).max(4),
   reviewed: z.boolean().default(false),
+  /** Who settled the label (D39): Osama himself, or 5 independent labeling agents in unanimous agreement. */
+  reviewedBy: z.enum(["human", "consensus"]).optional(),
   note: z.string().optional(),
   /** Spec 01 text_hash, so a decision can become an override. */
   textHash: z.string().optional(),
@@ -75,6 +77,8 @@ export const GoldDescription = z.object({
   /** Every hard requirement sentence; empty when the description states none. */
   requirements: z.array(GoldRequirement),
   reviewed: z.boolean().default(false),
+  /** Who settled the label (D39): Osama himself, or 5 independent labeling agents in unanimous agreement. */
+  reviewedBy: z.enum(["human", "consensus"]).optional(),
   note: z.string().optional(),
 });
 export type GoldDescription = z.infer<typeof GoldDescription>;

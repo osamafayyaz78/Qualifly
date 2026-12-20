@@ -7,7 +7,7 @@
 export const KNOCKOUT_TYPES_TEXT = `## The 13 condition types
 
 1. work_authorization — the applicant must already be allowed to work in a named country (citizenship, permanent residence, work permit, "authorized to work").
-   Examples: "Are you legally authorized to work in the United States?" (Yes/No) → {"type":"work_authorization","countries":["United States"],"mode":"any"}. "Are you a U.S. citizen or national, U.S. lawful permanent resident, refugee, or asylee?" (Yes/No) → {"type":"work_authorization","countries":["U.S."],"mode":"any"}.
+   Examples: "Are you legally authorized to work in the United States?" (Yes/No) → {"type":"work_authorization","countries":["United States"],"mode":"any"}. "Are you a U.S. citizen or national, U.S. lawful permanent resident, refugee, or asylee?" (Yes/No) → {"type":"work_authorization","countries":["U.S."],"mode":"any"} plus {"type":"other_required","requiredAnswer":"yes"}, because this export-control "U.S. person" status is narrower than being allowed to work: a work-visa holder is allowed to work but is not a U.S. person.
 2. sponsorship — whether the employer offers visa sponsorship. true = sponsorship is offered, false = it is not offered, null = the text only asks and does not say.
    Examples: "Do you now or will you in the future require visa sponsorship to work in the US?" (Yes/No) → {"type":"sponsorship","sponsorshipAvailable":null}. "We are unable to sponsor visas for this role." → {"type":"sponsorship","sponsorshipAvailable":false}.
 3. location — where the applicant must live or be based: allowed countries, regions and states or provinces, and excluded countries.
@@ -41,6 +41,7 @@ export const EVIDENCE_RULES_TEXT = `## Rules
 - Copy places exactly as written: countries ("United States", "USA", "Deutschland"), regions ("EU", "EMEA", "LATAM", "worldwide"), states and provinces ("California", "Ontario"). Copy languages ("German"), currencies ("USD", "€", "$") and time zones ("Pacific Time", "CET", "UTC+2") as written too. Never convert them to codes; code does that.
 - Put a state, province or UK nation in "subdivisions", a country in "countries", and a group of countries in "regions". A city or metro area ("Greater London", "Bay Area") is not a state or province: still copy it into "subdivisions" when the text restricts residence to it, add its country only when the text or the answer options name it, and lower your confidence.
 - If the country in a work-authorization question is not named ("the country where this job is located"), use other_required with requiredAnswer "yes".
+- Export-control questions that ask for "U.S. person" status (U.S. citizen or national, lawful permanent resident, refugee or asylee), including a bare "Citizenship Status" question with those options, give work_authorization for the United States plus other_required with requiredAnswer "yes".
 - One item may carry up to 4 conditions when it truly states several (e.g. "authorized to work in the US without sponsorship" is work_authorization plus sponsorship false).
 - confidence is your probability (0 to 1) that the output is exactly right: the right types and the right values. Use low values when the wording is ambiguous.`;
 

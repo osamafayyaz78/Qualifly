@@ -85,6 +85,15 @@ export function renderReport(r: ReportInput): string {
     out.push(`| IT title recall | ${pct(s.titles.recall)} | reported |`);
     out.push(`| IT track accuracy | ${pct(s.titles.trackAccuracy)} | reported |`);
   }
+  const h = s.humanOnly;
+  if (h?.questions)
+    out.push(
+      `| Type accuracy, Osama-reviewed rows only (${h.questions.n}) | ${pct(h.questions.accuracy)} | reported (D39) |`,
+    );
+  if (h?.descriptions)
+    out.push(
+      `| Description recall, Osama-reviewed rows only (${h.descriptions.postings}) | ${pct(h.descriptions.recall)} | reported (D39) |`,
+    );
   out.push(`| Gold items with a condition matching the skip list | ${s.skipConflicts.length} | 0 |`, "");
 
   if (s.questions) {
