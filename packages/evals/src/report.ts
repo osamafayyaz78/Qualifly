@@ -117,6 +117,11 @@ export function renderReport(r: ReportInput): string {
       "",
     );
   }
+  if (s.questions?.failures.length) {
+    out.push("### Why items failed", "", "| Count | Error |", "|---|---|");
+    for (const f of s.questions.failures.slice(0, 10)) out.push(`| ${f.count} | ${cell(f.error)} |`);
+    out.push("");
+  }
   if (s.questions?.mistakes.length) {
     out.push(
       "### Question mistakes (first 30)",
