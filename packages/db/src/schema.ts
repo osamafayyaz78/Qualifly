@@ -1,6 +1,7 @@
 /**
  * Initial schema (Spec 00 §6.2), amended by Spec 01 §6.1 (posting department and employment type,
- * question field type and options).
+ * question field type and options) and Spec 02 §6.1 (question conditions array, method, attempts and last error;
+ * posting language and normalization attempts; LLM cache tokens).
  * Conventions: UUIDv7 ids generated in code, timestamptz in UTC, enumerated values stored as text
  * and validated by the Zod enums in @qualifly/core (no Postgres enum types), foreign keys indexed.
  */
@@ -36,7 +37,11 @@ const ts = (name: string) => timestamp(name, { withTimezone: true, mode: "date" 
 const createdAt = () => ts("created_at").notNull().defaultNow();
 const updatedAt = () => ts("updated_at").notNull().defaultNow();
 
-export type NormalizationStatus = "pending" | "done" | "failed" | "budget_paused";
+export type NormalizationStatus = "pending" | "done" | "failed" | "budget_paused" | "skipped";
+/** Detected posting language (Spec 02 §7.1); null until detected. */
+export type PostingLanguage = "en" | "other";
+/** How a question's conditions were decided (Spec 02 §6.1); null while pending. */
+export type ClassificationMethod = "skip_rule" | "override" | "llm_small" | "llm_large";
 export type PostingEventType = "opened" | "edited" | "closed" | "reopened" | "reposted";
 export type QuestionStatus = "pending" | "classified" | "needs_review";
 export type InboundEmailKind = "confirmation" | "rejection" | "other";
@@ -99,6 +104,10 @@ export const postings = pgTable(
       .$type<NormalizationStatus>()
       .notNull()
       .default("pending"),
+    /** Spec 02 §7.1: `en` · `other` · null until detected. */
+    language: text("language").$type<PostingLanguage>(),
+    /** Spec 02 §7.5: failed description-extraction runs in a row; `failed` after 3. */
+    normalizationAttempts: integer("normalization_attempts").notNull().default(0),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
   },
@@ -138,14 +147,20 @@ export const questions = pgTable(
     fieldType: text("field_type").$type<QuestionFieldType>(),
     /** Spec 01: answer options in form order; null for free text. */
     options: jsonb("options").$type<QuestionOption[]>(),
-    /** null = not a knockout type. */
+    /** Type of the first condition, for filtering; null when the question has none (Spec 02 §6.1). */
     knockoutType: text("knockout_type").$type<KnockoutType>(),
-    condition: jsonb("condition").$type<Condition>(),
+    /** Spec 02 (Q2): core Conditions once classified (possibly empty); null while pending. */
+    conditions: jsonb("conditions").$type<Condition[]>(),
     confidence: real("confidence"),
     status: text("status").$type<QuestionStatus>().notNull().default("pending"),
     taxonomyVersion: text("taxonomy_version").notNull(),
     promptVersion: text("prompt_version"),
     model: text("model"),
+    method: text("method").$type<ClassificationMethod>(),
+    /** Failed classification runs (Spec 02 §7.4); `needs_review` after 3. */
+    attempts: integer("attempts").notNull().default(0),
+    /** Last failure, at most 200 characters. */
+    lastError: text("last_error"),
     createdAt: createdAt(),
     classifiedAt: ts("classified_at"),
   },
@@ -275,6 +290,9 @@ export const llmUsage = pgTable(
     model: text("model").notNull(),
     inputTokens: integer("input_tokens").notNull(),
     outputTokens: integer("output_tokens").notNull(),
+    /** Spec 02 §5.2: prompt-cache tokens, priced separately. */
+    cacheWriteTokens: integer("cache_write_tokens").notNull().default(0),
+    cacheReadTokens: integer("cache_read_tokens").notNull().default(0),
     costUsd: numeric("cost_usd", { precision: 12, scale: 6 }).notNull(),
     ok: boolean("ok").notNull(),
     jobRunId: uuid("job_run_id").references(() => jobRuns.id),

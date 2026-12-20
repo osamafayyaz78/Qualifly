@@ -18,7 +18,9 @@
       "!**/*.md",
       "!.claude",
       "!packages/sources/test/fixtures",
-      "!packages/sources/reference"
+      "!packages/sources/reference",
+      "!packages/evals/data",
+      "!packages/evals/recorded"
     ]
   },
   "formatter": {

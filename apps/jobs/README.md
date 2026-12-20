@@ -13,3 +13,4 @@ Command-line jobs run by GitHub Actions: `pnpm --filter @qualifly/jobs start <co
 | `seed` | Upserts the company seed list (Spec 01) |
 | `crawl [--board ats:slug] [--recheck-questions]` | Crawls every enabled board (Spec 01); fails the run when more than 20 % of attempted boards failed |
 | `retention` | Clears descriptions of postings closed more than 90 days ago (Spec 01) |
+| `normalize [--limit N] [--posting <id>] [--reclassify]` | Classifies form questions and extracts description requirements with the LLM (Spec 02); needs `ANTHROPIC_API_KEY` (exits with `CONFIG_INVALID` without it). Lists up to 50 `needs_review` questions in the summary. `--reclassify` refuses unless `packages/evals/recorded/<version>/PASSED` exists for both current prompt versions |

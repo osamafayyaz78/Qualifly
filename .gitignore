@@ -36,3 +36,6 @@ Thumbs.db
 test-results/
 playwright-report/
 .secrets
+
+# Eval report (packages/evals; posted to the Actions summary, not committed)
+packages/evals/report.md

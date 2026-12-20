@@ -16,29 +16,53 @@ export interface CompleteJsonRequest<S extends z.ZodType> {
   schema: S;
   maxOutputTokens: number;
   jobRunId?: string;
+  /** Send `system` as one text block with cache_control { type: "ephemeral" } (5-minute cache, Spec 02 §5.2). */
+  cacheSystem?: boolean;
+  /** Sampling temperature; the provider default when omitted (Spec 02 uses 0). */
+  temperature?: number;
+}
+
+/** A validated value and the model id that actually answered (Spec 02 §5.2). */
+export interface CompleteJsonResult<T> {
+  value: T;
+  model: string;
 }
 
 /** The only way any code calls an LLM (Spec 00 §5.6). */
 export interface LlmClient {
   completeJson<S extends z.ZodType>(req: CompleteJsonRequest<S>): Promise<z.infer<S>>;
+  /** Same as completeJson (budget guard, retry, validation), and also returns the model id used. */
+  completeJsonWithMeta<S extends z.ZodType>(
+    req: CompleteJsonRequest<S>,
+  ): Promise<CompleteJsonResult<z.infer<S>>>;
 }
 
-/** USD per million tokens. `longContext` applies when a call's input exceeds `threshold` tokens. */
+/**
+ * USD per million tokens. `longContext` applies when a call's whole prompt (input + cache write + cache read)
+ * exceeds `threshold` tokens.
+ */
 export interface ModelPrice {
   input: number;
   output: number;
-  longContext?: { threshold: number; input: number; output: number };
+  cacheWrite: number;
+  cacheRead: number;
+  longContext?: { threshold: number; input: number; output: number; cacheWrite: number; cacheRead: number };
 }
 
-/** Anthropic list prices, checked 17 Dec 2026 (platform.claude.com/docs/en/about-claude/pricing). */
+/**
+ * Anthropic list prices, checked 19 Dec 2026 (platform.claude.com pricing, Spec 02 §3). Cache write is the
+ * 5-minute cache. Opus is priced at 1.25× / 0.1× of input for cache write / hit; Spec 02 does not use it.
+ */
 export const DEFAULT_PRICES: Record<string, ModelPrice> = {
   "claude-haiku-5-5": {
     input: 0.1,
     output: 0.5,
-    longContext: { threshold: 100_000, input: 0.5, output: 2.5 },
+    cacheWrite: 0.125,
+    cacheRead: 0.01,
+    longContext: { threshold: 100_000, input: 0.5, output: 2.5, cacheWrite: 0.625, cacheRead: 0.05 },
   },
-  "claude-sonnet-5-5": { input: 2, output: 10 },
-  "claude-opus-5-5": { input: 4, output: 20 },
+  "claude-sonnet-5-5": { input: 2, output: 10, cacheWrite: 2.5, cacheRead: 0.1 },
+  "claude-opus-5-5": { input: 4, output: 20, cacheWrite: 5, cacheRead: 0.4 },
 };
 
 export const DEFAULT_MODELS: Record<ModelTier, string> = {
@@ -46,12 +70,29 @@ export const DEFAULT_MODELS: Record<ModelTier, string> = {
   large: "claude-sonnet-5-5",
 };
 
-export function costUsd(price: ModelPrice, inputTokens: number, outputTokens: number): number {
-  const p =
-    price.longContext && inputTokens > price.longContext.threshold
-      ? { input: price.longContext.input, output: price.longContext.output }
-      : price;
-  return (inputTokens * p.input + outputTokens * p.output) / 1_000_000;
+export interface TokenCounts {
+  input: number;
+  output: number;
+  cacheWrite: number;
+  cacheRead: number;
+}
+
+/**
+ * Cost of one call in USD. The long-context price applies to every token kind when the total prompt
+ * (input + cache write + cache read) exceeds the threshold. The (price, input, output) form is kept for callers
+ * without cache tokens.
+ */
+export function costUsd(price: ModelPrice, tokens: TokenCounts): number;
+export function costUsd(price: ModelPrice, inputTokens: number, outputTokens: number): number;
+export function costUsd(price: ModelPrice, a: TokenCounts | number, outputTokens = 0): number {
+  const t: TokenCounts =
+    typeof a === "number" ? { input: a, output: outputTokens, cacheWrite: 0, cacheRead: 0 } : a;
+  const prompt = t.input + t.cacheWrite + t.cacheRead;
+  const p = price.longContext && prompt > price.longContext.threshold ? price.longContext : price;
+  return (
+    (t.input * p.input + t.output * p.output + t.cacheWrite * p.cacheWrite + t.cacheRead * p.cacheRead) /
+    1_000_000
+  );
 }
 
 export interface UsageRecord {
@@ -59,6 +100,9 @@ export interface UsageRecord {
   model: string;
   inputTokens: number;
   outputTokens: number;
+  /** Prompt-cache tokens (Spec 02 §5.2); 0 when absent. */
+  cacheWriteTokens?: number;
+  cacheReadTokens?: number;
   costUsd: number;
   ok: boolean;
   jobRunId?: string;
@@ -87,6 +131,8 @@ export function createDbUsageStore(db: Db): UsageStore {
         model: u.model,
         inputTokens: u.inputTokens,
         outputTokens: u.outputTokens,
+        cacheWriteTokens: u.cacheWriteTokens ?? 0,
+        cacheReadTokens: u.cacheReadTokens ?? 0,
         costUsd: u.costUsd.toFixed(6),
         ok: u.ok,
         jobRunId: u.jobRunId ?? null,
@@ -95,30 +141,68 @@ export function createDbUsageStore(db: Db): UsageStore {
   };
 }
 
+export interface TransportRequest {
+  model: string;
+  system: string;
+  prompt: string;
+  maxOutputTokens: number;
+  /** Send `system` as a cached text block. */
+  cacheSystem?: boolean;
+  temperature?: number;
+}
+
+export interface TransportResponse {
+  text: string;
+  /** Uncached input tokens. */
+  inputTokens: number;
+  outputTokens: number;
+  /** usage.cache_creation_input_tokens; 0 when absent. */
+  cacheWriteTokens?: number;
+  /** usage.cache_read_input_tokens; 0 when absent. */
+  cacheReadTokens?: number;
+  /** The model id that answered, when the provider reports it. */
+  model?: string;
+}
+
 /** What the guarded client needs from a provider: one text completion with token counts. */
 export interface LlmTransport {
-  complete(req: { model: string; system: string; prompt: string; maxOutputTokens: number }): Promise<{
-    text: string;
-    inputTokens: number;
-    outputTokens: number;
-  }>;
+  complete(req: TransportRequest): Promise<TransportResponse>;
+}
+
+/** The Messages API request body for one transport call (exported for tests). */
+export function anthropicRequestBody(req: TransportRequest): Anthropic.MessageCreateParamsNonStreaming {
+  return {
+    model: req.model,
+    max_tokens: req.maxOutputTokens,
+    system: req.cacheSystem
+      ? [{ type: "text", text: req.system, cache_control: { type: "ephemeral" } }]
+      : req.system,
+    messages: [{ role: "user", content: req.prompt }],
+    ...(req.temperature !== undefined ? { temperature: req.temperature } : {}),
+  };
+}
+
+/** Reads text and token counts (including prompt-cache tokens) from a Messages API response. */
+export function readAnthropicResponse(res: Anthropic.Message): TransportResponse {
+  const text = res.content
+    .filter((b): b is Extract<typeof b, { type: "text" }> => b.type === "text")
+    .map((b) => b.text)
+    .join("");
+  return {
+    text,
+    inputTokens: res.usage.input_tokens,
+    outputTokens: res.usage.output_tokens,
+    cacheWriteTokens: res.usage.cache_creation_input_tokens ?? 0,
+    cacheReadTokens: res.usage.cache_read_input_tokens ?? 0,
+    model: res.model,
+  };
 }
 
 export function createAnthropicTransport(apiKey: string): LlmTransport {
   const client = new Anthropic({ apiKey });
   return {
-    async complete({ model, system, prompt, maxOutputTokens }) {
-      const res = await client.messages.create({
-        model,
-        max_tokens: maxOutputTokens,
-        system,
-        messages: [{ role: "user", content: prompt }],
-      });
-      const text = res.content
-        .filter((b): b is Extract<typeof b, { type: "text" }> => b.type === "text")
-        .map((b) => b.text)
-        .join("");
-      return { text, inputTokens: res.usage.input_tokens, outputTokens: res.usage.output_tokens };
+    async complete(req) {
+      return readAnthropicResponse(await client.messages.create(anthropicRequestBody(req)));
     },
   };
 }
@@ -161,55 +245,73 @@ export function createGuardedLlmClient(opts: {
     }
   };
 
-  return {
-    async completeJson(req) {
-      const model = models[req.model];
-      const price = prices[model] as ModelPrice;
-      let lastProblem = "";
+  const completeJsonWithMeta = async <S extends z.ZodType>(
+    req: CompleteJsonRequest<S>,
+  ): Promise<CompleteJsonResult<z.infer<S>>> => {
+    const model = models[req.model];
+    const price = prices[model] as ModelPrice;
+    let lastProblem = "";
 
-      for (let attempt = 1; attempt <= 2; attempt++) {
-        await guard();
-        let result: Awaited<ReturnType<LlmTransport["complete"]>>;
-        try {
-          result = await opts.transport.complete({
-            model,
-            system: req.system + JSON_INSTRUCTION,
-            prompt: req.prompt,
-            maxOutputTokens: req.maxOutputTokens,
-          });
-        } catch (err) {
-          await opts.usage.record({
-            purpose: req.purpose,
-            model,
-            inputTokens: 0,
-            outputTokens: 0,
-            costUsd: 0,
-            ok: false,
-            jobRunId: req.jobRunId,
-          });
-          throw new AppError(
-            "LLM_FAILED",
-            `LLM request failed: ${err instanceof Error ? err.message : err}`,
-            502,
-          );
-        }
-
-        const parsed = parseJson(result.text);
-        const valid = parsed.ok ? req.schema.safeParse(parsed.value) : null;
-        const ok = Boolean(valid?.success);
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      await guard();
+      let result: TransportResponse;
+      try {
+        result = await opts.transport.complete({
+          model,
+          system: req.system + JSON_INSTRUCTION,
+          prompt: req.prompt,
+          maxOutputTokens: req.maxOutputTokens,
+          ...(req.cacheSystem ? { cacheSystem: true } : {}),
+          ...(req.temperature !== undefined ? { temperature: req.temperature } : {}),
+        });
+      } catch (err) {
         await opts.usage.record({
           purpose: req.purpose,
           model,
-          inputTokens: result.inputTokens,
-          outputTokens: result.outputTokens,
-          costUsd: costUsd(price, result.inputTokens, result.outputTokens),
-          ok,
+          inputTokens: 0,
+          outputTokens: 0,
+          costUsd: 0,
+          ok: false,
           jobRunId: req.jobRunId,
         });
-        if (valid?.success) return valid.data;
-        lastProblem = parsed.ok ? "response did not match the schema" : "response was not valid JSON";
+        throw new AppError(
+          "LLM_FAILED",
+          `LLM request failed: ${err instanceof Error ? err.message : err}`,
+          502,
+        );
       }
-      throw new AppError("LLM_FAILED", `LLM ${lastProblem} after 2 attempts`, 502);
+
+      const parsed = parseJson(result.text);
+      const valid = parsed.ok ? req.schema.safeParse(parsed.value) : null;
+      const ok = Boolean(valid?.success);
+      const cacheWriteTokens = result.cacheWriteTokens ?? 0;
+      const cacheReadTokens = result.cacheReadTokens ?? 0;
+      await opts.usage.record({
+        purpose: req.purpose,
+        model,
+        inputTokens: result.inputTokens,
+        outputTokens: result.outputTokens,
+        cacheWriteTokens,
+        cacheReadTokens,
+        costUsd: costUsd(price, {
+          input: result.inputTokens,
+          output: result.outputTokens,
+          cacheWrite: cacheWriteTokens,
+          cacheRead: cacheReadTokens,
+        }),
+        ok,
+        jobRunId: req.jobRunId,
+      });
+      if (valid?.success) return { value: valid.data, model: result.model ?? model };
+      lastProblem = parsed.ok ? "response did not match the schema" : "response was not valid JSON";
+    }
+    throw new AppError("LLM_FAILED", `LLM ${lastProblem} after 2 attempts`, 502);
+  };
+
+  return {
+    completeJsonWithMeta,
+    async completeJson(req) {
+      return (await completeJsonWithMeta(req)).value;
     },
   };
 }
@@ -227,15 +329,42 @@ function parseJson(text: string): { ok: true; value: unknown } | { ok: false } {
 }
 
 /** Scripted transport for tests: returns the queued responses in order and records every call. */
-export function createFakeTransport(responses: Array<string | Error>, tokens = { input: 100, output: 20 }) {
-  const calls: Array<{ model: string; system: string; prompt: string }> = [];
+export function createFakeTransport(
+  responses: Array<string | Error>,
+  tokens: { input: number; output: number; cacheWrite?: number; cacheRead?: number } = {
+    input: 100,
+    output: 20,
+  },
+) {
+  const calls: Array<{
+    model: string;
+    system: string;
+    prompt: string;
+    cacheSystem: boolean;
+    temperature: number | undefined;
+    maxOutputTokens: number;
+  }> = [];
   const transport: LlmTransport = {
     async complete(req) {
-      calls.push({ model: req.model, system: req.system, prompt: req.prompt });
+      calls.push({
+        model: req.model,
+        system: req.system,
+        prompt: req.prompt,
+        cacheSystem: req.cacheSystem === true,
+        temperature: req.temperature,
+        maxOutputTokens: req.maxOutputTokens,
+      });
       const next = responses.shift();
       if (next === undefined) throw new Error("FakeTransport: no scripted response left");
       if (next instanceof Error) throw next;
-      return { text: next, inputTokens: tokens.input, outputTokens: tokens.output };
+      return {
+        text: next,
+        inputTokens: tokens.input,
+        outputTokens: tokens.output,
+        cacheWriteTokens: tokens.cacheWrite ?? 0,
+        cacheReadTokens: tokens.cacheRead ?? 0,
+        model: req.model,
+      };
     },
   };
   return { transport, calls };

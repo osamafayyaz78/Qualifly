@@ -12,6 +12,8 @@
   "dependencies": {
     "@qualifly/core": "workspace:*",
     "@qualifly/db": "workspace:*",
+    "@qualifly/evals": "workspace:*",
+    "@qualifly/knockouts": "workspace:*",
     "@qualifly/platform": "workspace:*",
     "@qualifly/sources": "workspace:*",
     "zod": "4.6.7"
