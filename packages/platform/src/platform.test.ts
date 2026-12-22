@@ -5,6 +5,7 @@ import { z } from "zod";
 import {
   anthropicRequestBody,
   costUsd,
+  createAnthropicTransport,
   createCrypto,
   createDbSettings,
   createDbUsageStore,
@@ -22,6 +23,7 @@ import {
   isProviderAccountError,
   isTransportFailure,
   loadEnv,
+  PROVIDER_MAX_RETRIES,
   type R2BucketLike,
   readAnthropicResponse,
   SETTING_DEFAULTS,
@@ -552,5 +554,53 @@ describe.skipIf(!dbUrl)("usage store against Postgres (TEST_DATABASE_URL, migrat
     const after = await store.monthToDateCostUsd(now);
     expect(typeof after).toBe("number");
     expect(after - before).toBeCloseTo(0.123457, 6);
+  });
+});
+
+describe("provider rate limits (D46)", () => {
+  const reply = {
+    id: "msg_1",
+    type: "message",
+    role: "assistant",
+    model: "claude-haiku-5-5",
+    content: [{ type: "text", text: "{}" }],
+    stop_reason: "end_turn",
+    stop_sequence: null,
+    usage: { input_tokens: 1, output_tokens: 1 },
+  };
+  const server = (failures: number) => {
+    let calls = 0;
+    const fetchImpl = (async () => {
+      calls++;
+      return calls <= failures
+        ? new Response(
+            JSON.stringify({ type: "error", error: { type: "rate_limit_error", message: "slow" } }),
+            {
+              status: 429,
+              headers: { "content-type": "application/json", "retry-after-ms": "1" },
+            },
+          )
+        : new Response(JSON.stringify(reply), {
+            status: 200,
+            headers: { "content-type": "application/json" },
+          });
+    }) as unknown as typeof fetch;
+    return { fetchImpl, calls: () => calls };
+  };
+  const req = { model: "claude-haiku-5-5", system: "S", prompt: "P", maxOutputTokens: 10 };
+
+  it("waits and retries a 429 well past the SDK's default of 2 retries", async () => {
+    const s = server(6);
+    const res = await createAnthropicTransport("test-key", { fetch: s.fetchImpl }).complete(req);
+    expect(res.text).toBe("{}");
+    expect(s.calls()).toBe(7);
+  });
+
+  it("gives up after the last retry, so a lasting limit still stops the run", async () => {
+    const s = server(100);
+    await expect(
+      createAnthropicTransport("test-key", { fetch: s.fetchImpl }).complete(req),
+    ).rejects.toMatchObject({ status: 429 });
+    expect(s.calls()).toBe(PROVIDER_MAX_RETRIES + 1);
   });
 });

@@ -274,6 +274,52 @@ describe.skipIf(!testDbUrl)("crawlBoard sync (TEST_DATABASE_URL)", () => {
     expect(events[2]?.details).toBeNull();
   });
 
+  it("does not see normalization's description requirements as an edit, and heals a hash that counted them (D48)", async () => {
+    const slug = "normalized";
+    const company = await addCompany("greenhouse", slug);
+    const routes = {
+      [`${GH}/${slug}/jobs`]: board(),
+      [`${GH}/${slug}/jobs/${ENG}`]: fixture("greenhouse-job-7984527003-questions.json"),
+    };
+    await crawlBoard(deps(routes, day("2026-12-01")).deps, company);
+    const before = await postingOf(slug, ENG);
+    if (!before) throw new Error("posting missing");
+    expect(before.contentHash).toBeTruthy();
+    const formLinks = await db.$count(postingQuestions, eq(postingQuestions.postingId, before.id));
+
+    // What normalization does: link a description requirement and mark the posting done.
+    const reqId = newId();
+    await db.insert(questions).values({
+      id: reqId,
+      textHash: `desc-${reqId}`,
+      text: "5+ years of experience.",
+      source: "description",
+      fieldType: null,
+      options: null,
+      status: "classified",
+      taxonomyVersion: "v1",
+    });
+    await db
+      .insert(postingQuestions)
+      .values({ postingId: before.id, questionId: reqId, required: true, position: 0 });
+    await db.update(postings).set({ normalizationStatus: "done" }).where(eq(postings.id, before.id));
+
+    const second = deps(routes, day("2026-12-02"));
+    await crawlBoard(second.deps, await reload(company.id));
+    let now = await postingOf(slug, ENG);
+    expect(now).toMatchObject({ normalizationStatus: "done", contentHash: before.contentHash });
+    expect((await eventsOf(before.id)).map((e) => e.type)).toEqual(["opened"]);
+    expect(second.calls.some((c) => JSON.stringify(c).includes(`/jobs/${ENG}`))).toBe(false); // no refetch
+
+    // A hash stored before the fix is corrected without an event or a re-queue.
+    await db.update(postings).set({ contentHash: "stale" }).where(eq(postings.id, before.id));
+    await crawlBoard(deps(routes, day("2026-12-03")).deps, await reload(company.id));
+    now = await postingOf(slug, ENG);
+    expect(now).toMatchObject({ normalizationStatus: "done", contentHash: before.contentHash });
+    expect((await eventsOf(before.id)).map((e) => e.type)).toEqual(["opened"]);
+    expect(await db.$count(postingQuestions, eq(postingQuestions.postingId, before.id))).toBe(formLinks + 1);
+  });
+
   it("does not count a failed day as a miss", async () => {
     const slug = "pulumi-flaky";
     const withoutEng = board((b) => {

@@ -79,7 +79,8 @@ export const SalaryCondition = ConditionBase.extend({
     .object({
       min: z.number().nullable(),
       max: z.number().nullable(),
-      currency: z.string().length(3),
+      /** ISO 4217; null when the text does not say which currency (a bare "$" may be US, Canadian, …; D47). */
+      currency: z.string().length(3).nullable(),
       period: z.enum(["year", "month", "hour"]),
     })
     .nullable(),

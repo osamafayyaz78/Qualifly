@@ -272,7 +272,7 @@ On 19 Dec 2026, after the first crawl, six boards that had moved were replaced b
 
 ### 7.1 Daily run (Q4)
 
-`.github/workflows/crawl.yml`, cron `17 9 * * *` (09:17 UTC, 14:17 in Karachi; moved from 01:17 on 20 Dec 2026, D38), plus `workflow_dispatch` with inputs `board` (optional `ats:slug`), `recheck_questions` (boolean) and `force` (boolean).
+`.github/workflows/crawl.yml`, cron `17 9 * * *` (09:17 UTC, 14:17 in Karachi; moved from 01:17 on 20 Dec 2026, D38) and a backup at `47 15 * * *` (15:47 UTC, D49), plus `workflow_dispatch` with inputs `board` (optional `ats:slug`), `recheck_questions` (boolean) and `force` (boolean).
 
 **Once a day (D38).** GitHub delays scheduled runs under load (the first scheduled run started five hours late) and can drop them. So the `crawl` command skips itself, reading nothing, when a crawl already succeeded earlier the same UTC day; the run is recorded as succeeded with `stats.skipped = true` and the reason, and `/api/health` ignores skipped runs for `lastCrawlAt`. A single-board run (`--board`) is never skipped and never counts as the day's crawl; `--force` (the workflow's `force` input) overrides the guard for emergencies. One job, `timeout-minutes: 90`, `concurrency: { group: crawl, cancel-in-progress: false }`, three steps in order: `seed`, `crawl`, `retention`. Retention runs even if crawl failed (`if: always()` after seed succeeded). A manual run with `board` set skips `seed` and `retention`.
 
@@ -502,3 +502,4 @@ Choices made while building, for review. None changes a decision in §12.
 | 18 Dec 2026 | Built. Implementation notes in §13 |
 | 19 Dec 2026 | After the first production crawl: six moved boards replaced in the seed list; `htmlToText` decodes entities until stable (text escaped more than twice) |
 | 20 Dec 2026 | Amended (D38): schedule moved to 09:17 UTC; once-a-day guard (`--force` to override); health ignores skipped crawls |
+| 22 Dec 2026 | Amended: content hash counts form questions only, and a hash change with no changed field is not an edit (D48); backup schedule at 15:47 UTC (D49) |

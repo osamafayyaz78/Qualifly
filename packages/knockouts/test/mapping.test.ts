@@ -173,6 +173,15 @@ describe("mapConditions", () => {
     ).toBe(false);
   });
 
+  it("keeps a salary whose currency is unclear, with the currency unknown (D47)", () => {
+    expect(
+      ok({ type: "salary", range: { min: 150000, max: 190000, currency: "$", period: "year" } }),
+    ).toMatchObject({ range: { min: 150000, max: 190000, currency: null, period: "year" } });
+    expect(ok({ type: "salary", range: { min: 1, max: 2, currency: "US$", period: "year" } })).toMatchObject({
+      range: { currency: "USD" },
+    });
+  });
+
   it("knows common misspellings of a country", () => {
     expect(ok({ type: "work_authorization", countries: ["Unite States"], mode: "any" })).toMatchObject({
       countries: ["US"],
@@ -261,7 +270,6 @@ describe("mapConditions", () => {
       },
     ],
     ["unknown language", { type: "language", language: "Klingon", minLevel: null }],
-    ["bare dollar currency", { type: "salary", range: { min: 1, max: 2, currency: "$", period: "year" } }],
     ["unknown time zone", { type: "timezone", timezones: ["IST"], utcWindow: null, minOverlapHours: null }],
     ["unknown clearance country", { type: "clearance", level: "Secret", country: "the government" }],
     ["years above 40", { type: "min_experience", years: 41, skill: null }],

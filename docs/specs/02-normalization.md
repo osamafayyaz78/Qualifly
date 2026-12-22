@@ -557,3 +557,4 @@ Choices made while building, for review. None changes a decision in §13.
 | 20 Dec 2026 | Production trial: `normalize --limit 50` took 55 s, 71 calls, $0.052, no failures; 121 postings skipped as not English. Threshold set to 0.55 (D41) |
 | 20 Dec 2026 | Cheaper evals (D42): the live eval runs in fill mode, the round-3 recordings and `PASSED` are committed, CI replays them; the threshold default and a migration move to 0.55 (D41); the pre-filter drops LinkedIn `#LI-` tags |
 | 22 Dec 2026 | Cost cuts after the first full run ($0.0016 a posting): no Sonnet (D44, `llm.escalate`), sentence numbers in description replies (D45, `description-2026-12-22.1`), more place aliases, and `topMappingErrors` in the normalize stats |
+| 22 Dec 2026 | After the second full run (4,701 postings, $0.00038 each): 8 provider retries (D46), unclear salary currency stored as null (D47) |
