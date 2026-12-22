@@ -1,0 +1,87 @@
+{
+  "promptVersion": "description-2026-12-22.1",
+  "kind": "description",
+  "itemId": "d034",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "0a8ade13df214252a3d345707377b2c8c884c954bdd3457bc28e452cbd33e475",
+      "response": {
+        "requirements": [
+          {
+            "sentence": 2,
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "location",
+                "allowed": {
+                  "countries": [
+                    "India"
+                  ],
+                  "regions": [],
+                  "subdivisions": []
+                },
+                "excludedCountries": []
+              }
+            ],
+            "confidence": 0.9
+          },
+          {
+            "sentence": 4,
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "start_date",
+                "maxNoticeDays": 0
+              }
+            ],
+            "confidence": 0.85
+          },
+          {
+            "sentence": 6,
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "min_experience",
+                "years": 1,
+                "skill": "Technical Support Representative"
+              }
+            ],
+            "confidence": 0.9
+          },
+          {
+            "sentence": 7,
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "language",
+                "language": "English",
+                "minLevel": null
+              }
+            ],
+            "confidence": 0.75
+          },
+          {
+            "sentence": 15,
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "timezone",
+                "timezones": [
+                  "US work hours"
+                ],
+                "utcWindow": null,
+                "minOverlapHours": null
+              }
+            ],
+            "confidence": 0.4
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null,
+      "requestHash": "7dd2453da4995d1a7fc9192e5c126c0be3b525b371f0c87c887bc4d3886ea79c"
+    }
+  ]
+}

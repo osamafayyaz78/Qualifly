@@ -246,7 +246,7 @@ describe("runEval", () => {
       usage: createFakeUsageStore(),
       settings: createFakeSettings(),
     });
-    const r = await runEval(base({ mode: "live", liveClient: async () => ({ client }) }));
+    const r = await runEval(base({ mode: "live", escalate: true, liveClient: async () => ({ client }) }));
     const low = r.calibration?.curve.find((c) => c.threshold === 0.3);
     expect(low).toBeDefined();
     expect(r.calibration?.curve.some((c) => c.threshold === 0.99)).toBe(false);

@@ -30,9 +30,10 @@ const question = (text: string, extra: Partial<QuestionRow> = {}): QuestionRow =
   ...extra,
 });
 
-function setup(respond: Responder, overrides: unknown[] = []) {
+// Escalation on, so the Sonnet path stays covered; production runs with it off (D44, see "without escalation").
+function setup(respond: Responder, overrides: unknown[] = [], escalate = true) {
   const llm = scriptedLlm(respond);
-  const ctx = decideContext({ llm: llm.client }, 0.7, parseOverrides(overrides));
+  const ctx = decideContext({ llm: llm.client }, 0.7, parseOverrides(overrides), escalate);
   return { ...llm, ctx };
 }
 
@@ -418,5 +419,56 @@ describe("decideDescription (§7.5)", () => {
       kind: "failed",
       error: expect.stringContaining("down"),
     });
+  });
+});
+
+describe("without escalation (D44: the production default)", () => {
+  const sponsorship = question(
+    "Do you now or will you in the future require visa sponsorship to work in the US?",
+  );
+
+  it("sends a below-threshold question to review with Haiku's answer and makes no Sonnet call", async () => {
+    const { ctx, calls } = setup(() => qResult([SPONSORSHIP], 0.5), [], false);
+    const d = await decideQuestion(ctx, sponsorship);
+    expect(d).toMatchObject({ status: "needs_review", method: "llm_small", escalated: false, llmCalls: 1 });
+    expect(calls.map((c) => c.tier)).toEqual(["small"]);
+  });
+
+  it("stores a below-threshold requirement for review and makes no Sonnet call", async () => {
+    const { ctx, calls } = setup(() => ({ requirements: [req(AUTH, [WA_US], 0.4)] }), [], false);
+    const d = await decideDescription(ctx, englishDescription(AUTH));
+    expect(d.escalated).toBe(0);
+    expect(d.requirements).toMatchObject([{ status: "needs_review", method: "llm_small" }]);
+    expect(calls.map((c) => c.tier)).toEqual(["small"]);
+  });
+
+  it("is off by default", async () => {
+    const { SETTING_DEFAULTS } = await import("@qualifly/platform");
+    expect(SETTING_DEFAULTS["llm.escalate"]).toBe(false);
+    expect(decideContext({ llm: scriptedLlm(() => ({})).client }, 0.7, []).escalate).toBe(false);
+  });
+});
+
+describe("sentence numbers instead of quotes (D45)", () => {
+  it("takes the kept sentence by its number and rejects a number that is not there", async () => {
+    const { ctx } = setup(
+      () => ({
+        requirements: [
+          { sentence: 1, strength: "required", conditions: [WA_US], confidence: 0.95 },
+          { sentence: 9, strength: "required", conditions: [WA_US], confidence: 0.95 },
+        ],
+      }),
+      [],
+      false,
+    );
+    const d = await decideDescription(ctx, englishDescription(AUTH));
+    expect(d.requirements).toMatchObject([{ text: AUTH, status: "classified" }]);
+    expect(d.quoteRejected).toBe(1);
+  });
+
+  it("asks for numbers, not copied text", async () => {
+    const { DESCRIPTION_SYSTEM_PROMPT } = await import("../src/prompts/description");
+    expect(DESCRIPTION_SYSTEM_PROMPT).toContain('"sentence": number');
+    expect(DESCRIPTION_SYSTEM_PROMPT).not.toContain('"quote"');
   });
 });

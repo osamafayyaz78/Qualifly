@@ -196,7 +196,7 @@ describe.skipIf(!url)("normalize command (TEST_DATABASE_URL)", () => {
     expect(result.stats).toMatchObject({
       postingsSelected: 1,
       postingsDone: 1,
-      questionsEscalated: 1,
+      questionsEscalated: 0, // D44: no Sonnet; the unsure question goes straight to review
       questionsNeedsReview: 1,
       descriptionsNoCandidates: 1,
       budgetPaused: false,

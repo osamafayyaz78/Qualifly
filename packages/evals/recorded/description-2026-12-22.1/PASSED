@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-22T06:41:47.576Z",
+  "threshold": 0.55,
+  "scores": {
+    "typeAccuracy": 0.9351851851851852,
+    "keyFields": 0.9748603351955307,
+    "prefilterRecall": 0.990909090909091,
+    "language": 1,
+    "descriptionRecall": 0.8969072164948454,
+    "descriptionPrecision": 0.90625,
+    "titlePrecision": 0.875
+  }
+}

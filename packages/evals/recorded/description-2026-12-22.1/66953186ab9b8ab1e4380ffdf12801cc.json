@@ -1,0 +1,49 @@
+{
+  "promptVersion": "description-2026-12-22.1",
+  "kind": "description",
+  "itemId": "d022",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "ddfc0b76d6df8d110b9f0bcf37ac8440a8543189e7ed4005cb0d1131db8061ba",
+      "response": {
+        "requirements": [
+          {
+            "sentence": 6,
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "onsite",
+                "mode": "hybrid",
+                "locations": [
+                  "SeatGeek New York City Office"
+                ]
+              }
+            ],
+            "confidence": 0.85
+          },
+          {
+            "sentence": 7,
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "salary",
+                "range": {
+                  "min": 110000,
+                  "max": 130000,
+                  "currency": "USD",
+                  "period": "year"
+                }
+              }
+            ],
+            "confidence": 0.95
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null,
+      "requestHash": "7dd2453da4995d1a7fc9192e5c126c0be3b525b371f0c87c887bc4d3886ea79c"
+    }
+  ]
+}

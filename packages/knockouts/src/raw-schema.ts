@@ -83,13 +83,17 @@ export type RawQuestionResult = z.infer<typeof RawQuestionResult>;
 export const RawDescriptionResult = z.object({
   requirements: z
     .array(
-      z.object({
-        /** Must be an exact quote of the given text (§7.5). */
-        quote: z.string().min(1).max(500),
-        strength: z.enum(["required", "preferred"]),
-        conditions: z.array(RawCondition).min(1).max(4),
-        confidence: z.number().min(0).max(1),
-      }),
+      z
+        .object({
+          /** The number of the kept sentence (1-based), so the model need not copy it (D45). */
+          sentence: z.number().int().min(1).optional(),
+          /** Older form: an exact quote of the given text (§7.5), still accepted. */
+          quote: z.string().min(1).max(500).optional(),
+          strength: z.enum(["required", "preferred"]),
+          conditions: z.array(RawCondition).min(1).max(4),
+          confidence: z.number().min(0).max(1),
+        })
+        .refine((r) => r.sentence !== undefined || r.quote !== undefined, "sentence or quote is required"),
     )
     .max(20),
 });
