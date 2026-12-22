@@ -61,6 +61,24 @@ export interface Counters {
   requirementsEscalated: number;
   quoteRejected: number;
   mappingFailures: number;
+  /** Mapping error messages with their counts, so each run shows which places or names to add (21 Dec 2026). */
+  mappingErrors?: Record<string, number>;
+}
+
+/** Counts one mapping error message. */
+export function countMappingError(c: Counters, error: string | null | undefined): void {
+  if (!error) return;
+  const key = error.slice(0, 120);
+  c.mappingErrors ??= {};
+  c.mappingErrors[key] = (c.mappingErrors[key] ?? 0) + 1;
+}
+
+/** The most frequent mapping errors, for job_runs.stats. */
+export function topMappingErrors(c: Counters, n = 15): Array<{ error: string; count: number }> {
+  return Object.entries(c.mappingErrors ?? {})
+    .map(([error, count]) => ({ error, count }))
+    .sort((a, b) => b.count - a.count || a.error.localeCompare(b.error))
+    .slice(0, n);
 }
 
 export function emptyCounters(): Counters {

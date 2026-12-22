@@ -38,7 +38,7 @@ describe("system prompts", () => {
 
   it("adds the question-only and description-only rules", () => {
     expect(QUESTION_SYSTEM_PROMPT).toContain("isScreening is false");
-    expect(DESCRIPTION_SYSTEM_PROMPT).toContain("Quote the whole sentence exactly");
+    expect(DESCRIPTION_SYSTEM_PROMPT).toContain("Name each sentence by its number");
     expect(DESCRIPTION_SYSTEM_PROMPT).toContain("One requirement per sentence");
     expect(DESCRIPTION_SYSTEM_PROMPT).toContain("At most 20 requirements");
   });

@@ -99,7 +99,7 @@ describe.skipIf(!testDbUrl)("normalizeAll (TEST_DATABASE_URL)", () => {
       delayMs?: number;
     } = {},
   ) {
-    const settings = opts.settings ?? createFakeSettings();
+    const settings = opts.settings ?? createFakeSettings({ "llm.escalate": true }); // covers the Sonnet path
     const llm = scriptedLlm(respond, {
       settings,
       usage: createDbUsageStore(db),

@@ -20,6 +20,7 @@ import {
 import { type RawCondition, RawDescriptionResult, type RawRequirement } from "./raw-schema";
 import {
   type Counters,
+  countMappingError,
   errorMessage,
   type ItemDecision,
   isBudgetStop,
@@ -32,6 +33,8 @@ import {
 export interface ExtractContext {
   llm: LlmClient;
   threshold: number;
+  /** D44: re-send a below-threshold sentence to the large model; otherwise it is stored as needs_review. */
+  escalate?: boolean;
   jobRunId?: string;
 }
 
@@ -52,6 +55,8 @@ export interface DescriptionDecision {
   quoteRejected: number;
   droppedPreferred: number;
   mappingFailures: number;
+  /** The mapping error of each failed item, for the run's stats. */
+  mappingErrors: string[];
   escalated: number;
   llmCalls: number;
   error: string | null;
@@ -128,7 +133,8 @@ function containsWord(haystack: string, needle: string): boolean {
 }
 
 function check(r: RawRequirement, kept: string[], ctx: ExtractContext): Checked {
-  const sentence = findQuote(r.quote, kept);
+  // D45: the model names the sentence by its number; an exact quote (the older form) is still accepted.
+  const sentence = r.sentence !== undefined ? (kept[r.sentence - 1] ?? null) : findQuote(r.quote ?? "", kept);
   if (!sentence) return { kind: "quote_rejected" };
   if (r.strength === "preferred") return { kind: "preferred" };
   const text = collapseWhitespace(sentence);
@@ -147,7 +153,10 @@ function check(r: RawRequirement, kept: string[], ctx: ExtractContext): Checked 
 function tally(out: DescriptionDecision, c: Checked): void {
   if (c.kind === "quote_rejected" || c.kind === "place_not_in_sentence") out.quoteRejected++;
   else if (c.kind === "preferred") out.droppedPreferred++;
-  else if (c.kind === "mapping") out.mappingFailures++;
+  else if (c.kind === "mapping") {
+    out.mappingFailures++;
+    out.mappingErrors.push(c.error);
+  }
 }
 
 /** Conditions of several valid items of one sentence, without exact duplicates; the lowest confidence wins. */
@@ -207,6 +216,7 @@ export async function decideDescription(
     quoteRejected: 0,
     droppedPreferred: 0,
     mappingFailures: 0,
+    mappingErrors: [],
     escalated: 0,
     llmCalls: 0,
     error: null,
@@ -235,6 +245,12 @@ export async function decideDescription(
     if (merged.confidence >= ctx.threshold) {
       out.requirements.push(
         requirement(text, sentence, merged, first.model, "classified", "llm_small", false),
+      );
+      continue;
+    }
+    if (!ctx.escalate) {
+      out.requirements.push(
+        requirement(text, sentence, merged, first.model, "needs_review", "llm_small", false),
       );
       continue;
     }
@@ -382,6 +398,7 @@ export function countDescription(c: Counters, d: DescriptionDecision, stored: nu
   c.requirementsEscalated += d.escalated;
   c.quoteRejected += d.quoteRejected;
   c.mappingFailures += d.mappingFailures;
+  for (const e of d.mappingErrors) countMappingError(c, e);
 }
 
 /**
