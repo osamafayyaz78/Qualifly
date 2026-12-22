@@ -1,0 +1,42 @@
+{
+  "promptVersion": "description-2026-12-22.1",
+  "kind": "description",
+  "itemId": "d027",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "0ae6ce4dd1f609803c36fc86e36aa169c0cafdc319f6f807006c6dd8deeab41f",
+      "response": {
+        "requirements": [
+          {
+            "sentence": 1,
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "min_experience",
+                "years": 3,
+                "skill": "product design"
+              }
+            ],
+            "confidence": 0.85
+          },
+          {
+            "sentence": 3,
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "sponsorship",
+                "sponsorshipAvailable": false
+              }
+            ],
+            "confidence": 0.95
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null,
+      "requestHash": "7dd2453da4995d1a7fc9192e5c126c0be3b525b371f0c87c887bc4d3886ea79c"
+    }
+  ]
+}

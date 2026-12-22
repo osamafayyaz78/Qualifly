@@ -10,6 +10,9 @@ export interface SettingValues {
   "llm.paused": boolean;
   "llm.monthly_cap_usd": number;
   "llm.confidence_threshold": number;
+  /** D44: re-ask the large model (Sonnet) when Haiku's confidence is below the threshold. Off: those items go to
+   * needs_review instead. */
+  "llm.escalate": boolean;
   /** Spec 02 §7.2: LLM calls in flight at once during `normalize`. */
   "llm.concurrency": number;
   /** Spec 02 §7.2: minutes of LLM work per `normalize` run. */
@@ -27,6 +30,7 @@ export const SETTING_DEFAULTS: SettingValues = {
   // D36: $8 of the $10 prepaid credit, leaving room for live evals (their spend is not in llm_usage).
   "llm.monthly_cap_usd": 8,
   "llm.confidence_threshold": 0.55, // D41: calibrated by the live eval (was 0.7)
+  "llm.escalate": false, // D44: no Sonnet calls (they were 55% of the first full run's cost)
   "llm.concurrency": 8,
   "normalize.max_minutes": 45,
 };

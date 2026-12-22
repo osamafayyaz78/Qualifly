@@ -47,6 +47,7 @@ import {
   type NormalizeDeps,
   ProviderStop,
   type QuestionRow,
+  topMappingErrors,
   truncate,
 } from "./types";
 
@@ -65,7 +66,7 @@ export interface NormalizeOptions {
 }
 
 /** job_runs.stats of `normalize` (§7.9). */
-export interface NormalizeStats extends Counters {
+export interface NormalizeStats extends Omit<Counters, "mappingErrors"> {
   postingsSelected: number;
   postingsDone: number;
   postingsSkippedLanguage: number;
@@ -83,6 +84,14 @@ export interface NormalizeStats extends Counters {
   questionsReset: number;
   /** Override rows reset to pending because their entry was removed from overrides.json. */
   overridesRemoved: number;
+  /** The most frequent mapping errors of the run ("12× unknown region \"Europe\"; 5× …"), so missing places or
+   * names can be added. Empty when there were none. */
+  topMappingErrors: string;
+}
+
+function withoutMappingErrors(c: Counters): Omit<Counters, "mappingErrors"> {
+  const { mappingErrors: _omit, ...rest } = c;
+  return rest;
 }
 
 /** Transport failures in a row (any item) that stop the run (D36). */
@@ -418,6 +427,7 @@ export async function normalizeAll(
   // Validated before anything else: an invalid overrides.json fails the run before any LLM call (§7.8).
   const overrides = deps.overrides ? parseOverrides(deps.overrides) : loadOverrides();
   const threshold = await deps.settings.get("llm.confidence_threshold");
+  const escalate = await deps.settings.get("llm.escalate");
   const concurrency = Math.max(1, Math.floor((await deps.settings.get("llm.concurrency")) || 1));
   const maxMinutes = opts.maxMinutes ?? (await deps.settings.get("normalize.max_minutes"));
   const deadline = started + maxMinutes * 60_000;
@@ -425,8 +435,13 @@ export async function normalizeAll(
   const llm = limitedClient(deps.llm, { concurrency, ...(deps.jobRunId ? { jobRunId: deps.jobRunId } : {}) });
   const run: NormalizeDeps = { ...deps, llm, overrides };
   const counters = emptyCounters();
-  const qctx: DecideContext = decideContext(run, threshold, overrides);
-  const ectx: ExtractContext = { llm, threshold, ...(deps.jobRunId ? { jobRunId: deps.jobRunId } : {}) };
+  const qctx: DecideContext = decideContext(run, threshold, overrides, escalate);
+  const ectx: ExtractContext = {
+    llm,
+    threshold,
+    escalate,
+    ...(deps.jobRunId ? { jobRunId: deps.jobRunId } : {}),
+  };
 
   const questionsReset = opts.reclassify ? await resetForReclassify(run) : 0;
   const ov = await applyOverrides(run, overrides);
@@ -558,7 +573,10 @@ export async function normalizeAll(
     postingsDone,
     postingsSkippedLanguage,
     postingsFailed,
-    ...counters,
+    ...withoutMappingErrors(counters),
+    topMappingErrors: topMappingErrors(counters)
+      .map((e) => `${e.count}× ${e.error}`)
+      .join("; "),
     llmCalls,
     llmCostUsd: Math.round(llmCostUsd * 1e6) / 1e6,
     budgetPaused,

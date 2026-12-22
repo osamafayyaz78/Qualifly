@@ -1,0 +1,61 @@
+{
+  "promptVersion": "description-2026-12-22.1",
+  "kind": "description",
+  "itemId": "d046",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "2f3d5a1663cd7b3ed1a14e144cbc776d02d27dceace3f22ef01db74a4ed439b8",
+      "response": {
+        "requirements": [
+          {
+            "sentence": 1,
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "location",
+                "allowed": {
+                  "countries": [
+                    "United Kingdom"
+                  ],
+                  "regions": [],
+                  "subdivisions": []
+                },
+                "excludedCountries": []
+              }
+            ],
+            "confidence": 0.85
+          },
+          {
+            "sentence": 3,
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "min_experience",
+                "years": 3,
+                "skill": "technical support engineering, DevOps, or solutions architecture"
+              }
+            ],
+            "confidence": 0.75
+          },
+          {
+            "sentence": 4,
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "language",
+                "language": "English",
+                "minLevel": null
+              }
+            ],
+            "confidence": 0.8
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null,
+      "requestHash": "7dd2453da4995d1a7fc9192e5c126c0be3b525b371f0c87c887bc4d3886ea79c"
+    }
+  ]
+}

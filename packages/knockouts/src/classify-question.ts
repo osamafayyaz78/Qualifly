@@ -13,6 +13,7 @@ import { RawQuestionResult } from "./raw-schema";
 import { matchSkipList } from "./skip-list";
 import {
   type Counters,
+  countMappingError,
   errorMessage,
   type ItemDecision,
   isBudgetStop,
@@ -28,6 +29,8 @@ export const MAX_ATTEMPTS = 3;
 export interface DecideContext {
   llm: LlmClient;
   threshold: number;
+  /** D44: escalate below-threshold answers to the large model; otherwise they go to needs_review. */
+  escalate?: boolean;
   overrides: Map<string, Override>;
   jobRunId?: string;
 }
@@ -151,7 +154,8 @@ export async function decideQuestion(ctx: DecideContext, q: QuestionRow): Promis
   if (small.confidence >= ctx.threshold) {
     return { ...out, ...accepted(small), status: "classified", method: "llm_small" };
   }
-  // 6. Sonnet, same prompt.
+  // 6. Sonnet, same prompt, only when escalation is on (D44); otherwise Haiku's answer waits for review.
+  if (!ctx.escalate) return { ...out, ...accepted(small), status: "needs_review", method: "llm_small" };
   out.escalated = true;
   out.llmCalls++;
   const large = await callModel(ctx, q, "large");
@@ -178,10 +182,12 @@ export function decideContext(
   deps: Pick<NormalizeDeps, "llm" | "jobRunId">,
   threshold: number,
   overrides: Override[],
+  escalate = false,
 ): DecideContext {
   return {
     llm: deps.llm,
     threshold,
+    escalate,
     overrides: indexOverrides(overrides),
     ...(deps.jobRunId ? { jobRunId: deps.jobRunId } : {}),
   };
@@ -195,7 +201,10 @@ export function countQuestion(c: Counters, o: QuestionOutcome): void {
   if (o.escalated) c.questionsEscalated++;
   if (o.status === "needs_review") c.questionsNeedsReview++;
   if (o.error) c.questionsFailedAttempts++;
-  if (o.mappingFailure) c.mappingFailures++;
+  if (o.mappingFailure) {
+    c.mappingFailures++;
+    countMappingError(c, o.error);
+  }
 }
 
 /**

@@ -47,6 +47,8 @@ function buildIndex(entries: Iterable<readonly [string, readonly string[]]>): Ma
 // Countries (ISO 3166-1 alpha-2)
 
 const COUNTRY_ALIASES: ReadonlyArray<readonly [string, readonly string[]]> = [
+  // Misspellings seen in production (21 Dec 2026).
+  ["IL", ["Isreal"]],
   [
     "US",
     [
@@ -133,6 +135,50 @@ const COUNTRY_ALPHA3: Record<string, string> = {
   NOR: "NO",
   DNK: "DK",
   FIN: "FI",
+  // More codes, added after the first full production run (21 Dec 2026: "GRC").
+  AUT: "AT",
+  BEL: "BE",
+  GRC: "GR",
+  CZE: "CZ",
+  SVK: "SK",
+  HUN: "HU",
+  ROU: "RO",
+  BGR: "BG",
+  HRV: "HR",
+  SVN: "SI",
+  SRB: "RS",
+  UKR: "UA",
+  LTU: "LT",
+  LVA: "LV",
+  EST: "EE",
+  LUX: "LU",
+  ISL: "IS",
+  CYP: "CY",
+  MLT: "MT",
+  TUR: "TR",
+  ARE: "AE",
+  SAU: "SA",
+  QAT: "QA",
+  EGY: "EG",
+  ZAF: "ZA",
+  NGA: "NG",
+  KEN: "KE",
+  MAR: "MA",
+  CHN: "CN",
+  HKG: "HK",
+  TWN: "TW",
+  KOR: "KR",
+  PHL: "PH",
+  VNM: "VN",
+  THA: "TH",
+  MYS: "MY",
+  IDN: "ID",
+  BGD: "BD",
+  LKA: "LK",
+  CHL: "CL",
+  PER: "PE",
+  URY: "UY",
+  CRI: "CR",
 };
 
 const ASSIGNED_COUNTRIES = new Set(COUNTRY_NAMES.map(([code]) => code));
@@ -482,6 +528,7 @@ const TIMEZONE_ALIASES: ReadonlyArray<readonly [string, readonly string[]]> = [
       "Eastern Time Zone",
       "Eastern Time Zone (EST)",
       "Eastern Time (ET)",
+      "Eastern Time (EST)",
       "US Eastern Time",
       "US Eastern Time Zone",
     ],

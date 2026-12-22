@@ -116,6 +116,7 @@ export {
 } from "./skip-list";
 export {
   type Counters,
+  countMappingError,
   emptyCounters,
   type ItemDecision,
   isBudgetStop,
@@ -123,5 +124,6 @@ export {
   type NormalizeDeps,
   type QuestionRow,
   sha256Hex,
+  topMappingErrors,
   truncate,
 } from "./types";
