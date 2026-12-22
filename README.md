@@ -4,8 +4,8 @@
 
 Qualifly tells job seekers which application question will reject them *before* they apply, and explains their rejections *after* they happen. It reads public job-board data and the user's own answers. It never helps anyone misrepresent themselves.
 
-> **Status:** Planning. Validation week runs 14–20 Dec 2026, MVP build starts 21 Dec 2026, public beta targeted for early February 2027.
-> The detailed plan lives in [`docs/MVP_PLAN.md`](docs/MVP_PLAN.md).
+> **Status:** Building in public. The foundation, daily ingestion of 584 job boards and the LLM normalization (eval gate passed) are live; the Answer Profile comes next. Public beta is targeted for early February 2027.
+> What happened day by day: [`docs/BUILD_LOG.md`](docs/BUILD_LOG.md). The plan: [`docs/MVP_PLAN.md`](docs/MVP_PLAN.md).
 
 ---
 
@@ -81,6 +81,7 @@ Later releases (company pages, pooled insights, browser extension, recruiter pro
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Components, data flow, proposed stack, hosting, AI approach and evaluation |
 | [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md) | Which job sources are used and why, terms verdicts, IT-only filter |
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | Decision log: every major choice with its reason and evidence |
+| [`docs/BUILD_LOG.md`](docs/BUILD_LOG.md) | Public build log: what was built, what broke and what it cost, by date |
 | [`docs/specs/`](docs/specs/) | One spec per module, each settled in a grill-me session before any code |
 | [`docs/SETUP.md`](docs/SETUP.md) | One-time account and secret setup |
 | [`prototypes/`](prototypes/) | Early working code: the IT-only role filter and the first company seed list |
