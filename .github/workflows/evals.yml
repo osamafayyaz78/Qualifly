@@ -101,7 +101,7 @@ jobs:
       # this artifact so `--recorded` and `normalize --reclassify` see them.
       - name: Upload recordings and report
         if: ${{ always() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: eval-recordings
           path: |
