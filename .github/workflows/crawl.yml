@@ -1,11 +1,14 @@
 name: Crawl
 
 # Daily ingestion (Spec 01 §7.1): seed the company list, crawl every enabled board, normalize new postings with the
-# LLM (Spec 02 §7.12), then apply retention. 09:17 UTC is 14:17 in Karachi (moved from 01:17, inside GitHub's busiest scheduling window, D38). The crawl skips itself if one already succeeded that UTC day. A manual run with `board` set crawls only
+# LLM (Spec 02 §7.12), then apply retention. Backup slot at 15:47 UTC (D49). 09:17 UTC is 14:17 in Karachi (moved from 01:17, inside GitHub's busiest scheduling window, D38). The crawl skips itself if one already succeeded that UTC day. A manual run with `board` set crawls only
 # that board and skips seed, normalize and retention.
 on:
   schedule:
     - cron: "17 9 * * *"
+    # Backup (D49): GitHub started the first slot 5 to 10 hours late three days in a row. Whichever run starts first
+    # crawls; the other skips its crawl (D38) and only normalizes more of the backlog, within the monthly cap.
+    - cron: "47 15 * * *"
   workflow_dispatch:
     inputs:
       board:

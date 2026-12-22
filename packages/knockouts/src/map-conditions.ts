@@ -197,7 +197,9 @@ function mapOne(
     case "salary": {
       if (!raw.range) return { ...base, type: "salary", range: null };
       const { min, max, period } = raw.range;
-      const currency = currencyCode(raw.range.currency) ?? fail(`unknown currency "${raw.range.currency}"`);
+      // Salary is informational, so an unclear currency ("$") is stored as unknown, never guessed and never a reason
+      // to lose the amounts or the item's other conditions (D47).
+      const currency = currencyCode(raw.range.currency);
       if (min !== null && max !== null && min > max) fail("salary min is above max");
       return { ...base, type: "salary", range: { min, max, currency, period } };
     }

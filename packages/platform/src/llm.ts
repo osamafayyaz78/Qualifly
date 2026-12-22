@@ -194,8 +194,23 @@ export function readAnthropicResponse(res: Anthropic.Message): TransportResponse
   };
 }
 
-export function createAnthropicTransport(apiKey: string): LlmTransport {
-  const client = new Anthropic({ apiKey });
+/**
+ * Retries per request for rate limits (429), overload and network errors. The SDK waits as long as the provider's
+ * `retry-after` says, or backs off up to 8 s. Its default of 2 was too few: the 22 Dec 2026 run sat at the account's
+ * output-tokens-per-minute limit, and five calls that ran out of retries together stopped it (D46). A waiting call
+ * keeps its concurrency slot, so the run slows down to the limit instead of failing.
+ */
+export const PROVIDER_MAX_RETRIES = 8;
+
+export function createAnthropicTransport(
+  apiKey: string,
+  opts: { fetch?: typeof fetch; maxRetries?: number } = {},
+): LlmTransport {
+  const client = new Anthropic({
+    apiKey,
+    maxRetries: opts.maxRetries ?? PROVIDER_MAX_RETRIES,
+    ...(opts.fetch ? { fetch: opts.fetch } : {}),
+  });
   return {
     async complete(req) {
       return readAnthropicResponse(await client.messages.create(anthropicRequestBody(req)));
