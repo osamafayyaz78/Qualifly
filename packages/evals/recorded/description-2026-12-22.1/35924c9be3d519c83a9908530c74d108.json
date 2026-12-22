@@ -1,0 +1,62 @@
+{
+  "promptVersion": "description-2026-12-22.1",
+  "kind": "description",
+  "itemId": "d018",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "0fe0462d379f40752da1528969c546a77a4ca3e0251d5f489e5c527d71b0b5aa",
+      "response": {
+        "requirements": [
+          {
+            "sentence": 1,
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "onsite",
+                "mode": "hybrid",
+                "locations": [
+                  "New York City",
+                  "San Francisco"
+                ]
+              }
+            ],
+            "confidence": 0.9
+          },
+          {
+            "sentence": 2,
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "min_experience",
+                "years": 4,
+                "skill": "backend engineering"
+              }
+            ],
+            "confidence": 0.9
+          },
+          {
+            "sentence": 5,
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "salary",
+                "range": {
+                  "min": 196000,
+                  "max": 294000,
+                  "currency": "USD",
+                  "period": "year"
+                }
+              }
+            ],
+            "confidence": 0.9
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null,
+      "requestHash": "7dd2453da4995d1a7fc9192e5c126c0be3b525b371f0c87c887bc4d3886ea79c"
+    }
+  ]
+}

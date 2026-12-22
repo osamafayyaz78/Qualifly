@@ -1,0 +1,44 @@
+{
+  "promptVersion": "description-2026-12-22.1",
+  "kind": "description",
+  "itemId": "d031",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "2444485f8bc459ae9a726c8d6cbc842c57e1b54fc7676af089e2675b1d4f0611",
+      "response": {
+        "requirements": [
+          {
+            "sentence": 2,
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "min_experience",
+                "years": 10,
+                "skill": "building and leading backend systems in cloud-based, distributed, and microservices-oriented environments"
+              }
+            ],
+            "confidence": 0.85
+          },
+          {
+            "sentence": 3,
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "degree",
+                "minLevel": "bachelor",
+                "field": "Computer Science or a related field",
+                "equivalentAccepted": true
+              }
+            ],
+            "confidence": 0.9
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null,
+      "requestHash": "7dd2453da4995d1a7fc9192e5c126c0be3b525b371f0c87c887bc4d3886ea79c"
+    }
+  ]
+}

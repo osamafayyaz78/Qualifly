@@ -86,6 +86,8 @@ export interface RunOptions {
   /** null: do not write report.md. */
   reportPath: string | null;
   threshold: number;
+  /** D44: escalate to the large model below the threshold (default: the llm.escalate default, off). */
+  escalate?: boolean;
   /** Required for live mode. */
   liveClient?: () => Promise<LiveClient>;
   concurrency?: number;
@@ -217,7 +219,15 @@ export async function runEval(opts: RunOptions): Promise<RunResult> {
       await pool(gold.questions.rows, opts.concurrency ?? 4, async (g) => {
         const { client, save } = await clientFor("question", QUESTION_PROMPT_VERSION, g.id, questionInput(g));
         try {
-          const d = await decideQuestion(decideContext({ llm: client }, opts.threshold, []), questionRow(g));
+          const d = await decideQuestion(
+            decideContext(
+              { llm: client },
+              opts.threshold,
+              [],
+              opts.escalate ?? SETTING_DEFAULTS["llm.escalate"],
+            ),
+            questionRow(g),
+          );
           questionPreds.push({
             id: g.id,
             gold: g,
@@ -249,7 +259,14 @@ export async function runEval(opts: RunOptions): Promise<RunResult> {
             g.descriptionText,
           );
           try {
-            const d = await decideDescription({ llm: client, threshold: opts.threshold }, g.descriptionText);
+            const d = await decideDescription(
+              {
+                llm: client,
+                threshold: opts.threshold,
+                escalate: opts.escalate ?? SETTING_DEFAULTS["llm.escalate"],
+              },
+              g.descriptionText,
+            );
             descriptionPreds.push({
               id: g.id,
               gold: g,
@@ -366,6 +383,7 @@ export function parseArgs(argv: string[]): Omit<RunOptions, "liveClient" | "log"
     recordedDir: DEFAULT_RECORDED,
     reportPath: DEFAULT_REPORT as string | null,
     threshold: SETTING_DEFAULTS["llm.confidence_threshold"],
+    escalate: SETTING_DEFAULTS["llm.escalate"],
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i] as string;
@@ -383,6 +401,7 @@ export function parseArgs(argv: string[]): Omit<RunOptions, "liveClient" | "log"
     else if (a === "--recorded-dir") opts.recordedDir = value();
     else if (a === "--report") opts.reportPath = value();
     else if (a === "--no-report") opts.reportPath = null;
+    else if (a === "--escalate") opts.escalate = true;
     else if (a === "--threshold") {
       const t = Number(value());
       if (!(t >= 0 && t <= 1)) throw new Error("--threshold must be between 0 and 1");
@@ -428,7 +447,7 @@ async function main(): Promise<number> {
     parsed = parseArgs(process.argv.slice(2));
   } catch (err) {
     console.error(
-      `${err instanceof Error ? err.message : err}\nUsage: eval --recorded | --live [--data dir] [--recorded-dir dir] [--report file] [--threshold n]`,
+      `${err instanceof Error ? err.message : err}\nUsage: eval --recorded | --live [--data dir] [--recorded-dir dir] [--report file] [--threshold n] [--escalate]`,
     );
     return 2;
   }

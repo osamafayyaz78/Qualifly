@@ -1,0 +1,43 @@
+{
+  "promptVersion": "description-2026-12-22.1",
+  "kind": "description",
+  "itemId": "d029",
+  "calls": [
+    {
+      "purpose": "extract_description",
+      "model": "small",
+      "promptHash": "e45a318a35d450f995a5134c5109497c5f2e64f21e8634dc6b44cbd7bfcd12be",
+      "response": {
+        "requirements": [
+          {
+            "sentence": 2,
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "min_experience",
+                "years": 5,
+                "skill": "frontend development"
+              }
+            ],
+            "confidence": 0.9
+          },
+          {
+            "sentence": 3,
+            "strength": "required",
+            "conditions": [
+              {
+                "type": "min_experience",
+                "years": 3,
+                "skill": "WordPress site building and customization"
+              }
+            ],
+            "confidence": 0.9
+          }
+        ]
+      },
+      "modelId": "claude-haiku-5-5",
+      "error": null,
+      "requestHash": "7dd2453da4995d1a7fc9192e5c126c0be3b525b371f0c87c887bc4d3886ea79c"
+    }
+  ]
+}
