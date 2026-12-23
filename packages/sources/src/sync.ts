@@ -95,7 +95,9 @@ export async function loadBoardPostings(
     .from(postingQuestions)
     .innerJoin(questions, eq(questions.id, postingQuestions.questionId))
     .innerJoin(postings, eq(postings.id, postingQuestions.postingId))
-    .where(onBoard)
+    // Form questions only: normalization (Spec 02) also links description requirements here, and counting those made
+    // every normalized posting look edited on the next crawl (D48).
+    .where(and(onBoard, eq(questions.source, "form")))
     .orderBy(asc(postingQuestions.postingId), asc(postingQuestions.position));
 
   const sets = new Map<string, { textHash: string; required: boolean }[]>();
@@ -222,7 +224,18 @@ export async function syncBoard(db: Db, input: SyncInput): Promise<SyncCounts> {
     const seen = new Set<string>();
 
     const replaceQuestions = async (postingId: string, qs: HashedQuestion[], hadRows: boolean) => {
-      if (hadRows) await tx.delete(postingQuestions).where(eq(postingQuestions.postingId, postingId));
+      if (hadRows)
+        await tx
+          .delete(postingQuestions)
+          .where(
+            and(
+              eq(postingQuestions.postingId, postingId),
+              inArray(
+                postingQuestions.questionId,
+                tx.select({ id: questions.id }).from(questions).where(eq(questions.source, "form")),
+              ),
+            ),
+          );
       if (qs.length === 0) return;
       await tx.insert(postingQuestions).values(
         qs.map((q) => ({
@@ -308,14 +321,17 @@ export async function syncBoard(db: Db, input: SyncInput): Promise<SyncCounts> {
         continue;
       }
 
-      const contentChanged = hash !== row.contentHash;
+      const hashChanged = hash !== row.contentHash;
+      const changed = hashChanged ? changedFields(job, row, qsetHash) : [];
+      // A different hash with no different field is not an edit: the stored hash was computed from something else
+      // (before D48, from description requirements too). It is corrected silently, with no event and no re-queue.
+      const contentChanged = changed.length > 0;
       const questionsChanged = qs !== null && qsetHash !== row.questionSetHash;
       const urlsChanged = job.applyUrl !== row.applyUrl || job.jobUrl !== row.jobUrl;
 
       if (row.closedAt || contentChanged) {
         // Only report fields as changed when the content really changed (retention may have cleared
         // description_text on a closed posting without touching its hash).
-        const changed = contentChanged ? changedFields(job, row, qsetHash) : [];
         // A reopened posting always gets its fields back (retention may have cleared the description);
         // it is re-queued for normalization when its content changed or its description had been cleared.
         const requeue = contentChanged || (row.closedAt !== null && row.descriptionText === null);
@@ -347,11 +363,17 @@ export async function syncBoard(db: Db, input: SyncInput): Promise<SyncCounts> {
           event(row.id, "edited", { changed });
           counts.edited++;
         }
-      } else if (urlsChanged) {
-        // Links are not part of the content hash; keep them current without recording an edit.
+      } else if (urlsChanged || hashChanged) {
+        // Links are not part of the content hash; keep them (and a corrected hash) current without recording an edit.
         await tx
           .update(postings)
-          .set({ applyUrl: job.applyUrl, jobUrl: job.jobUrl, lastSeenAt: now, updatedAt: now })
+          .set({
+            applyUrl: job.applyUrl,
+            jobUrl: job.jobUrl,
+            contentHash: hash,
+            lastSeenAt: now,
+            updatedAt: now,
+          })
           .where(eq(postings.id, row.id));
       } else {
         seenOnly.push(row.id);
