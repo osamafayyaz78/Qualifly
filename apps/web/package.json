@@ -14,12 +14,12 @@
   },
   "dependencies": {
     "@astrojs/cloudflare": "15.0.0",
-    "@astrojs/react": "7.1.10",
+    "@astrojs/react": "7.1.11",
     "@qualifly/core": "workspace:*",
     "@qualifly/db": "workspace:*",
     "@qualifly/platform": "workspace:*",
-    "astro": "7.5.2",
-    "hono": "5.0.3",
+    "astro": "7.5.3",
+    "hono": "5.0.5",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "zod": "4.6.7"
